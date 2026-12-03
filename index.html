@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>소인수분해 우주 디펜스</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #141b30;
+    --panel-2: #1c2642;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --line: #2b385c;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --green: #4ade80;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line);
+    font-size: 13px; font-weight: 800; gap: 6px;
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; }
+  .hearts { letter-spacing: 1px; font-size: 14px; }
+  .chip { background: var(--panel-2); padding: 3px 8px; border-radius: 8px; font-size: 12px; }
+  .chip-gold { color: var(--gold); }
+  .chip-wave { color: var(--accent); }
+  .ctrl-mini {
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+
+  .stage-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 180px;
+    background: radial-gradient(circle at 50% 20%, #172347 0%, #090d1a 100%);
+    overflow: hidden;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+
+  .overlay {
+    position: absolute; inset: 0; background: rgba(9, 13, 26, 0.86);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; text-align: center; z-index: 10;
+  }
+  .overlay.hidden { display: none; }
+  .overlay h2 { margin: 8px 0 6px; font-size: 22px; font-weight: 900; }
+  .overlay p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; max-width: 320px; }
+  .start-btn {
+    background: linear-gradient(135deg, #38bdf8, #6366f1); color: #090d1a;
+    border: none; border-radius: 14px; padding: 13px 28px; font-size: 16px; font-weight: 900;
+    cursor: pointer; font-family: inherit; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+  }
+  .speed-row { display: flex; gap: 6px; margin-bottom: 14px; }
+  .sp-btn {
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--muted);
+    border-radius: 10px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .sp-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+
+  /* 하단 레이저 조종석 */
+  .cockpit {
+    background: var(--panel); border-top: 1px solid var(--line);
+    padding: 8px 10px 10px;
+  }
+  .target-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 7px;
+  }
+  .expr-row {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1;
+  }
+  .term-wrap {
+    display: inline-flex; align-items: flex-start; background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 10px; padding: 3px 5px; gap: 2px;
+  }
+  .slot-base {
+    min-width: 34px; height: 32px; border-radius: 7px; border: 1.5px solid var(--line);
+    background: var(--bg); color: var(--text); font-size: 16px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; padding: 0 5px;
+  }
+  .slot-exp {
+    min-width: 22px; height: 21px; border-radius: 6px; border: 1.5px solid var(--line);
+    background: var(--bg); color: var(--gold); font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit;
+  }
+  .slot-active { border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.28); }
+  .mul-sign { font-size: 15px; font-weight: 800; color: var(--muted); }
+  .del-term { border: none; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; padding: 0 2px; }
+  .add-term {
+    border: 1px dashed var(--accent); background: transparent; color: var(--accent);
+    border-radius: 9px; padding: 5px 8px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+
+  .items-row { display: flex; gap: 5px; }
+  .item-btn {
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    border-radius: 9px; padding: 6px 8px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .item-btn:disabled { opacity: 0.35; }
+
+  .pad-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-bottom: 6px;
+  }
+  .exp-row {
+    display: grid; grid-template-columns: repeat(6, 1fr) 2fr; gap: 5px;
+  }
+  .k-btn {
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    border-radius: 9px; padding: 8px 2px; font-size: 14px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .k-btn:active { transform: scale(0.93); }
+  .k-btn.exp-k { color: var(--gold); }
+  .k-btn.dim { opacity: 0.38; }
+  .fire-btn {
+    border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #22c55e, #16a34a); color: #052e16;
+    font-size: 14.5px; font-weight: 900; cursor: pointer; font-family: inherit;
+  }
+  .fire-btn:active { transform: scale(0.95); }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-left">
+      <span class="hearts" id="heartsEl">❤️❤️❤️</span>
+      <span class="chip chip-wave" id="waveEl">WAVE 1</span>
+      <span class="chip chip-gold" id="scoreEl">0점</span>
+      <span class="chip" id="comboEl">🔥0</span>
+    </div>
+    <button class="ctrl-mini" id="pauseBtn" onclick="togglePause()">⏸</button>
+  </div>
+
+  <div class="stage-wrap" id="stageWrap">
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="overlay" id="startOverlay">
+      <div style="font-size:44px;">🚀</div>
+      <h2>소인수분해 우주 디펜스</h2>
+      <p>
+        위에서 떨어지는 숫자 운석을 <strong>암산으로 소인수분해(밑·지수)</strong>해 레이저로 격추하세요!<br>
+        땅에 닿으면 방어막(❤️)이 깎여요.
+      </p>
+      <div class="speed-row" id="speedRow">
+        <button class="sp-btn active" data-sp="slow" onclick="setSpeed('slow')">🐢 아주 느리게 (암산)</button>
+        <button class="sp-btn" data-sp="normal" onclick="setSpeed('normal')">⚡ 보통</button>
+        <button class="sp-btn" data-sp="fast" onclick="setSpeed('fast')">🔥 빠름</button>
+      </div>
+      <div style="font-size:12px; color:var(--gold); margin-bottom:14px; font-weight:700;">🏆 최고 기록: <span id="bestEl">0</span>점</div>
+      <button class="start-btn" onclick="startGame()">출격하기!</button>
+    </div>
+
+    <div class="overlay hidden" id="overOverlay">
+      <div style="font-size:44px;">💥</div>
+      <h2 id="overTitle">방어막 붕괴!</h2>
+      <p id="overDesc"></p>
+      <button class="start-btn" onclick="startGame()">다시 출격!</button>
+    </div>
+  </div>
+
+  <div class="cockpit">
+    <div class="target-bar">
+      <div class="expr-row" id="exprRow"></div>
+      <div class="items-row">
+        <button class="item-btn" id="freezeBtn" onclick="useFreeze()" title="운석 6초 정지">❄️ <span id="freezeCnt">2</span></button>
+        <button class="item-btn" id="bombBtn" onclick="useBomb()" title="가장 아래 운석 즉시 분해">💣 <span id="bombCnt">1</span></button>
+      </div>
+    </div>
+
+    <div class="pad-grid" id="primeGrid"></div>
+    <div class="exp-row">
+      <div id="expGrid" style="display:contents;"></div>
+      <button class="fire-btn" onclick="fireLaser()">🚀 발사!</button>
+    </div>
+  </div>
+
+<script>
+const PRIMES_100 = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+const BASE_CHOICES = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
+const EXP_CHOICES = [1,2,3,4,5,6];
+const SUP = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹" };
+function toSup(n) { return String(n).split("").map(c => SUP[c] || c).join(""); }
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const stageWrap = document.getElementById("stageWrap");
+
+let W = 360, H = 300;
+function resize() {
+  const rect = stageWrap.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = rect.width; H = rect.height;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resize);
+resize();
+
+// Stars background
+const stars = Array.from({ length: 45 }, () => ({
+  x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.5, s: Math.random() * 0.4 + 0.2
+}));
+
+// Audio
+function sfx(type) {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  try {
+    const c = new Ctx();
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    if (type === "hit") {
+      o.type = "triangle";
+      o.frequency.setValueAtTime(520, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(1040, c.currentTime + 0.14);
+      g.gain.setValueAtTime(0.16, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.2);
+      o.start(); o.stop(c.currentTime + 0.21);
+    } else if (type === "miss") {
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(180, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(90, c.currentTime + 0.16);
+      g.gain.setValueAtTime(0.12, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.18);
+      o.start(); o.stop(c.currentTime + 0.19);
+    } else if (type === "boom") {
+      o.type = "square";
+      o.frequency.setValueAtTime(150, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(45, c.currentTime + 0.25);
+      g.gain.setValueAtTime(0.18, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.26);
+      o.start(); o.stop(c.currentTime + 0.27);
+    }
+  } catch (_) {}
+}
+
+let speedMode = "slow";
+let bestScore = Number(localStorage.getItem("pf_space_best") || 0);
+document.getElementById("bestEl").textContent = bestScore;
+
+let running = false;
+let paused = false;
+let hearts = 3;
+let score = 0;
+let combo = 0;
+let kills = 0;
+let wave = 1;
+let freezeLeft = 0;
+let freezeItems = 2;
+let bombItems = 1;
+
+let meteors = []; // { id, num, x, y, speed, r, color, boss }
+let lasers = [];  // { x1, y1, x2, y2, life, color }
+let particles = []; // { x, y, vx, vy, life, color, text? }
+let lastTime = 0;
+let spawnTimer = 0;
+let shake = 0;
+
+let terms = [{ base: null, exp: 1 }];
+let cursor = { idx: 0, field: "base" };
+
+function setSpeed(sp) {
+  speedMode = sp;
+  document.querySelectorAll(".sp-btn").forEach(b => b.classList.toggle("active", b.dataset.sp === sp));
+}
+
+function isComposite(n) { return n >= 4 && !PRIMES_100.includes(n); }
+
+function pickNumberForWave(w) {
+  let min = 4, max = 32;
+  if (w === 2) { min = 12; max = 60; }
+  else if (w >= 3) { min = 24; max = 100; }
+  const pool = [];
+  for (let i = min; i <= max; i++) if (isComposite(i)) pool.push(i);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function spawnMeteor() {
+  const num = pickNumberForWave(wave);
+  const r = num >= 70 ? 28 : 24;
+  const x = r + 14 + Math.random() * Math.max(40, W - (r + 14) * 2);
+  const baseSpeed = speedMode === "slow" ? 6.5 : speedMode === "normal" ? 12 : 20;
+  const waveStep = speedMode === "slow" ? 0.8 : speedMode === "normal" ? 1.2 : 1.8;
+  const speed = baseSpeed + Math.min(8, (wave - 1) * waveStep);
+  const colors = ["#fb7185", "#f59e0b", "#a78bfa", "#38bdf8", "#34d399"];
+  meteors.push({
+    id: Math.random(),
+    num,
+    x,
+    y: -r,
+    speed,
+    r,
+    color: colors[num % colors.length],
+    boss: num >= 72
+  });
+}
+
+function startGame() {
+  resize();
+  document.getElementById("startOverlay").classList.add("hidden");
+  document.getElementById("overOverlay").classList.add("hidden");
+  hearts = 3; score = 0; combo = 0; kills = 0; wave = 1;
+  freezeLeft = 0; freezeItems = 2; bombItems = 1;
+  meteors = []; lasers = []; particles = [];
+  terms = [{ base: null, exp: 1 }];
+  cursor = { idx: 0, field: "base" };
+  running = true; paused = false;
+  spawnTimer = 0;
+  spawnMeteor();
+  updateHUD();
+  renderCockpit();
+  lastTime = performance.now();
+  requestAnimationFrame(loop);
+}
+
+function togglePause() {
+  if (!running) return;
+  paused = !paused;
+  document.getElementById("pauseBtn").textContent = paused ? "▶" : "⏸";
+  if (!paused) { lastTime = performance.now(); requestAnimationFrame(loop); }
+}
+
+function updateHUD() {
+  document.getElementById("heartsEl").textContent = "❤️".repeat(Math.max(0, hearts)) + "🖤".repeat(Math.max(0, 3 - hearts));
+  document.getElementById("waveEl").textContent = `WAVE ${wave}`;
+  document.getElementById("scoreEl").textContent = `${score}점`;
+  document.getElementById("comboEl").textContent = `🔥${combo}`;
+  document.getElementById("freezeCnt").textContent = freezeItems;
+  document.getElementById("bombCnt").textContent = bombItems;
+  document.getElementById("freezeBtn").disabled = freezeItems <= 0 || !running;
+  document.getElementById("bombBtn").disabled = bombItems <= 0 || !running || meteors.length === 0;
+}
+
+function selectSlot(idx, field) {
+  cursor = { idx, field };
+  renderCockpit();
+}
+
+function addTerm() {
+  if (terms.length >= 3) return;
+  terms.push({ base: null, exp: 1 });
+  cursor = { idx: terms.length - 1, field: "base" };
+  renderCockpit();
+}
+
+function removeTerm(idx) {
+  if (terms.length <= 1) return;
+  terms.splice(idx, 1);
+  if (cursor.idx >= terms.length) cursor.idx = terms.length - 1;
+  renderCockpit();
+}
+
+function pickBase(p) {
+  terms[cursor.idx].base = p;
+  cursor.field = "exp";
+  renderCockpit();
+}
+
+function pickExp(e) {
+  terms[cursor.idx].exp = e;
+  const nextEmpty = terms.findIndex((t, i) => i > cursor.idx && t.base === null);
+  if (nextEmpty !== -1) cursor = { idx: nextEmpty, field: "base" };
+  renderCockpit();
+}
+
+function renderCockpit() {
+  const exprEl = document.getElementById("exprRow");
+  let html = "";
+  terms.forEach((t, i) => {
+    if (i > 0) html += `<span class="mul-sign">×</span>`;
+    const bActive = cursor.idx === i && cursor.field === "base";
+    const eActive = cursor.idx === i && cursor.field === "exp";
+    html += `
+      <div class="term-wrap">
+        <button class="slot-base ${bActive ? "slot-active" : ""}" onclick="selectSlot(${i}, 'base')">
+          ${t.base !== null ? t.base : `<span style="color:var(--muted);font-size:11px;">밑</span>`}
+        </button>
+        <button class="slot-exp ${eActive ? "slot-active" : ""}" onclick="selectSlot(${i}, 'exp')">${t.exp}</button>
+        ${terms.length > 1 ? `<button class="del-term" onclick="removeTerm(${i})">×</button>` : ""}
+      </div>
+    `;
+  });
+  if (terms.length < 3) html += `<button class="add-term" onclick="addTerm()">+항</button>`;
+  exprEl.innerHTML = html;
+
+  document.getElementById("primeGrid").innerHTML = BASE_CHOICES.map(p =>
+    `<button class="k-btn ${cursor.field !== "base" ? "dim" : ""}" onclick="pickBase(${p})">${p}</button>`
+  ).join("") + `<button class="k-btn" style="color:var(--red);" onclick="clearTerms()">C</button>`;
+
+  document.getElementById("expGrid").innerHTML = EXP_CHOICES.map(e =>
+    `<button class="k-btn exp-k ${cursor.field !== "exp" ? "dim" : ""}" onclick="pickExp(${e})">${e}</button>`
+  ).join("");
+}
+
+function clearTerms() {
+  terms = [{ base: null, exp: 1 }];
+  cursor = { idx: 0, field: "base" };
+  renderCockpit();
+}
+
+function burst(x, y, color, label) {
+  for (let i = 0; i < 16; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 50 + Math.random() * 140;
+    particles.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 0.65, color });
+  }
+  if (label) {
+    particles.push({ x, y: y - 10, vx: 0, vy: -35, life: 0.9, color: "#4ade80", text: label });
+  }
+}
+
+function fireLaser() {
+  if (!running || paused) return;
+  if (terms.some(t => t.base === null)) {
+    particles.push({ x: W/2, y: H-30, vx: 0, vy: -30, life: 0.8, color: "#f87171", text: "밑을 채우세요!" });
+    sfx("miss");
+    return;
+  }
+  const bases = terms.map(t => t.base);
+  if (new Set(bases).size !== bases.length) {
+    particles.push({ x: W/2, y: H-30, vx: 0, vy: -30, life: 0.9, color: "#f87171", text: "같은 밑은 지수로 합치세요!" });
+    sfx("miss");
+    return;
+  }
+
+  let prod = 1;
+  terms.forEach(t => { prod *= Math.pow(t.base, t.exp); });
+
+  // 일치하는 가장 아래 운석 찾기
+  const targets = meteors.filter(m => m.num === prod).sort((a, b) => b.y - a.y);
+  if (targets.length > 0) {
+    const hit = targets[0];
+    lasers.push({ x1: W/2, y1: H - 14, x2: hit.x, y2: hit.y, life: 0.22, color: "#38bdf8" });
+    meteors = meteors.filter(m => m.id !== hit.id);
+    combo += 1;
+    kills += 1;
+    const pts = 100 * Math.min(combo, 5) + (hit.boss ? 50 : 0);
+    score += pts;
+    if (kills % 5 === 0) {
+      wave += 1;
+      if (wave % 2 === 0) freezeItems += 1;
+      if (wave % 3 === 0) bombItems += 1;
+    }
+    sfx("hit");
+    burst(hit.x, hit.y, hit.color, `+${pts}!`);
+    clearTerms();
+    if (meteors.length === 0) spawnMeteor();
+    updateHUD();
+  } else {
+    // 빗나감: 레이저가 허공으로 날아감
+    lasers.push({ x1: W/2, y1: H - 14, x2: W/2 + (Math.random()-0.5)*100, y2: 10, life: 0.18, color: "#f87171" });
+    combo = 0;
+    sfx("miss");
+    particles.push({ x: W/2, y: H - 36, vx: 0, vy: -30, life: 0.9, color: "#f87171", text: `= ${prod} (목표 없음!)` });
+    updateHUD();
+  }
+}
+
+function useFreeze() {
+  if (!running || freezeItems <= 0) return;
+  freezeItems -= 1;
+  freezeLeft = 6.0;
+  particles.push({ x: W/2, y: H/2, vx: 0, vy: -20, life: 1.0, color: "#38bdf8", text: "❄️ 6초 빙결!" });
+  updateHUD();
+}
+
+function useBomb() {
+  if (!running || bombItems <= 0 || meteors.length === 0) return;
+  bombItems -= 1;
+  const target = meteors.slice().sort((a, b) => b.y - a.y)[0];
+  meteors = meteors.filter(m => m.id !== target.id);
+  score += 80; kills += 1;
+  sfx("hit");
+  burst(target.x, target.y, "#fbbf24", `💣 ${target.num} 격파!`);
+  if (meteors.length === 0) spawnMeteor();
+  updateHUD();
+}
+
+function endGame() {
+  running = false;
+  if (score > bestScore) {
+    bestScore = score;
+    localStorage.setItem("pf_space_best", String(bestScore));
+    document.getElementById("bestEl").textContent = bestScore;
+  }
+  document.getElementById("overDesc").innerHTML = `최종 점수: <strong style="color:var(--gold);font-size:18px;">${score}점</strong><br>격파한 운석 ${kills}개 · WAVE ${wave} 도달<br>(최고 기록: ${bestScore}점)`;
+  document.getElementById("overOverlay").classList.remove("hidden");
+  updateHUD();
+}
+
+function loop(now) {
+  if (!running || paused) return;
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+
+  if (freezeLeft > 0) freezeLeft = Math.max(0, freezeLeft - dt);
+  if (shake > 0) shake = Math.max(0, shake - dt * 25);
+
+  const baseSpawn = speedMode === "slow" ? 8.5 : speedMode === "normal" ? 6.0 : 4.2;
+  const spawnInterval = Math.max(3.5, baseSpawn - (wave - 1) * 0.25);
+  const maxMeteors = speedMode === "slow" ? 3 : 4;
+  if (freezeLeft <= 0) {
+    spawnTimer += dt;
+    if (spawnTimer >= spawnInterval && meteors.length < maxMeteors) {
+      spawnTimer = 0;
+      spawnMeteor();
+    }
+  }
+
+  // Move meteors
+  for (let i = meteors.length - 1; i >= 0; i--) {
+    const m = meteors[i];
+    if (freezeLeft <= 0) m.y += m.speed * dt;
+    if (m.y + m.r >= H - 18) {
+      meteors.splice(i, 1);
+      hearts -= 1;
+      combo = 0;
+      shake = 8;
+      sfx("boom");
+      burst(m.x, H - 20, "#f87171", `💥 -1 ❤️`);
+      updateHUD();
+      if (hearts <= 0) { endGame(); return; }
+      if (meteors.length === 0) spawnMeteor();
+    }
+  }
+
+  // Update lasers & particles
+  lasers = lasers.filter(l => { l.life -= dt; return l.life > 0; });
+  particles = particles.filter(p => {
+    p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    return p.life > 0;
+  });
+
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function draw() {
+  ctx.save();
+  if (shake > 0) ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Stars
+  ctx.fillStyle = "rgba(255,255,255,0.45)";
+  stars.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Freeze tint
+  if (freezeLeft > 0) {
+    ctx.fillStyle = "rgba(56, 189, 248, 0.1)";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 13px Pretendard, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`❄️ 빙결 ${freezeLeft.toFixed(1)}s`, 12, 22);
+  }
+
+  // Defense line
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, H - 16);
+  ctx.lineTo(W, H - 16);
+  ctx.stroke();
+
+  // Turret
+  ctx.fillStyle = "#38bdf8";
+  ctx.beginPath();
+  ctx.moveTo(W/2, H - 26);
+  ctx.lineTo(W/2 - 14, H - 8);
+  ctx.lineTo(W/2 + 14, H - 8);
+  ctx.closePath();
+  ctx.fill();
+
+  // Lasers
+  lasers.forEach(l => {
+    ctx.strokeStyle = l.color;
+    ctx.lineWidth = 4;
+    ctx.globalAlpha = Math.min(1, l.life * 5);
+    ctx.beginPath();
+    ctx.moveTo(l.x1, l.y1);
+    ctx.lineTo(l.x2, l.y2);
+    ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+
+  // Meteors
+  meteors.forEach(m => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.fillStyle = freezeLeft > 0 ? "#0284c7" : "#1e293b";
+    ctx.fill();
+    ctx.lineWidth = m.boss ? 3.5 : 2.5;
+    ctx.strokeStyle = freezeLeft > 0 ? "#7dd3fc" : m.color;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${m.r > 25 ? 21 : 18}px Pretendard, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(m.num), m.x, m.y + 1);
+    ctx.restore();
+  });
+
+  // Particles
+  particles.forEach(p => {
+    ctx.globalAlpha = Math.max(0, p.life * 1.4);
+    if (p.text) {
+      ctx.fillStyle = p.color;
+      ctx.font = "800 14px Pretendard, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(p.text, p.x, p.y);
+    } else {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+renderCockpit();
+draw();
+</script>
+</body>
+</html>
