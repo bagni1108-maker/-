@@ -164,6 +164,13 @@
         <button class="sp-btn" data-lv="6" onclick="setLevelPref('6')">6단계 (71~99)</button>
       </div>
 
+      <div style="font-size:11.5px; color:var(--muted); font-weight:700; margin-bottom:4px;">곱하는 수</div>
+      <div class="pick-row" id="mulRow">
+        <button class="sp-btn active" data-ml="all" onclick="setMulPref('all')">전체 (1~9)</button>
+        <button class="sp-btn" data-ml="low" onclick="setMulPref('low')">1~5</button>
+        <button class="sp-btn" data-ml="high" onclick="setMulPref('high')">6~9</button>
+      </div>
+
       <div style="font-size:11.5px; color:var(--muted); font-weight:700; margin-bottom:4px;">속도 (1 느림 ~ 9 빠름)</div>
       <div class="pick-row" id="speedRow">
         <button class="sp-btn" data-sp="1" onclick="setSpeed(1)">1</button>
@@ -305,6 +312,7 @@ function sfx(type) {
 
 let stagePref = "auto";
 let levelPref = "seq"; // "seq" | "mix" | "1".."6"
+let mulPref = "all"; // "all" | "low" (1~5) | "high" (6~9)
 let speedLevel = 2; // 1..9
 let bestScore = Number(localStorage.getItem("mul_best") || 0);
 document.getElementById("bestEl").textContent = bestScore;
@@ -363,6 +371,11 @@ function setStagePref(st) {
   draw();
 }
 
+function setMulPref(ml) {
+  mulPref = ml;
+  document.querySelectorAll("#mulRow .sp-btn").forEach(b => b.classList.toggle("active", b.dataset.ml === ml));
+}
+
 function setSpeed(sp) {
   speedLevel = Number(sp);
   document.querySelectorAll("#speedRow .sp-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.sp) === speedLevel));
@@ -374,7 +387,10 @@ function pickMulForWave(w) {
     : getLevelInfo(w);
   let a = info.minA + Math.floor(Math.random() * (info.maxA - info.minA + 1));
   if (a % 10 === 0) a += 1;
-  const b = 2 + Math.floor(Math.random() * 8); // 2~9
+  let minB = 1, maxB = 9;
+  if (mulPref === "low") { minB = 1; maxB = 5; }
+  else if (mulPref === "high") { minB = 6; maxB = 9; }
+  const b = minB + Math.floor(Math.random() * (maxB - minB + 1));
   return { a, b, ans: a * b, label: `${a}×${b}` };
 }
 
