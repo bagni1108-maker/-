@@ -34,7 +34,7 @@
     padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line);
     font-size: 13px; font-weight: 800; gap: 6px;
   }
-  .top-left { display: flex; align-items: center; gap: 8px; }
+  .top-left { display: flex; align-items: center; gap: 7px; }
   .hearts { letter-spacing: 1px; font-size: 14px; }
   .chip { background: var(--panel-2); padding: 3px 8px; border-radius: 8px; font-size: 12px; }
   .chip-gold { color: var(--gold); }
@@ -47,14 +47,14 @@
   .stage-wrap {
     position: relative;
     flex: 1;
-    min-height: 180px;
+    min-height: 170px;
     background: radial-gradient(circle at 50% 20%, #172347 0%, #090d1a 100%);
     overflow: hidden;
   }
   canvas { width: 100%; height: 100%; display: block; }
 
   .overlay {
-    position: absolute; inset: 0; background: rgba(9, 13, 26, 0.86);
+    position: absolute; inset: 0; background: rgba(9, 13, 26, 0.88);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 20px; text-align: center; z-index: 10;
   }
@@ -66,7 +66,7 @@
     border: none; border-radius: 14px; padding: 13px 28px; font-size: 16px; font-weight: 900;
     cursor: pointer; font-family: inherit; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
   }
-  .speed-row { display: flex; gap: 6px; margin-bottom: 14px; }
+  .speed-row { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; justify-content: center; }
   .sp-btn {
     border: 1px solid var(--line); background: var(--panel-2); color: var(--muted);
     border-radius: 10px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
@@ -80,7 +80,7 @@
   }
   .target-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
   }
   .expr-row {
     display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1;
@@ -90,13 +90,13 @@
     border: 1px solid var(--line); border-radius: 10px; padding: 3px 5px; gap: 2px;
   }
   .slot-base {
-    min-width: 34px; height: 32px; border-radius: 7px; border: 1.5px solid var(--line);
-    background: var(--bg); color: var(--text); font-size: 16px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; padding: 0 5px;
+    min-width: 38px; height: 34px; border-radius: 7px; border: 1.5px solid var(--line);
+    background: var(--bg); color: var(--text); font-size: 17px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; padding: 0 6px;
   }
   .slot-exp {
-    min-width: 22px; height: 21px; border-radius: 6px; border: 1.5px solid var(--line);
-    background: var(--bg); color: var(--gold); font-size: 12px; font-weight: 800;
+    min-width: 24px; height: 22px; border-radius: 6px; border: 1.5px solid var(--line);
+    background: var(--bg); color: var(--gold); font-size: 12.5px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit;
   }
   .slot-active { border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.28); }
@@ -104,7 +104,7 @@
   .del-term { border: none; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; padding: 0 2px; }
   .add-term {
     border: 1px dashed var(--accent); background: transparent; color: var(--accent);
-    border-radius: 9px; padding: 5px 8px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+    border-radius: 9px; padding: 6px 9px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
   }
 
   .items-row { display: flex; gap: 5px; }
@@ -114,24 +114,33 @@
   }
   .item-btn:disabled { opacity: 0.35; }
 
-  .pad-grid {
-    display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-bottom: 6px;
+  /* 휴대폰 3x4 숫자 자판 + 우측 액션 열 */
+  .keypad-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.15fr;
+    gap: 6px;
   }
-  .exp-row {
-    display: grid; grid-template-columns: repeat(6, 1fr) 2fr; gap: 5px;
-  }
-  .k-btn {
+  .num-btn {
     border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
-    border-radius: 9px; padding: 8px 2px; font-size: 14px; font-weight: 800;
+    border-radius: 11px; height: 44px; font-size: 20px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .num-btn:active { transform: scale(0.94); background: #263357; }
+  .num-btn.sub { font-size: 14px; color: var(--muted); }
+  .act-side {
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--accent);
+    border-radius: 11px; height: 44px; font-size: 13px; font-weight: 800;
     cursor: pointer; font-family: inherit;
   }
-  .k-btn:active { transform: scale(0.93); }
-  .k-btn.exp-k { color: var(--gold); }
-  .k-btn.dim { opacity: 0.38; }
+  .act-side.gold { color: var(--gold); }
+  .act-side:active { transform: scale(0.95); }
   .fire-btn {
-    border: none; border-radius: 10px;
+    grid-row: span 2;
+    border: none; border-radius: 12px;
     background: linear-gradient(135deg, #22c55e, #16a34a); color: #052e16;
-    font-size: 14.5px; font-weight: 900; cursor: pointer; font-family: inherit;
+    font-size: 15px; font-weight: 900; cursor: pointer; font-family: inherit;
+    height: 94px;
   }
   .fire-btn:active { transform: scale(0.95); }
 </style>
@@ -183,19 +192,30 @@
       </div>
     </div>
 
-    <div class="pad-grid" id="primeGrid"></div>
-    <div class="exp-row">
-      <div id="expGrid" style="display:contents;"></div>
-      <button class="fire-btn" onclick="fireLaser()">🚀 발사!</button>
+    <div class="keypad-layout">
+      <button class="num-btn" onclick="pressDigit(1)">1</button>
+      <button class="num-btn" onclick="pressDigit(2)">2</button>
+      <button class="num-btn" onclick="pressDigit(3)">3</button>
+      <button class="act-side gold" id="toggleFieldBtn" onclick="toggleField()">지수 ↔ 밑</button>
+
+      <button class="num-btn" onclick="pressDigit(4)">4</button>
+      <button class="num-btn" onclick="pressDigit(5)">5</button>
+      <button class="num-btn" onclick="pressDigit(6)">6</button>
+      <button class="act-side" onclick="addTerm()">+ × 항</button>
+
+      <button class="num-btn" onclick="pressDigit(7)">7</button>
+      <button class="num-btn" onclick="pressDigit(8)">8</button>
+      <button class="num-btn" onclick="pressDigit(9)">9</button>
+      <button class="fire-btn" onclick="fireLaser()">🚀<br>발사!</button>
+
+      <button class="num-btn sub" onclick="clearTerms()">전체 C</button>
+      <button class="num-btn" onclick="pressDigit(0)">0</button>
+      <button class="num-btn sub" onclick="backspace()">⌫</button>
     </div>
   </div>
 
 <script>
 const PRIMES_100 = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
-const BASE_CHOICES = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
-const EXP_CHOICES = [1,2,3,4,5,6];
-const SUP = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹" };
-function toSup(n) { return String(n).split("").map(c => SUP[c] || c).join(""); }
 
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
@@ -212,12 +232,10 @@ function resize() {
 window.addEventListener("resize", resize);
 resize();
 
-// Stars background
 const stars = Array.from({ length: 45 }, () => ({
-  x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.5, s: Math.random() * 0.4 + 0.2
+  x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.5
 }));
 
-// Audio
 function sfx(type) {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return;
@@ -266,14 +284,15 @@ let freezeLeft = 0;
 let freezeItems = 2;
 let bombItems = 1;
 
-let meteors = []; // { id, num, x, y, speed, r, color, boss }
-let lasers = [];  // { x1, y1, x2, y2, life, color }
-let particles = []; // { x, y, vx, vy, life, color, text? }
+let meteors = [];
+let lasers = [];
+let particles = [];
 let lastTime = 0;
 let spawnTimer = 0;
 let shake = 0;
 
-let terms = [{ base: null, exp: 1 }];
+// baseStr: string while typing, expStr: string (default "1")
+let terms = [{ baseStr: "", expStr: "1" }];
 let cursor = { idx: 0, field: "base" };
 
 function setSpeed(sp) {
@@ -319,7 +338,7 @@ function startGame() {
   hearts = 3; score = 0; combo = 0; kills = 0; wave = 1;
   freezeLeft = 0; freezeItems = 2; bombItems = 1;
   meteors = []; lasers = []; particles = [];
-  terms = [{ base: null, exp: 1 }];
+  terms = [{ baseStr: "", expStr: "1" }];
   cursor = { idx: 0, field: "base" };
   running = true; paused = false;
   spawnTimer = 0;
@@ -353,9 +372,14 @@ function selectSlot(idx, field) {
   renderCockpit();
 }
 
+function toggleField() {
+  cursor.field = cursor.field === "base" ? "exp" : "base";
+  renderCockpit();
+}
+
 function addTerm() {
   if (terms.length >= 3) return;
-  terms.push({ base: null, exp: 1 });
+  terms.push({ baseStr: "", expStr: "1" });
   cursor = { idx: terms.length - 1, field: "base" };
   renderCockpit();
 }
@@ -367,16 +391,36 @@ function removeTerm(idx) {
   renderCockpit();
 }
 
-function pickBase(p) {
-  terms[cursor.idx].base = p;
-  cursor.field = "exp";
+function pressDigit(d) {
+  const t = terms[cursor.idx];
+  if (cursor.field === "base") {
+    if (t.baseStr === "" && d === 0) return;
+    if (t.baseStr.length >= 2) {
+      t.baseStr = String(d);
+    } else {
+      t.baseStr += String(d);
+    }
+  } else {
+    if (d === 0) return;
+    t.expStr = String(d);
+  }
   renderCockpit();
 }
 
-function pickExp(e) {
-  terms[cursor.idx].exp = e;
-  const nextEmpty = terms.findIndex((t, i) => i > cursor.idx && t.base === null);
-  if (nextEmpty !== -1) cursor = { idx: nextEmpty, field: "base" };
+function backspace() {
+  const t = terms[cursor.idx];
+  if (cursor.field === "base") {
+    if (t.baseStr.length > 0) t.baseStr = t.baseStr.slice(0, -1);
+  } else {
+    t.expStr = "1";
+    cursor.field = "base";
+  }
+  renderCockpit();
+}
+
+function clearTerms() {
+  terms = [{ baseStr: "", expStr: "1" }];
+  cursor = { idx: 0, field: "base" };
   renderCockpit();
 }
 
@@ -390,9 +434,9 @@ function renderCockpit() {
     html += `
       <div class="term-wrap">
         <button class="slot-base ${bActive ? "slot-active" : ""}" onclick="selectSlot(${i}, 'base')">
-          ${t.base !== null ? t.base : `<span style="color:var(--muted);font-size:11px;">밑</span>`}
+          ${t.baseStr !== "" ? t.baseStr : `<span style="color:var(--muted);font-size:11px;">밑</span>`}
         </button>
-        <button class="slot-exp ${eActive ? "slot-active" : ""}" onclick="selectSlot(${i}, 'exp')">${t.exp}</button>
+        <button class="slot-exp ${eActive ? "slot-active" : ""}" onclick="selectSlot(${i}, 'exp')">${t.expStr}</button>
         ${terms.length > 1 ? `<button class="del-term" onclick="removeTerm(${i})">×</button>` : ""}
       </div>
     `;
@@ -400,19 +444,8 @@ function renderCockpit() {
   if (terms.length < 3) html += `<button class="add-term" onclick="addTerm()">+항</button>`;
   exprEl.innerHTML = html;
 
-  document.getElementById("primeGrid").innerHTML = BASE_CHOICES.map(p =>
-    `<button class="k-btn ${cursor.field !== "base" ? "dim" : ""}" onclick="pickBase(${p})">${p}</button>`
-  ).join("") + `<button class="k-btn" style="color:var(--red);" onclick="clearTerms()">C</button>`;
-
-  document.getElementById("expGrid").innerHTML = EXP_CHOICES.map(e =>
-    `<button class="k-btn exp-k ${cursor.field !== "exp" ? "dim" : ""}" onclick="pickExp(${e})">${e}</button>`
-  ).join("");
-}
-
-function clearTerms() {
-  terms = [{ base: null, exp: 1 }];
-  cursor = { idx: 0, field: "base" };
-  renderCockpit();
+  const tBtn = document.getElementById("toggleFieldBtn");
+  tBtn.textContent = cursor.field === "base" ? "→ 지수 입력" : "→ 밑 입력";
 }
 
 function burst(x, y, color, label) {
@@ -426,24 +459,38 @@ function burst(x, y, color, label) {
   }
 }
 
+function toast(msg) {
+  particles.push({ x: W/2, y: H - 34, vx: 0, vy: -28, life: 1.1, color: "#f87171", text: msg });
+}
+
 function fireLaser() {
   if (!running || paused) return;
-  if (terms.some(t => t.base === null)) {
-    particles.push({ x: W/2, y: H-30, vx: 0, vy: -30, life: 0.8, color: "#f87171", text: "밑을 채우세요!" });
+  if (terms.some(t => t.baseStr === "")) {
+    toast("밑을 입력해 주세요!");
     sfx("miss");
     return;
   }
-  const bases = terms.map(t => t.base);
+  const parsed = terms.map(t => ({ b: Number(t.baseStr), e: Number(t.expStr || "1") }));
+
+  // 소수 판별
+  const nonPrime = parsed.find(x => !PRIMES_100.includes(x.b));
+  if (nonPrime) {
+    toast(`${nonPrime.b}는 소수가 아니에요!`);
+    sfx("miss");
+    return;
+  }
+
+  // 중복 밑 판별
+  const bases = parsed.map(x => x.b);
   if (new Set(bases).size !== bases.length) {
-    particles.push({ x: W/2, y: H-30, vx: 0, vy: -30, life: 0.9, color: "#f87171", text: "같은 밑은 지수로 합치세요!" });
+    toast("같은 밑은 지수로 합쳐요!");
     sfx("miss");
     return;
   }
 
   let prod = 1;
-  terms.forEach(t => { prod *= Math.pow(t.base, t.exp); });
+  parsed.forEach(x => { prod *= Math.pow(x.b, x.e); });
 
-  // 일치하는 가장 아래 운석 찾기
   const targets = meteors.filter(m => m.num === prod).sort((a, b) => b.y - a.y);
   if (targets.length > 0) {
     const hit = targets[0];
@@ -464,11 +511,10 @@ function fireLaser() {
     if (meteors.length === 0) spawnMeteor();
     updateHUD();
   } else {
-    // 빗나감: 레이저가 허공으로 날아감
     lasers.push({ x1: W/2, y1: H - 14, x2: W/2 + (Math.random()-0.5)*100, y2: 10, life: 0.18, color: "#f87171" });
     combo = 0;
     sfx("miss");
-    particles.push({ x: W/2, y: H - 36, vx: 0, vy: -30, life: 0.9, color: "#f87171", text: `= ${prod} (목표 없음!)` });
+    toast(`= ${prod} (목표 없음!)`);
     updateHUD();
   }
 }
@@ -524,7 +570,6 @@ function loop(now) {
     }
   }
 
-  // Move meteors
   for (let i = meteors.length - 1; i >= 0; i--) {
     const m = meteors[i];
     if (freezeLeft <= 0) m.y += m.speed * dt;
@@ -541,7 +586,6 @@ function loop(now) {
     }
   }
 
-  // Update lasers & particles
   lasers = lasers.filter(l => { l.life -= dt; return l.life > 0; });
   particles = particles.filter(p => {
     p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
@@ -555,10 +599,8 @@ function loop(now) {
 function draw() {
   ctx.save();
   if (shake > 0) ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
-
   ctx.clearRect(0, 0, W, H);
 
-  // Stars
   ctx.fillStyle = "rgba(255,255,255,0.45)";
   stars.forEach(s => {
     ctx.beginPath();
@@ -566,7 +608,6 @@ function draw() {
     ctx.fill();
   });
 
-  // Freeze tint
   if (freezeLeft > 0) {
     ctx.fillStyle = "rgba(56, 189, 248, 0.1)";
     ctx.fillRect(0, 0, W, H);
@@ -576,36 +617,21 @@ function draw() {
     ctx.fillText(`❄️ 빙결 ${freezeLeft.toFixed(1)}s`, 12, 22);
   }
 
-  // Defense line
   ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
   ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, H - 16);
-  ctx.lineTo(W, H - 16);
-  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, H - 16); ctx.lineTo(W, H - 16); ctx.stroke();
 
-  // Turret
   ctx.fillStyle = "#38bdf8";
-  ctx.beginPath();
-  ctx.moveTo(W/2, H - 26);
-  ctx.lineTo(W/2 - 14, H - 8);
-  ctx.lineTo(W/2 + 14, H - 8);
-  ctx.closePath();
-  ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W/2, H - 26); ctx.lineTo(W/2 - 14, H - 8); ctx.lineTo(W/2 + 14, H - 8); ctx.closePath(); ctx.fill();
 
-  // Lasers
   lasers.forEach(l => {
     ctx.strokeStyle = l.color;
     ctx.lineWidth = 4;
     ctx.globalAlpha = Math.min(1, l.life * 5);
-    ctx.beginPath();
-    ctx.moveTo(l.x1, l.y1);
-    ctx.lineTo(l.x2, l.y2);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x2, l.y2); ctx.stroke();
   });
   ctx.globalAlpha = 1;
 
-  // Meteors
   meteors.forEach(m => {
     ctx.save();
     ctx.beginPath();
@@ -624,7 +650,6 @@ function draw() {
     ctx.restore();
   });
 
-  // Particles
   particles.forEach(p => {
     ctx.globalAlpha = Math.max(0, p.life * 1.4);
     if (p.text) {
