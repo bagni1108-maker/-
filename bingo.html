@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="약수 찾기 빙고 게임">
+<title>약수 찾기 빙고 게임</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --card-2: #eef2f9;
+    --text: #162032;
+    --muted: #5d6a82;
+    --line: #dce3f0;
+    --accent: #3b5bdb;
+    --accent-soft: #edf2ff;
+    --green: #0ca678;
+    --green-soft: #e6fcf5;
+    --red: #e03131;
+    --red-soft: #fff5f5;
+    --amber: #f08c00;
+    --amber-soft: #fff9db;
+    --p1: #3b5bdb;
+    --p1-soft: #dbe4ff;
+    --p2: #d9480f;
+    --p2-soft: #ffe8cc;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e131d;
+      --card: #171e2c;
+      --card-2: #20293b;
+      --text: #eef3fc;
+      --muted: #9aa7bd;
+      --line: #2a354b;
+      --accent: #748ffc;
+      --accent-soft: rgba(116, 143, 252, 0.16);
+      --green: #38d9a9;
+      --green-soft: rgba(56, 217, 169, 0.16);
+      --red: #ff6b6b;
+      --red-soft: rgba(255, 107, 107, 0.16);
+      --amber: #fcc419;
+      --amber-soft: rgba(252, 196, 25, 0.16);
+      --p1: #748ffc;
+      --p1-soft: rgba(116, 143, 252, 0.25);
+      --p2: #ff922b;
+      --p2-soft: rgba(255, 146, 43, 0.25);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 10px;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    flex-wrap: wrap;
+  }
+  .title-box h1 { margin: 0; font-size: 18px; font-weight: 800; }
+  .title-box p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--card-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.08s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+  }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary { color: #0e131d; }
+  }
+  .btn.green {
+    background: var(--green);
+    color: #fff;
+    border-color: transparent;
+  }
+  .btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Setup screen */
+  .setup-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .sec-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 14px 0 8px;
+  }
+  .sec-title:first-child { margin-top: 0; }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .opt-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .opt-btn strong { display: block; font-size: 14px; }
+  .opt-btn span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .rule-box {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--card-2);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .rule-box b { color: var(--text); }
+
+  /* Game layout */
+  .game-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 860px) {
+    .game-grid {
+      grid-template-columns: 1.35fr 0.9fr;
+      align-items: start;
+    }
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Target bar */
+  .target-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .target-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .round-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .timer-pill {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-pill.urgent {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  .target-num-box {
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .target-label { font-size: 12px; color: var(--muted); }
+  .target-num {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    margin: 2px 0;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .target-hint {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    min-height: 20px;
+  }
+  .target-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .turn-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--p1-soft);
+    color: var(--p1);
+  }
+  .turn-banner.p2 {
+    background: var(--p2-soft);
+    color: var(--p2);
+  }
+
+  .feedback {
+    min-height: 40px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--card-2);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+  }
+  .feedback.ok { background: var(--green-soft); color: var(--green); }
+  .feedback.err { background: var(--red-soft); color: var(--red); }
+
+  /* Bingo board */
+  .board-wrap {
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .board {
+    display: grid;
+    gap: 3px;
+    width: 100%;
+    user-select: none;
+  }
+  .cell {
+    min-width: 0;
+    aspect-ratio: 1 / 0.92;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    color: var(--text);
+    border-radius: 7px;
+    font-family: inherit;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1px;
+    cursor: pointer;
+    transition: transform 0.08s, background 0.15s, border-color 0.15s;
+    line-height: 1.05;
+    overflow: hidden;
+    letter-spacing: -0.35px;
+  }
+  .board.size-8 .cell { font-size: clamp(8.5px, 2.15vw, 13px); border-radius: 6px; }
+  .board.size-5 .cell { font-size: clamp(13px, 3vw, 16px); }
+  .board.size-3 .cell { font-size: clamp(16px, 4vw, 20px); }
+
+  .cell sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
+  .cell:active { transform: scale(0.94); }
+  .cell.mark-p1 {
+    background: var(--p1);
+    color: #fff;
+    border-color: transparent;
+  }
+  .cell.mark-p2 {
+    background: var(--p2);
+    color: #fff;
+    border-color: transparent;
+  }
+  .cell.bingo-line {
+    box-shadow: 0 0 0 2.5px var(--amber) inset, 0 0 10px rgba(240, 140, 0, 0.45);
+    animation: pop 0.35s ease;
+  }
+  .cell.shake {
+    animation: shake 0.32s ease;
+    border-color: var(--red);
+    background: var(--red-soft);
+  }
+  .cell.missed {
+    outline: 2px dashed var(--amber);
+    outline-offset: -2px;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.92); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .stat-box {
+    background: var(--card-2);
+    border-radius: 12px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .stat-box .lbl { font-size: 11px; color: var(--muted); }
+  .stat-box .val { font-size: 16px; font-weight: 800; }
+
+  .bingo-banner {
+    display: none;
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f59f00, #f76707);
+    color: #fff;
+    text-align: center;
+    font-weight: 800;
+  }
+  .bingo-banner.show { display: block; }
+  .bingo-banner h2 { margin: 0 0 4px; font-size: 20px; }
+  .bingo-banner p { margin: 0 0 10px; font-size: 13px; opacity: 0.95; }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .toolbar .btn { flex: 1; min-width: 100px; text-align: center; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title-box">
+      <h1>🎯 약수 찾기 빙고 게임</h1>
+      <p>주어진 수의 약수를 소인수분해로 빠르게 찾아 빙고를 완성하세요!</p>
+    </div>
+    <button class="btn" id="backSetupBtn" onclick="backToSetup()" style="display:none;">⚙️ 설정으로</button>
+  </div>
+
+  <!-- 설정 화면 -->
+  <div id="setupScreen" class="setup-card">
+    <div class="sec-title">1. 빙고판 선택</div>
+    <div class="opt-grid" id="boardOpts">
+      <button class="opt-btn selected" data-val="textbook" onclick="pickOpt('board', 'textbook', this)">
+        <strong>📘 교과서 8×8 실전판</strong>
+        <span>교과서 25쪽 모둠 빙고판 그대로</span>
+      </button>
+      <button class="opt-btn" data-val="random5" onclick="pickOpt('board', 'random5', this)">
+        <strong>⚡ 5×5 스피드 판</strong>
+        <span>매번 새로 섞이는 25칸 연습</span>
+      </button>
+      <button class="opt-btn" data-val="mini3" onclick="pickOpt('board', 'mini3', this)">
+        <strong>🌱 3×3 맛보기 (24)</strong>
+        <span>교과서 연습판으로 규칙 익히기</span>
+      </button>
+    </div>
+
+    <div class="sec-title">2. 대결 방식</div>
+    <div class="opt-grid" id="modeOpts">
+      <button class="opt-btn selected" data-val="solo" onclick="pickOpt('mode', 'solo', this)">
+        <strong>👤 혼자 도전</strong>
+        <span>가장 적은 라운드로 빙고!</span>
+      </button>
+      <button class="opt-btn" data-val="ai" onclick="pickOpt('mode', 'ai', this)">
+        <strong>🤖 AI와 대결</strong>
+        <span>번갈아 약수를 찾아 먼저 빙고!</span>
+      </button>
+      <button class="opt-btn" data-val="pvp" onclick="pickOpt('mode', 'pvp', this)">
+        <strong>👥 둘이서 대결</strong>
+        <span>한 화면에서 P1 vs P2 번갈아 찾기</span>
+      </button>
+    </div>
+
+    <div class="sec-title">3. 목표 빙고 줄 & 제한 시간</div>
+    <div class="opt-grid">
+      <button class="opt-btn selected" data-val="1" onclick="pickOpt('goal', 1, this)">
+        <strong>🏆 1줄 빙고 (기본)</strong>
+        <span>가로·세로·대각선 1줄 먼저 완성</span>
+      </button>
+      <button class="opt-btn" data-val="2" onclick="pickOpt('goal', 2, this)">
+        <strong>🔥 2줄 빙고</strong>
+        <span>조금 더 오래 즐기는 2줄 대결</span>
+      </button>
+      <button class="opt-btn" data-val="3" onclick="pickOpt('goal', 3, this)">
+        <strong>👑 3줄 빙고</strong>
+        <span>8×8 판에 어울리는 본격 대결</span>
+      </button>
+    </div>
+
+    <div class="opt-grid" style="margin-top:8px;">
+      <button class="opt-btn" data-val="30" onclick="pickOpt('time', 30, this)">
+        <strong>⏱️ 30초 제한</strong>
+        <span>빠른 암산 순발력 모드</span>
+      </button>
+      <button class="opt-btn selected" data-val="45" onclick="pickOpt('time', 45, this)">
+        <strong>⏳ 45초 제한</strong>
+        <span>생각하며 찾기 적당한 시간</span>
+      </button>
+      <button class="opt-btn" data-val="0" onclick="pickOpt('time', 0, this)">
+        <strong>🌿 시간 무제한</strong>
+        <span>천천히 소인수분해 연습</span>
+      </button>
+    </div>
+
+    <div class="rule-box">
+      <b>💡 승리 전략:</b> 큰 수가 나오면 먼저 <b>소인수분해</b>해 보세요! 예를 들어 <b>252 = 2²×3²×7</b>이면, 빙고판에서 2가 2개 이하, 3이 2개 이하, 7이 1개 이하로만 곱해진 칸은 모두 약수예요.
+    </div>
+
+    <div style="margin-top:16px;">
+      <button class="btn primary" style="width:100%; padding:13px; font-size:15px;" onclick="startGame()">🚀 게임 시작하기</button>
+    </div>
+  </div>
+
+  <!-- 게임 화면 -->
+  <div id="gameScreen" class="game-grid hidden">
+    <div class="panel">
+      <div class="board-wrap">
+        <div id="board" class="board size-8"></div>
+      </div>
+      <div class="bingo-banner" id="bingoBanner">
+        <h2 id="bingoTitle">🎉 BINGO!</h2>
+        <p id="bingoDesc"></p>
+        <button class="btn" style="background:#fff; color:#d9480f;" onclick="startGame()">🔄 새 판 다시 하기</button>
+      </div>
+    </div>
+
+    <div class="panel target-card">
+      <div class="target-top">
+        <span class="round-pill" id="roundPill">라운드 1</span>
+        <span class="timer-pill" id="timerPill">45초</span>
+      </div>
+
+      <div id="turnBanner" class="turn-banner">
+        <span id="turnText">👤 내 차례</span>
+        <span id="scoreText">빙고 0줄 · 0점</span>
+      </div>
+
+      <div class="target-num-box">
+        <div class="target-label">이 수의 약수를 빙고판에서 모두 찾으세요!</div>
+        <div class="target-num" id="targetNum">36</div>
+        <div class="target-hint" id="targetHint"></div>
+        <div class="target-meta" id="targetMeta"></div>
+      </div>
+
+      <div class="feedback" id="feedback">약수라고 생각되는 칸을 눌러 보세요!</div>
+
+      <div class="toolbar">
+        <button class="btn" id="hintBtn" onclick="toggleHint()">🔍 소인수분해 힌트</button>
+        <button class="btn primary" id="nextBtn" onclick="nextRound()">➡️ 다음 숫자</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="lbl" id="s1Lbl">내 점수</div>
+          <div class="val" id="s1Val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl" id="s2Lbl">내 빙고</div>
+          <div class="val" id="s2Val">0줄</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl" id="s3Lbl">남은 약수</div>
+          <div class="val" id="s3Val">0개</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 교과서 25쪽 8x8 모둠 빙고판 (64칸)
+const TEXTBOOK_8X8 = [
+  "2^2×3^2", "2×5×7", "2×7", "7×11", "2×3^2×7", "3×7", "2^2×7", "2^3×5",
+  "2^2×3×11", "77", "5×7^2", "2×54", "108", "2×5", "2^2×3×7", "105",
+  "2^2×7^2", "63", "2×55", "3×7^2", "32", "33×7", "72", "6×3",
+  "18", "5×11", "27", "231", "7", "2×3×5^2", "3^2×5", "2^2×5×7",
+  "2×3^2×7", "2×35", "2^2×3", "2", "126", "10×7", "4", "2×9",
+  "4^2×3", "14", "2×3×11", "198", "120", "2×5×11", "2^3×5^2", "3^2×5×7",
+  "2^2×3×5^2", "2^2×5×7", "24×3", "3×11", "2^2×4", "3×5×7", "50", "2×3",
+  "24", "2^2×11", "2×3^2", "2^2×35", "8×9", "2×6", "2^2×11", "180"
+];
+
+const TEXTBOOK_TARGETS = [36, 220, 252, 630, 462, 660, 1260, 840, 69300, 376];
+
+const MINI_3X3 = [
+  "7×2", "3^2×5", "8",
+  "2^2×6", "11", "2×3×5",
+  "13", "2×2×3", "3×7"
+];
+
+const RANDOM_POOL_LABELS = [
+  "2", "3", "4", "5", "7", "2×3", "2×5", "2×7", "3×5", "3×7",
+  "2^2×3", "2^2×5", "2×3^2", "2^2×7", "3^2×5", "2×3×5", "2×3×7",
+  "18", "24", "27", "32", "36", "45", "50", "63", "72", "77", "105", "108", "120", "126",
+  "2^3×3", "2^2×3^2", "2×5×7", "3×11", "5×11", "7×11", "2^2×11"
+];
+const RANDOM_TARGETS = [24, 36, 60, 72, 84, 90, 108, 120, 140, 168, 180, 210, 252, 315, 360, 420, 630, 840];
+
+let cfg = { board: "textbook", mode: "solo", goal: 1, time: 45 };
+let state = {};
+let timerHandle = null;
+let audioCtx = null;
+
+function playTone(freq, dur, type = "sine") {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (_) {}
+}
+
+function evalLabel(str) {
+  const parts = str.split("×");
+  let prod = 1;
+  for (const p of parts) {
+    if (p.includes("^")) {
+      const [b, e] = p.split("^").map(Number);
+      prod *= Math.pow(b, e);
+    } else {
+      prod *= Number(p);
+    }
+  }
+  return prod;
+}
+
+function formatHTML(str) {
+  return str.replace(/\^(\d+)/g, "<sup>$1</sup>");
+}
+
+function primeFactorStr(n) {
+  if (n <= 1) return String(n);
+  let x = n;
+  const map = [];
+  for (let d = 2; d * d <= x; d++) {
+    let cnt = 0;
+    while (x % d === 0) { x /= d; cnt++; }
+    if (cnt > 0) map.push(cnt === 1 ? `${d}` : `${d}<sup>${cnt}</sup>`);
+  }
+  if (x > 1) map.push(`${x}`);
+  return map.join("×");
+}
+
+function pickOpt(key, val, btn) {
+  cfg[key] = val;
+  const parent = btn.parentElement;
+  parent.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+function backToSetup() {
+  clearInterval(timerHandle);
+  document.getElementById("setupScreen").classList.remove("hidden");
+  document.getElementById("gameScreen").classList.add("hidden");
+  document.getElementById("backSetupBtn").style.display = "none";
+}
+
+function buildCells() {
+  if (cfg.board === "textbook") {
+    return TEXTBOOK_8X8.map((lbl, i) => ({ idx: i, label: lbl, val: evalLabel(lbl), owner: 0 }));
+  }
+  if (cfg.board === "mini3") {
+    return MINI_3X3.map((lbl, i) => ({ idx: i, label: lbl, val: evalLabel(lbl), owner: 0 }));
+  }
+  const shuffled = [...RANDOM_POOL_LABELS].sort(() => Math.random() - 0.5).slice(0, 25);
+  return shuffled.map((lbl, i) => ({ idx: i, label: lbl, val: evalLabel(lbl), owner: 0 }));
+}
+
+function buildTargetQueue() {
+  if (cfg.board === "mini3") return [24, 60, 84, 210];
+  if (cfg.board === "textbook") return [...TEXTBOOK_TARGETS];
+  return [...RANDOM_TARGETS].sort(() => Math.random() - 0.5);
+}
+
+function startGame() {
+  clearInterval(timerHandle);
+  const size = cfg.board === "textbook" ? 8 : (cfg.board === "mini3" ? 3 : 5);
+  state = {
+    size,
+    cells: buildCells(),
+    targets: buildTargetQueue(),
+    round: 0,
+    turn: 1, // 1: P1(나), 2: P2/AI
+    scores: { 1: 0, 2: 0 },
+    bingos: { 1: 0, 2: 0 },
+    winningLines: [],
+    showHint: false,
+    timeLeft: cfg.time,
+    over: false,
+    aiBusy: false
+  };
+
+  document.getElementById("setupScreen").classList.add("hidden");
+  document.getElementById("gameScreen").classList.remove("hidden");
+  document.getElementById("backSetupBtn").style.display = "inline-block";
+  document.getElementById("bingoBanner").classList.remove("show");
+
+  const boardEl = document.getElementById("board");
+  boardEl.className = `board size-${size}`;
+  boardEl.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+
+  renderAll();
+  startRoundTimer();
+}
+
+function currentTarget() {
+  return state.targets[state.round % state.targets.length];
+}
+
+function startRoundTimer() {
+  clearInterval(timerHandle);
+  state.timeLeft = cfg.time;
+  updateTimerUI();
+  if (cfg.time === 0) return;
+  timerHandle = setInterval(() => {
+    if (state.over || state.aiBusy) return;
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(timerHandle);
+      setFeedback("⏰ 시간 종료! 다음 숫자로 넘어가세요.", "err");
+      if (cfg.mode !== "solo") {
+        setTimeout(() => { if (!state.over) nextRound(); }, 900);
+      }
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const el = document.getElementById("timerPill");
+  if (cfg.time === 0) {
+    el.textContent = "무제한";
+    el.className = "timer-pill";
+  } else {
+    el.textContent = `${state.timeLeft}초`;
+    el.className = state.timeLeft <= 10 ? "timer-pill urgent" : "timer-pill";
+  }
+}
+
+function getLines(size) {
+  const lines = [];
+  for (let r = 0; r < size; r++) {
+    const row = [];
+    for (let c = 0; c < size; c++) row.push(r * size + c);
+    lines.push(row);
+  }
+  for (let c = 0; c < size; c++) {
+    const col = [];
+    for (let r = 0; r < size; r++) col.push(r * size + c);
+    lines.push(col);
+  }
+  const d1 = [], d2 = [];
+  for (let i = 0; i < size; i++) {
+    d1.push(i * size + i);
+    d2.push(i * size + (size - 1 - i));
+  }
+  lines.push(d1, d2);
+  return lines;
+}
+
+function checkBingos(player) {
+  const lines = getLines(state.size);
+  const completed = [];
+  for (const line of lines) {
+    if (line.every(idx => state.cells[idx].owner === player)) {
+      completed.push(line);
+    }
+  }
+  return completed;
+}
+
+function countRemainingDivisors() {
+  const t = currentTarget();
+  return state.cells.filter(c => c.owner === 0 && t % c.val === 0).length;
+}
+
+function setFeedback(msg, kind = "") {
+  const el = document.getElementById("feedback");
+  el.innerHTML = msg;
+  el.className = "feedback" + (kind ? " " + kind : "");
+}
+
+function toggleHint() {
+  state.showHint = !state.showHint;
+  document.getElementById("hintBtn").classList.toggle("active", state.showHint);
+  renderTarget();
+}
+
+function clickCell(idx) {
+  if (state.over || state.aiBusy) return;
+  if (cfg.time > 0 && state.timeLeft <= 0) {
+    setFeedback("시간이 끝났어요! '다음 숫자'를 눌러 주세요.", "err");
+    return;
+  }
+  const cell = state.cells[idx];
+  if (cell.owner !== 0) return;
+
+  const t = currentTarget();
+  if (t % cell.val === 0) {
+    cell.owner = state.turn;
+    state.scores[state.turn] += 10;
+    playTone(587, 0.12);
+    setFeedback(`⭕ 정답! ${formatHTML(cell.label)} (= ${cell.val})은(는) ${t}의 약수예요!`, "ok");
+
+    const lines = checkBingos(state.turn);
+    state.bingos[state.turn] = lines.length;
+    if (lines.length >= cfg.goal) {
+      finishGame(state.turn, lines);
+      return;
+    }
+    renderAll();
+
+    if (cfg.mode === "ai" && state.turn === 1) {
+      // AI도 같은 라운드에서 한 칸 찾거나 다음 차례로
+      if (countRemainingDivisors() > 0) {
+        triggerAI();
+      } else {
+        setFeedback("이 숫자의 약수를 모두 찾았어요! 다음 숫자로 넘어가요.", "ok");
+      }
+    } else if (cfg.mode === "pvp") {
+      state.turn = state.turn === 1 ? 2 : 1;
+      renderTurnAndStats();
+    }
+  } else {
+    state.scores[state.turn] = Math.max(0, state.scores[state.turn] - 2);
+    playTone(210, 0.18, "triangle");
+    const btn = document.getElementById("cell-" + idx);
+    if (btn) {
+      btn.classList.remove("shake");
+      void btn.offsetWidth;
+      btn.classList.add("shake");
+    }
+    setFeedback(`❌ ${formatHTML(cell.label)} (= ${cell.val} = ${primeFactorStr(cell.val)})은(는) ${t}의 약수가 아니에요!`, "err");
+    renderTurnAndStats();
+  }
+}
+
+function triggerAI() {
+  state.aiBusy = true;
+  state.turn = 2;
+  renderTurnAndStats();
+  setTimeout(() => {
+    if (state.over) return;
+    const t = currentTarget();
+    const candidates = state.cells.filter(c => c.owner === 0 && t % c.val === 0);
+    if (candidates.length > 0) {
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      pick.owner = 2;
+      state.scores[2] += 10;
+      playTone(440, 0.1);
+      setFeedback(`🤖 AI가 ${formatHTML(pick.label)} (= ${pick.val})을(를) 찾았어요! 다시 내 차례!`, "");
+      const lines = checkBingos(2);
+      state.bingos[2] = lines.length;
+      if (lines.length >= cfg.goal) {
+        state.aiBusy = false;
+        finishGame(2, lines);
+        return;
+      }
+    }
+    state.aiBusy = false;
+    state.turn = 1;
+    renderAll();
+  }, 650);
+}
+
+function nextRound() {
+  if (state.over || state.aiBusy) return;
+  state.round++;
+  state.showHint = false;
+  document.getElementById("hintBtn").classList.remove("active");
+  if (cfg.mode === "pvp") state.turn = (state.round % 2) + 1;
+  else state.turn = 1;
+  setFeedback(`새 숫자 ${currentTarget()}! 약수를 찾아보세요.`, "");
+  renderAll();
+  startRoundTimer();
+}
+
+function finishGame(winner, lines) {
+  state.over = true;
+  clearInterval(timerHandle);
+  state.winningLines = lines.flat();
+  playTone(659, 0.14);
+  setTimeout(() => playTone(784, 0.16), 130);
+  setTimeout(() => playTone(1046, 0.25), 260);
+  renderAll();
+
+  const banner = document.getElementById("bingoBanner");
+  const title = document.getElementById("bingoTitle");
+  const desc = document.getElementById("bingoDesc");
+  if (cfg.mode === "solo") {
+    title.textContent = `🎉 ${cfg.goal}줄 빙고 완성!`;
+    desc.textContent = `${state.round + 1}라운드 만에 ${state.scores[1]}점으로 클리어했어요!`;
+  } else if (cfg.mode === "ai") {
+    title.textContent = winner === 1 ? "🏆 내가 AI를 이겼어요!" : "🤖 AI가 먼저 빙고!";
+    desc.textContent = `내 점수 ${state.scores[1]}점 vs AI ${state.scores[2]}점 (${state.round + 1}라운드)`;
+  } else {
+    title.textContent = `🏆 플레이어 ${winner} 승리!`;
+    desc.textContent = `P1 ${state.scores[1]}점 · P2 ${state.scores[2]}점 (${state.round + 1}라운드)`;
+  }
+  banner.classList.add("show");
+}
+
+function renderBoard() {
+  const boardEl = document.getElementById("board");
+  const winSet = new Set(state.winningLines);
+  boardEl.innerHTML = state.cells.map(c => {
+    const cls = ["cell"];
+    if (c.owner === 1) cls.push("mark-p1");
+    if (c.owner === 2) cls.push("mark-p2");
+    if (winSet.has(c.idx)) cls.push("bingo-line");
+    return `<button id="cell-${c.idx}" class="${cls.join(" ")}" onclick="clickCell(${c.idx})">${formatHTML(c.label)}</button>`;
+  }).join("");
+}
+
+function renderTarget() {
+  const t = currentTarget();
+  document.getElementById("roundPill").textContent = `라운드 ${state.round + 1}`;
+  document.getElementById("targetNum").textContent = t.toLocaleString();
+  document.getElementById("targetHint").innerHTML = state.showHint ? `= ${primeFactorStr(t)}` : "";
+  const rem = countRemainingDivisors();
+  document.getElementById("targetMeta").textContent = `아직 안 칠한 약수가 판에 ${rem}개 있어요`;
+}
+
+function renderTurnAndStats() {
+  const tb = document.getElementById("turnBanner");
+  const tt = document.getElementById("turnText");
+  const st = document.getElementById("scoreText");
+
+  if (cfg.mode === "solo") {
+    tb.className = "turn-banner";
+    tt.textContent = "👤 혼자 도전 중";
+    st.textContent = `목표 ${cfg.goal}줄 중 ${state.bingos[1]}줄`;
+    document.getElementById("s1Lbl").textContent = "점수";
+    document.getElementById("s1Val").textContent = state.scores[1];
+    document.getElementById("s2Lbl").textContent = "완성 빙고";
+    document.getElementById("s2Val").textContent = `${state.bingos[1]}줄`;
+  } else {
+    const isP2 = state.turn === 2;
+    tb.className = isP2 ? "turn-banner p2" : "turn-banner";
+    tt.textContent = isP2 ? (cfg.mode === "ai" ? "🤖 AI 생각 중..." : "🟠 플레이어 2 차례") : "🔵 플레이어 1 차례";
+    st.textContent = `P1 ${state.bingos[1]}줄 · ${cfg.mode === "ai" ? "AI" : "P2"} ${state.bingos[2]}줄`;
+    document.getElementById("s1Lbl").textContent = "P1 점수";
+    document.getElementById("s1Val").textContent = state.scores[1];
+    document.getElementById("s2Lbl").textContent = cfg.mode === "ai" ? "AI 점수" : "P2 점수";
+    document.getElementById("s2Val").textContent = state.scores[2];
+  }
+  document.getElementById("s3Val").textContent = `${countRemainingDivisors()}개`;
+}
+
+function renderAll() {
+  renderBoard();
+  renderTarget();
+  renderTurnAndStats();
+}
+</script>
+</body>
+</html>

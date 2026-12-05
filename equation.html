@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="일차방정식 저울 탐험">
+  <title>일차방정식 저울 탐험</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1b1f2a;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --primary: #0ea5e9;
+      --primary-soft: #e0f2fe;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --x-pos: #4f46e5;
+      --x-neg: #ec4899;
+      --one-pos: #0ea5e9;
+      --one-neg: #f97316;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #38bdf8;
+        --primary-soft: rgba(56, 189, 248, 0.16);
+        --green: #4ade80;
+        --green-soft: rgba(34, 197, 94, 0.16);
+        --red: #f87171;
+        --red-soft: rgba(239, 68, 68, 0.16);
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .app { max-width: 960px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 1.35rem;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .stats { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .layout { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .level-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .eq-banner {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .scale-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+    }
+
+    .beam-wrap {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr;
+      align-items: end;
+      gap: 6px;
+    }
+
+    .pan {
+      min-height: 120px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px;
+      position: relative;
+    }
+
+    .pan-label {
+      width: 100%;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .eq-sign {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      align-self: center;
+    }
+
+    .beam-bar {
+      width: 82%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .fulcrum {
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-bottom: 22px solid var(--primary);
+    }
+
+    .tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      user-select: none;
+    }
+
+    .tile.x-pos { background: var(--x-pos); width: 46px; height: 32px; }
+    .tile.x-neg { background: var(--x-neg); width: 46px; height: 32px; }
+    .tile.one-pos { background: var(--one-pos); width: 30px; height: 30px; }
+    .tile.one-neg { background: var(--one-neg); width: 30px; height: 30px; }
+
+    .ops-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.08s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+
+    .guide-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); border: 1px solid var(--green); }
+    .feedback.err { background: var(--red-soft); border: 1px solid var(--red); }
+
+    .answer-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .num-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>⚖️ 일차방정식 저울 탐험</h1>
+        <p>양쪽에 똑같은 수를 더하거나 빼서 x 혼자 남기면 답이 보여요</p>
+      </div>
+      <div class="stats">
+        <div class="pill">⭐ 해결 <span id="st-solved">0</span></div>
+        <div class="pill">🔥 연속 <span id="st-streak">0</span></div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <div class="eq-banner" id="eq-text">x + 3 = 7</div>
+
+        <div class="scale-stage">
+          <div class="beam-wrap">
+            <div class="pan" id="pan-left"></div>
+            <div class="eq-sign">=</div>
+            <div class="pan" id="pan-right"></div>
+          </div>
+          <div class="beam-bar"></div>
+          <div class="fulcrum"></div>
+        </div>
+
+        <div class="guide-box" style="margin-top:10px;margin-bottom:0;">
+          💡 <b>영쌍(0) 원리:</b> <b>+1</b>과 <b>-1</b>이 만나면 0이 되어 사라져요! <b>+x</b>와 <b>-x</b>도 만나면 사라져요.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="level-bar">
+          <button class="chip active" data-lvl="1">1단계 (기초)</button>
+          <button class="chip" data-lvl="2">2단계 (음수·이항)</button>
+          <button class="chip" data-lvl="3">3단계 (양변에 x)</button>
+        </div>
+
+        <div class="guide-box">
+          양팔저울은 양쪽에 <b>똑같은 연산</b>을 해야 균형이 유지돼요!
+        </div>
+
+        <div class="ops-grid">
+          <button class="btn btn-soft" data-op="add:1">양쪽에 +1 더하기</button>
+          <button class="btn btn-soft" data-op="add:-1">양쪽에 -1 더하기</button>
+          <button class="btn btn-soft" data-op="addx:1">양쪽에 +x 더하기</button>
+          <button class="btn btn-soft" data-op="addx:-1">양쪽에 -x 더하기</button>
+          <button class="btn btn-outline" id="div-btn" style="grid-column:span 2;">양쪽을 x의 계수로 나누기</button>
+        </div>
+
+        <div class="answer-row">
+          <span style="font-weight:800;">x =</span>
+          <input class="num-input" id="ans-input" type="number" inputmode="numeric" placeholder="정답 입력" />
+          <button class="btn btn-primary" id="check-btn">확인</button>
+        </div>
+
+        <div class="feedback" id="fb"></div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn-outline" id="reset-btn">처음 식</button>
+          <button class="btn btn-primary" id="next-btn" style="flex:1;">다음 문제 ➜</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const K_SOLVED = "eq_solved";
+    const K_STREAK = "eq_streak";
+
+    let solved = parseInt(localStorage.getItem(K_SOLVED) || "0", 10) || 0;
+    let streak = parseInt(localStorage.getItem(K_STREAK) || "0", 10) || 0;
+
+    function updateStats() {
+      document.getElementById("st-solved").textContent = solved;
+      document.getElementById("st-streak").textContent = streak;
+    }
+
+    const LEVELS = {
+      1: [
+        { lx: 1, lc: 2, rx: 0, rc: 5, ans: 3 },
+        { lx: 1, lc: 3, rx: 0, rc: 7, ans: 4 },
+        { lx: 1, lc: -2, rx: 0, rc: 4, ans: 6 },
+        { lx: 2, lc: 1, rx: 0, rc: 7, ans: 3 },
+        { lx: 2, lc: 2, rx: 0, rc: 8, ans: 3 },
+      ],
+      2: [
+        { lx: 1, lc: 4, rx: 0, rc: 1, ans: -3 },
+        { lx: 1, lc: -3, rx: 0, rc: -5, ans: -2 },
+        { lx: 2, lc: -2, rx: 0, rc: 4, ans: 3 },
+        { lx: 3, lc: 3, rx: 0, rc: -3, ans: -2 },
+      ],
+      3: [
+        { lx: 2, lc: 1, rx: 1, rc: 5, ans: 4 },
+        { lx: 3, lc: -2, rx: 1, rc: 4, ans: 3 },
+        { lx: 3, lc: 2, rx: 1, rc: -4, ans: -3 },
+        { lx: 2, lc: -3, rx: 1, rc: 2, ans: 5 },
+      ],
+    };
+
+    let lvl = 1;
+    let baseQ = null;
+    let cur = null;
+    let done = false;
+
+    function formatSide(x, c) {
+      const parts = [];
+      if (x !== 0) parts.push(x === 1 ? "x" : x === -1 ? "-x" : `${x}x`);
+      if (c !== 0) {
+        if (parts.length === 0) parts.push(`${c}`);
+        else parts.push(c > 0 ? `+ ${c}` : `- ${Math.abs(c)}`);
+      }
+      return parts.length ? parts.join(" ") : "0";
+    }
+
+    function renderPan(el, title, x, c) {
+      let html = `<div class="pan-label">${title}</div>`;
+      for (let i = 0; i < Math.abs(x); i++) {
+        html += `<div class="tile ${x > 0 ? "x-pos" : "x-neg"}">${x > 0 ? "+x" : "-x"}</div>`;
+      }
+      for (let i = 0; i < Math.abs(c); i++) {
+        html += `<div class="tile ${c > 0 ? "one-pos" : "one-neg"}">${c > 0 ? "+1" : "-1"}</div>`;
+      }
+      if (x === 0 && c === 0) {
+        html += `<span style="font-size:0.85rem;color:var(--muted);">비어 있음 (0)</span>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function render() {
+      document.getElementById("eq-text").textContent =
+        `${formatSide(cur.lx, cur.lc)} = ${formatSide(cur.rx, cur.rc)}`;
+      renderPan(document.getElementById("pan-left"), "왼쪽 접시", cur.lx, cur.lc);
+      renderPan(document.getElementById("pan-right"), "오른쪽 접시", cur.rx, cur.rc);
+
+      const divBtn = document.getElementById("div-btn");
+      const coeff = cur.lx !== 0 && cur.rx === 0 ? cur.lx : (cur.rx !== 0 && cur.lx === 0 ? cur.rx : 0);
+      if (Math.abs(coeff) > 1 && cur.lc === 0 && cur.rc % coeff === 0 && cur.rx === 0) {
+        divBtn.textContent = `양쪽을 ${coeff}로 나누기 (x 하나만 남기기!)`;
+        divBtn.disabled = false;
+      } else if (Math.abs(coeff) > 1 && cur.rc === 0 && cur.lc % coeff === 0 && cur.lx === 0) {
+        divBtn.textContent = `양쪽을 ${coeff}로 나누기 (x 하나만 남기기!)`;
+        divBtn.disabled = false;
+      } else {
+        divBtn.textContent = `먼저 상수항을 0으로 정리해 보세요`;
+        divBtn.disabled = true;
+      }
+    }
+
+    function loadQuestion(q) {
+      baseQ = { ...q };
+      cur = { ...q };
+      done = false;
+      document.getElementById("ans-input").value = "";
+      const fb = document.getElementById("fb");
+      fb.className = "feedback";
+      fb.innerHTML = "";
+      render();
+    }
+
+    function nextQuestion() {
+      const pool = LEVELS[lvl];
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      loadQuestion(q);
+    }
+
+    document.querySelectorAll("[data-lvl]").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("[data-lvl]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        lvl = parseInt(b.dataset.lvl, 10);
+        nextQuestion();
+      };
+    });
+
+    document.querySelectorAll("[data-op]").forEach((b) => {
+      b.onclick = () => {
+        const [kind, valStr] = b.dataset.op.split(":");
+        const v = parseInt(valStr, 10);
+        if (kind === "add") {
+          cur.lc += v;
+          cur.rc += v;
+        } else if (kind === "addx") {
+          cur.lx += v;
+          cur.rx += v;
+        }
+        render();
+      };
+    });
+
+    document.getElementById("div-btn").onclick = () => {
+      if (cur.lx !== 0 && cur.lc === 0 && cur.rx === 0) {
+        const d = cur.lx;
+        cur.lx = 1;
+        cur.rc = cur.rc / d;
+      } else if (cur.rx !== 0 && cur.rc === 0 && cur.lx === 0) {
+        const d = cur.rx;
+        cur.rx = 1;
+        cur.lc = cur.lc / d;
+      }
+      render();
+    };
+
+    document.getElementById("check-btn").onclick = () => {
+      if (done) return;
+      const v = parseInt(document.getElementById("ans-input").value, 10);
+      const fb = document.getElementById("fb");
+      if (Number.isNaN(v)) {
+        fb.className = "feedback show err";
+        fb.textContent = "숫자를 입력해 주세요!";
+        return;
+      }
+      if (v === baseQ.ans) {
+        done = true;
+        solved += 1;
+        streak += 1;
+        fb.className = "feedback show ok";
+        fb.innerHTML = `🎉 <b>정답이에요!</b> x = <b>${baseQ.ans}</b>! 저울 양쪽에 같은 수를 더하고 빼는 원리를 잘 쓰셨어요.`;
+      } else {
+        streak = 0;
+        fb.className = "feedback show err";
+        fb.innerHTML = `아쉬워요! 왼쪽에는 <b>x</b>만 남기고 오른쪽에 숫자만 남도록 +1/-1/+x/-x 버튼을 눌러 보세요.`;
+      }
+      localStorage.setItem(K_SOLVED, String(solved));
+      localStorage.setItem(K_STREAK, String(streak));
+      updateStats();
+    };
+
+    document.getElementById("reset-btn").onclick = () => loadQuestion(baseQ);
+    document.getElementById("next-btn").onclick = nextQuestion;
+
+    updateStats();
+    nextQuestion();
+  </script>
+</body>
+</html>
