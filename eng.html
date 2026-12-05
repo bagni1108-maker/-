@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="중2 영어 읽기·쉐도잉">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>중2 영어 읽기·쉐도잉</title>
+<style>
+  :root {
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --card-2: #f1f4f9;
+    --text: #18202c;
+    --muted: #5d687b;
+    --line: #e2e7f0;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1219;
+      --card: #171c27;
+      --card-2: #1f2634;
+      --text: #eef2f8;
+      --muted: #98a3b8;
+      --line: #283142;
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  header {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  h1 { margin: 0; font-size: 20px; font-weight: 700; }
+  .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  @media (prefers-color-scheme: dark) {
+    .more-link { color: #0f1219; }
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 820px) {
+    .layout { grid-template-columns: 280px 1fr; align-items: start; }
+  }
+
+  .story-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .story-btn {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .story-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .story-btn-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .story-btn-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .done-tag {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .reader {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .reader-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .reader-title { margin: 0; font-size: 19px; font-weight: 700; }
+  .reader-ko { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--card-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .btn.primary { color: #0f1219; }
+  }
+  .btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn.green {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .shadow-banner {
+    display: none;
+    background: var(--amber-soft);
+    color: var(--amber);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .shadow-banner.show { display: block; }
+
+  .sentences {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sent {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+    background: var(--bg);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .sent.playing {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .sent-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .en {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .speak-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ko {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .ko.hidden { display: none; }
+
+  .vocab-box, .grammar-box {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .sec-label {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: var(--muted);
+  }
+  .vocab-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .vocab-chip {
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+  }
+  .vocab-chip strong { color: var(--accent); }
+  .grammar-text {
+    margin: 0;
+    font-size: 13.5px;
+    background: var(--card-2);
+    padding: 11px 13px;
+    border-radius: 11px;
+  }
+  .progress-row {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .tts-warn {
+    display: none;
+    font-size: 12.5px;
+    color: var(--amber);
+    margin-top: 8px;
+  }
+  .tts-warn.show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <div>
+        <h1>📖 중2 영어 읽기 · 듣기 · 쉐도잉</h1>
+        <p class="sub">문장마다 원어민 음성으로 듣고, 잠시 멈추는 쉐도잉 모드로 바로 따라 말해 보세요.</p>
+      </div>
+      <a class="more-link" href="prompt:중2 영어 읽기·쉐도잉 미니앱에 다음 스토리 5편을 더 추가해 줘">📖 다음 스토리 더 받기</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="story-list" id="storyList"></aside>
+
+    <main class="reader">
+      <div class="reader-head">
+        <div>
+          <h2 class="reader-title" id="rTitle"></h2>
+          <p class="reader-ko" id="rKo"></p>
+        </div>
+        <button class="btn" id="doneBtn" onclick="toggleDone()"></button>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn primary" id="playAllBtn" onclick="playAll(false)">▶ 전체 듣기</button>
+        <button class="btn" id="shadowBtn" onclick="playAll(true)">🗣️ 쉐도잉 모드 (2.5초 멈춤)</button>
+        <button class="btn" id="stopBtn" onclick="stopSpeech()">⏹ 멈춤</button>
+        <button class="btn active" id="koToggleBtn" onclick="toggleKo()">해석 켜짐</button>
+        <button class="btn" id="rateBtn" onclick="cycleRate()">속도 0.9x</button>
+      </div>
+
+      <div class="shadow-banner" id="shadowBanner"></div>
+      <div class="tts-warn" id="ttsWarn">소리 재생에 문제가 있으면 기기 음량이나 무음 모드를 확인해 주세요.</div>
+      <audio id="player" preload="auto"></audio>
+
+      <div class="sentences" id="sentences"></div>
+
+      <div class="vocab-box">
+        <p class="sec-label">핵심 단어·표현 (누르면 뜻이 보여요)</p>
+        <div class="vocab-grid" id="vocab"></div>
+      </div>
+
+      <div class="grammar-box">
+        <p class="sec-label">오늘의 중2 문법 포인트</p>
+        <p class="grammar-text" id="grammar"></p>
+      </div>
+
+      <div class="progress-row">
+        <span class="sub" id="shadowCountText"></span>
+        <button class="btn green" onclick="addShadowCount()">+ 쉐도잉 1회 완료 기록</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const STORIES = [
+  {
+    id: "s14",
+    level: "내 글 · 기도와 텃밭",
+    title: "What the Garden Teaches Me About Prayer",
+    koTitle: "기도와 텃밭",
+    grammar: "동명사 주어(Planting the seeds...) & let go of ~: 'let go of ~(~을 내려놓다)'와 'my part to do(내가 할 몫)'는 대화할 때 아주 자연스럽게 쓰여요.",
+    vocab: [
+      ["trust", "신뢰하다, 맡기다"],
+      ["pull out", "뽑다 (잡초 등을)"],
+      ["control", "통제하다, 마음대로 하다"],
+      ["let go of", "~을 내려놓다, 놓아주다"],
+      ["responsibility", "책임"]
+    ],
+    sentences: [
+      ["Prayer is a way of trusting God, yet it also teaches me to see clearly what I need to do.", "기도는 하나님께 맡기는 행위이지만, 동시에 내가 할 일을 분명히 보게 해 주는 훈련입니다."],
+      ["My small garden shows me this simple truth every single day.", "작은 텃밭은 그 사실을 매일 나에게 보여 줍니다."],
+      ["Planting the seeds, watering them, and pulling out the weeds—that is my part to do.", "씨앗을 뿌리고, 물을 주고, 잡초를 뽑는 것, 그것이 내가 할 일입니다."],
+      ["However, I cannot control when the sprouts come up or how the fruit grows.", "하지만 싹이 트고 열매가 맺히는 것은 내가 마음대로 할 수 없습니다."],
+      ["Trusting God does not mean sitting back and doing nothing at all.", "하나님을 신뢰한다는 것은 아무것도 하지 않고 가만히 있는다는 뜻이 아닙니다."],
+      ["It means doing my work with care, while letting go of the urge to force the results my way.", "내가 할 수 있는 일을 정성껏 하되, 결과를 내 뜻대로 만들려는 집착은 내려놓는 것입니다."],
+      ["To me, prayer is not running away from responsibility—it is learning how to carry it the right way.", "나에게 기도는 책임 회피가 아니라 책임을 바르게 지는 태도를 배우는 일입니다."]
+    ]
+  },
+  {
+    id: "s13",
+    level: "내 글 · T013 · 존재의 가치",
+    title: "The Value of One Corn Seed",
+    koTitle: "옥수수 한 알의 기회비용",
+    grammar: "가정법 과거완료(If I had planted..., they could have covered...) & worth + 명사: 'be worth it(그럴 가치가 있다)'처럼 회화에서 정말 자주 쓰여요.",
+    vocab: [
+      ["single", "단 하나의"],
+      ["possibility", "가능성"],
+      ["feed", "먹이다, 양분을 주다"],
+      ["precious", "소중한"],
+      ["worth", "~할 가치가 있는"]
+    ],
+    sentences: [
+      ["While eating corn one day, I suddenly looked at a single seed in my hand.", "어느 날 옥수수를 먹다가, 문득 손 안의 작은 씨앗 한 알을 바라보았습니다."],
+      ["If I had planted all the seeds I have ever eaten, they could have covered the whole earth.", "내가 평생 먹어 온 씨앗들을 다 심을 수 있었다면, 온 지구를 덮을 수도 있었을 것입니다."],
+      ["Each tiny seed holds the chance to grow into a plant and bear hundreds more.", "작은 씨앗 하나에는 한 포기로 자라 수백 개의 열매를 더 맺을 가능성이 담겨 있습니다."],
+      ["Instead of becoming a field of corn, this seed gives its life to feed me today.", "옥수수 밭이 되는 대신, 이 씨앗은 오늘 나를 먹이기 위해 자신의 삶을 내어줍니다."],
+      ["Thinking about that huge cost made me realize something wonderful about myself.", "그 엄청난 대가를 떠올리자, 나 자신에 대해 놀라운 사실을 깨닫게 되었습니다."],
+      ["I am a precious person—worth all the rich possibilities nature gives to keep me alive.", "나는 나를 살리기 위해 자연이 내어주는 그 풍성한 가능성을 다 써도 아깝지 않은 소중한 존재입니다."]
+    ]
+  },
+  {
+    id: "s10",
+    level: "내 글 · 잡초와 작물",
+    title: "Grown Among Weeds",
+    koTitle: "잡초와 경쟁해서 자란 작물처럼",
+    grammar: "관계대명사 who & 간접의문문(what they needed / who I became): 'who I became among them(그들 사이에서 자란 지금의 나)'처럼 말로 풀 때 자연스럽게 쓰여요.",
+    vocab: [
+      ["envy", "부러워하다"],
+      ["blame", "탓하다"],
+      ["crop", "작물"],
+      ["weed", "잡초"],
+      ["receive", "받다"]
+    ],
+    sentences: [
+      ["In the past, I envied people who seemed to have no worries at all.", "예전에는 걱정이 하나도 없어 보이는 사람들이 부러웠습니다."],
+      ["However, my garden taught me that every plant grows in its own way.", "하지만 텃밭은 모든 식물이 저마다의 방식으로 자란다는 것을 가르쳐 주었습니다."],
+      ["When my crops failed, I did not blame myself; I just asked what they needed.", "작물이 실패했을 때, 나는 내 탓을 하지 않고 그저 무엇이 필요한지 물었습니다."],
+      ["Like plants sharing sun and soil, we do not have to be perfect alone.", "햇빛과 흙을 나누는 식물들처럼, 우리는 혼자 완벽할 필요가 없습니다."],
+      ["We can help others with what we have and receive help when we are weak.", "우리는 내가 가진 것으로 남을 돕고, 약할 때는 도움을 받을 수 있습니다."],
+      ["I did not love the weeds in my life, yet I like who I became among them.", "삶의 잡초를 좋아한 것은 아니지만, 그 사이에서 자란 지금의 나를 좋아합니다."]
+    ]
+  },
+  {
+    id: "s11",
+    level: "내 글 · 더위",
+    title: "Why We Need the Heat",
+    koTitle: "더위가 우리를 키운 이유",
+    grammar: "관계대명사 생략 & 강조(the exact thing that...): 'the harsh heat (that) I hated(내가 싫어했던 그 혹독한 더위)'처럼 명사 뒤에서 꾸며 줍니다.",
+    vocab: [
+      ["bumpy", "울퉁불퉁한"],
+      ["shade", "그늘"],
+      ["bear fruit", "열매를 맺다"],
+      ["harsh", "혹독한, 무지막지한"],
+      ["realize", "깨닫다"]
+    ],
+    sentences: [
+      ["When I was young, adults covered our bumpy dirt road with hot black asphalt.", "내가 어렸을 때, 어른들은 울퉁불퉁한 흙길을 뜨거운 검은 아스팔트로 덮었습니다."],
+      ["The road became smooth, but summer nights in the city grew terribly hot.", "길은 매끄러워졌지만, 도시의 여름밤은 끔찍할 만큼 뜨거워졌습니다."],
+      ["Later, as a young mother, my own life felt like a dry desert without shade.", "나중에 어린 엄마가 되었을 때, 내 삶도 그늘 없는 메마른 사막 같았습니다."],
+      ["Then my daughter and I planted tiny corn and watermelon seeds in a garden.", "그때 딸과 나는 텃밭에 작은 옥수수와 수박 씨앗을 심었습니다."],
+      ["Under the strong summer sun, those tiny seeds grew taller than me and bore sweet fruit.", "강한 여름 햇볕 아래에서, 그 작은 씨앗들은 내 키보다 크게 자라 달콤한 열매를 맺었습니다."],
+      ["I realized that the harsh heat I hated was the exact thing that helped us grow.", "나는 내가 싫어했던 그 무지막지한 더위가 바로 우리를 자라게 한 힘이었다는 걸 깨달았습니다."]
+    ]
+  },
+  {
+    id: "s12",
+    level: "내 글 · 외주화와 배움",
+    title: "Keeping Our Own Hands",
+    koTitle: "내 눈과 손을 깨어 있게 두기",
+    grammar: "가주어 it & 조건 접속사 as long as: 'as long as we keep...(우리가 ~하기만 한다면)'처럼 조건을 걸 때 아주 유용한 표현이에요.",
+    vocab: [
+      ["outsource", "외주화하다, 남에게 맡기다"],
+      ["expert", "전문가"],
+      ["homegrown", "집에서 직접 기른"],
+      ["useful", "쓸모 있는"],
+      ["as long as", "~하기만 한다면"]
+    ],
+    sentences: [
+      ["These days, it is easy to pay experts or machines to do almost everything for us.", "요즘은 전문가나 기계에 돈을 내고 거의 모든 일을 대신 맡기기가 쉽습니다."],
+      ["When we outsource everything, we slowly forget how real life works.", "모든 것을 외주화하면, 우리는 실제 삶이 어떻게 돌아가는지 천천히 잊어버립니다."],
+      ["I once threw away my homegrown vegetables because bugs ate them, thinking store food was safer.", "나는 한때 마트 음식이 더 안전하다고 생각해 벌레 먹은 내 텃밭 채소를 버린 적이 있습니다."],
+      ["Learning works the same way when students only listen to famous teachers and never teach others.", "학생들이 유명한 강사 말만 듣고 다른 이를 가르쳐 보지 않을 때도 배움은 똑같습니다."],
+      ["If we only sit and receive, we lose the good feeling of being useful to someone.", "그저 앉아서 받기만 하면, 우리는 누군가에게 쓸모 있는 사람이라는 좋은 감각을 잃게 됩니다."],
+      ["Tools and experts can help us, as long as we keep our own eyes and hands awake.", "우리가 자신의 눈과 손을 깨어 있게만 한다면, 도구와 전문가는 우리를 도울 수 있습니다."]
+    ]
+  },
+  {
+    id: "s6",
+    level: "에세이 · 심리",
+    title: "Listening to My Own Feelings",
+    koTitle: "내 감정의 소리 듣기",
+    grammar: "감각동사(feel + 형용사) & 동명사 주어: 'Taking a deep breath helps...(깊게 숨 쉬는 것은 ~을 돕는다)'처럼 동작을 주어로 쓸 수 있어요.",
+    vocab: [
+      ["clear", "분명한"],
+      ["push away", "밀어내다"],
+      ["messenger", "전령, 소식을 전하는 사람"],
+      ["deep breath", "깊은 숨"],
+      ["gentle", "온화한, 부드러운"]
+    ],
+    sentences: [
+      ["Sometimes we feel sad, tired, or angry without a clear reason.", "때때로 우리는 분명한 이유 없이 슬프거나, 피곤하거나, 화가 납니다."],
+      ["When those feelings visit us, we often try to push them away quickly.", "그런 감정들이 우리를 찾아올 때, 우리는 종종 그것들을 빨리 밀어내려고 합니다."],
+      ["However, every feeling is like a quiet messenger knocking on our door.", "하지만 모든 감정은 우리 마음의 문을 두드리는 조용한 전령과 같습니다."],
+      ["If we stop and listen for a moment, we can hear what our heart needs.", "잠시 멈추어 귀를 기울이면, 우리 마음이 무엇을 필요로 하는지 들을 수 있습니다."],
+      ["Taking a deep breath helps us look at our feelings with kind eyes.", "깊게 숨을 쉬는 것은 우리가 다정한 눈으로 감정을 바라보도록 도와줍니다."],
+      ["We do not have to be perfect every day; we just need to be gentle with ourselves.", "매일 완벽할 필요는 없습니다. 그저 우리 자신에게 조금 더 부드러워지면 됩니다."]
+    ]
+  },
+  {
+    id: "s7",
+    level: "에세이 · 돌봄",
+    title: "What Caring Teaches Us",
+    koTitle: "돌봄이 우리에게 가르쳐 주는 것",
+    grammar: "상관접속사(whether A or B) & 사역/준사역(help + 목적어 + 동사원형): 'helps our own heart grow(우리 마음이 자라도록 돕는다)' 표현에 쓰였어요.",
+    vocab: [
+      ["patience", "인내심"],
+      ["neighbor", "이웃"],
+      ["pay attention to", "~에 주의를 기울이다"],
+      ["notice", "알아차리다"],
+      ["in the end", "결국에는"]
+    ],
+    sentences: [
+      ["Caring for someone looks like hard work from the outside.", "누군가를 돌보는 일은 밖에서 보기에 고된 일처럼 보입니다."],
+      ["Whether we care for a child, an older neighbor, or a small plant, it takes time and patience.", "아이를 돌보든, 연세 드신 이웃을 돌보든, 작은 식물을 돌보든 시간과 인내심이 필요합니다."],
+      ["At first, we might think that we are only giving our energy away.", "처음에는 우리가 그저 에너지를 내어 주기만 한다고 생각할지도 모릅니다."],
+      ["Yet, something wonderful happens when we truly pay attention to another life.", "하지만 다른 생명에 진심으로 마음을 기울일 때 놀라운 일이 일어납니다."],
+      ["We learn to slow down, notice tiny changes, and understand others more deeply.", "우리는 속도를 늦추고, 작은 변화를 알아차리며, 다른 이들을 더 깊이 이해하는 법을 배웁니다."],
+      ["In the end, caring for someone else quietly helps our own heart grow stronger.", "결국 누군가를 돌보는 일은 조용히 우리 자신의 마음도 더 단단하게 자라도록 돕습니다."]
+    ]
+  },
+  {
+    id: "s8",
+    level: "에세이 · 자연농법",
+    title: "The Wisdom of Unplowed Soil",
+    koTitle: "갈아엎지 않은 땅의 지혜",
+    grammar: "재귀대명사(by themselves) & not A but B: 'not to control nature, but to watch it(자연을 통제하는 것이 아니라 지켜보는 것)'처럼 대조할 때 써요.",
+    vocab: [
+      ["plow", "땅을 갈다"],
+      ["weed", "잡초, 풀"],
+      ["earthworm", "지렁이"],
+      ["balance", "균형"],
+      ["control", "통제하다"]
+    ],
+    sentences: [
+      ["Many farmers believe that they must plow the soil and pull out every weed.", "많은 농부들은 흙을 갈아엎고 모든 풀을 뽑아야 한다고 믿습니다."],
+      ["Natural farming shows us a very different way to work with the earth.", "자연농법은 땅과 함께 일하는 아주 다른 방식을 우리에게 보여 줍니다."],
+      ["When we leave the soil alone, earthworms and tiny living things make it rich by themselves.", "땅을 그대로 두면, 지렁이와 작은 생명들이 스스로 흙을 비옥하게 만듭니다."],
+      ["Weeds and clover cover the ground like a soft blanket and keep the water inside.", "풀과 클로버는 부드러운 이불처럼 땅을 덮어 수분을 안에 지켜 줍니다."],
+      ["Nature already knows how to keep a healthy balance without too much human help.", "자연은 인간의 지나친 도움 없이도 건강한 균형을 유지하는 법을 이미 알고 있습니다."],
+      ["A farmer's real job is not to control nature, but to watch it carefully and walk beside it.", "농부의 진짜 역할은 자연을 통제하는 것이 아니라, 세심히 살피며 그 곁을 함께 걷는 것입니다."]
+    ]
+  },
+  {
+    id: "s9",
+    level: "에세이 · 세상 이치",
+    title: "Why Trees Grow Slowly",
+    koTitle: "나무가 천천히 자라는 이유",
+    grammar: "양보 접속사 although & enough to부정사: 'strong enough for...(견딜 만큼 충분히 강한)'과 'Although ~(비록 ~일지라도)'를 함께 익혀요.",
+    vocab: [
+      ["meaningful", "의미 있는"],
+      ["overnight", "하룻밤 사이에"],
+      ["root", "뿌리"],
+      ["get ready for", "~을 준비하다"],
+      ["rhythm", "리듬, 흐름"]
+    ],
+    sentences: [
+      ["In a busy world, everyone wants to see fast results right away.", "바쁜 세상 속에서 모두가 당장 빠른 결과를 보고 싶어 합니다."],
+      ["However, nature teaches us that meaningful growth always takes time.", "하지만 자연은 의미 있는 성장은 언제나 시간이 걸린다는 것을 가르쳐 줍니다."],
+      ["A tall tree does not grow overnight; it spends years sending its roots deep underground.", "키 큰 나무는 하룻밤 사이에 자라지 않습니다. 수년 동안 땅속 깊이 뿌리를 내립니다."],
+      ["Even during a cold winter when nothing seems to happen, the tree is quietly getting ready for spring.", "아무 일도 일어나지 않는 것 같은 추운 겨울에도, 나무는 조용히 봄을 준비하고 있습니다."],
+      ["Although slow steps can look small today, they make us strong enough for tomorrow's wind.", "느린 걸음이 오늘 당장은 작아 보일지라도, 내일의 바람을 견딜 만큼 우리를 강하게 만들어 줍니다."],
+      ["When we trust the natural rhythm of life, we stop worrying about being late.", "삶의 자연스러운 흐름을 믿을 때, 우리는 늦는 것에 대한 걱정을 멈추게 됩니다."]
+    ]
+  },
+  {
+    id: "s1",
+    level: "중2 · Lesson 1",
+    title: "The Secret in the Old Library",
+    koTitle: "오래된 도서관의 비밀",
+    grammar: "현재완료(have + p.p.): 'have never seen(본 적이 없다)'처럼 과거부터 지금까지의 경험을 말할 때 써요.",
+    vocab: [
+      ["dusty", "먼지가 쌓인"],
+      ["corner", "구석"],
+      ["note", "쪽지"],
+      ["curious", "궁금한, 호기심이 많은"],
+      ["borrow", "빌리다"]
+    ],
+    sentences: [
+      ["Minji has visited the old town library every Saturday.", "민지는 매주 토요일마다 오래된 동네 도서관에 가곤 했습니다."],
+      ["One rainy afternoon, she found a dusty blue book in the corner.", "비 오는 어느 오후, 그녀는 구석에서 먼지가 쌓인 파란 책을 한 권 찾았습니다."],
+      ["When she opened the book, a small yellow note fell onto the floor.", "책을 열자 작은 노란 쪽지 한 장이 바닥으로 떨어졌습니다."],
+      ["The note said, 'Look behind the clock on the second floor.'", "쪽지에는 '2층 시계 뒤를 보세요.'라고 적혀 있었습니다."],
+      ["Minji felt curious, so she walked upstairs quietly.", "민지는 호기심이 생겨서 조용히 위층으로 걸어 올라갔습니다."],
+      ["Behind the big wooden clock, she discovered a box of letters from 1995.", "커다란 나무 시계 뒤에서 그녀는 1995년에 쓰인 편지 상자를 발견했습니다."],
+      ["She has never seen anything so exciting in her life.", "그녀는 살면서 그렇게 신나는 것을 본 적이 없었습니다."]
+    ]
+  },
+  {
+    id: "s2",
+    level: "중2 · Lesson 2",
+    title: "A Rainy Day at the Bus Stop",
+    koTitle: "비 오는 날 버스 정류장에서",
+    grammar: "접속사 when / while: 'while she was waiting(기다리는 동안에)'처럼 두 가지 일이 동시에 일어날 때 이어 줍니다.",
+    vocab: [
+      ["suddenly", "갑자기"],
+      ["umbrella", "우산"],
+      ["share", "함께 쓰다, 나누다"],
+      ["kindness", "친절"],
+      ["warm", "따뜻한"]
+    ],
+    sentences: [
+      ["Yesterday evening, heavy rain started to fall on my way home.", "어제 저녁, 집에 가는 길에 폭우가 내리기 시작했습니다."],
+      ["I did not have an umbrella, so I stood under the bus stop roof.", "나는 우산이 없어서 버스 정류장 지붕 아래에 서 있었습니다."],
+      ["While I was waiting for the bus, an old woman walked up beside me.", "내가 버스를 기다리는 동안, 한 할머니께서 내 옆으로 걸어오셨습니다."],
+      ["She smiled and asked, 'Would you like to share my umbrella?'", "할머니는 미소를 지으며 '내 우산을 같이 쓸래요?'라고 물으셨습니다."],
+      ["We talked about our neighborhood until the number 15 bus arrived.", "15번 버스가 올 때까지 우리는 동네 이야기를 나누었습니다."],
+      ["Her small kindness made the cold rainy day feel much warmer.", "할머니의 작은 친절 덕분에 춥고 비 오는 날이 훨씬 따뜻하게 느껴졌습니다."]
+    ]
+  },
+  {
+    id: "s3",
+    level: "중2 · Lesson 3",
+    title: "My Grandmother’s Recipe",
+    koTitle: "할머니의 비밀 레시피",
+    grammar: "to부정사의 부사적 용법: 'to make the soup richer(수프를 더 진하게 만들기 위해)'처럼 '~하기 위해'라는 목적을 나타냅니다.",
+    vocab: [
+      ["delicious", "맛있는"],
+      ["secret", "비밀"],
+      ["fresh", "신선한"],
+      ["stir", "휘젓다"],
+      ["proud", "자랑스러운"]
+    ],
+    sentences: [
+      ["Every winter, my grandmother makes the most delicious vegetable soup.", "매년 겨울마다 우리 할머니는 가장 맛있는 채소 수프를 만드십니다."],
+      ["Last Sunday, I asked her to teach me the secret recipe.", "지난 일요일에 나는 할머니께 그 비밀 레시피를 가르쳐 달라고 부탁했습니다."],
+      ["First, we washed fresh carrots, onions, and potatoes together.", "먼저 우리는 신선한 당근과 양파, 감자를 함께 씻었습니다."],
+      ["Then she added a little butter to make the soup richer.", "그런 다음 수프를 더 깊고 진하게 만들기 위해 버터를 조금 넣으셨습니다."],
+      ["I stirred the pot slowly for twenty minutes without stopping.", "나는 멈추지 않고 20분 동안 냄비를 천천히 저었습니다."],
+      ["When my family tasted my soup, I felt very proud of myself.", "가족들이 내가 만든 수프를 맛보았을 때, 나는 나 자신이 아주 자랑스러웠습니다."]
+    ]
+  },
+  {
+    id: "s4",
+    level: "중2 · Lesson 4",
+    title: "The Lost Dog in the Park",
+    koTitle: "공원에서 길을 잃은 강아지",
+    grammar: "관계대명사 who / which: 'a puppy which was wearing a red collar(빨간 목줄을 하고 있던 강아지)'처럼 앞의 명사를 꾸며 줍니다.",
+    vocab: [
+      ["collar", "목걸이, 목줄"],
+      ["scared", "무서워하는"],
+      ["phone number", "전화번호"],
+      ["owner", "주인"],
+      ["thankful", "고마워하는"]
+    ],
+    sentences: [
+      ["On Saturday morning, Jiwon went for a walk in the park.", "토요일 아침, 지원이는 공원으로 산책을 나갔습니다."],
+      ["Near the bench, he saw a small white puppy which looked very scared.", "벤치 근처에서 그는 아주 무서워 보이는 작은 흰 강아지를 보았습니다."],
+      ["The puppy was wearing a red collar with a tiny silver tag.", "그 강아지는 작은 은색 이름표가 달린 빨간 목줄을 하고 있었습니다."],
+      ["Jiwon checked the tag and found a phone number on the back.", "지원이는 이름표를 확인하고 뒷면에서 전화번호를 찾았습니다."],
+      ["Ten minutes later, a girl who was crying ran into the park.", "10분 뒤, 울고 있던 한 여자아이가 공원 안으로 뛰어 들어왔습니다."],
+      ["When she saw her puppy safely waiting, she became deeply thankful.", "강아지가 안전하게 기다리는 것을 보자, 그녀는 진심으로 고마워했습니다."]
+    ]
+  },
+  {
+    id: "s5",
+    level: "중2 · Lesson 5",
+    title: "A Weekend Trip to Jeju",
+    koTitle: "제주도로 떠난 주말 여행",
+    grammar: "비교급 강조 & 감탄/소감: 'much clearer(훨씬 더 맑은)'처럼 비교급 앞에 much를 쓰면 '훨씬'이라는 뜻이 됩니다.",
+    vocab: [
+      ["island", "섬"],
+      ["breeze", "산들바람"],
+      ["climb", "오르다"],
+      ["sunrise", "일출"],
+      ["unforgettable", "잊지 못할"]
+    ],
+    sentences: [
+      ["Last month, my family took a short trip to Jeju Island.", "지난달에 우리 가족은 제주도로 짧은 여행을 다녀왔습니다."],
+      ["The air on the island was much fresher than the air in the city.", "섬의 공기는 도시의 공기보다 훨씬 더 상쾌했습니다."],
+      ["Early in the morning, we climbed up a small hill to see the sunrise.", "이른 아침, 우리는 일출을 보기 위해 작은 오름에 올랐습니다."],
+      ["A cool sea breeze blew softly across our faces as the sky turned orange.", "하늘이 주황빛으로 변할 때 시원한 바닷바람이 얼굴에 부드럽게 불었습니다."],
+      ["We took many photos together and ate warm soup at a local market.", "우리는 함께 사진도 많이 찍고 동네 시장에서 따뜻한 국도 먹었습니다."],
+      ["It was a simple trip, but it became an unforgettable memory for us.", "소박한 여행이었지만, 우리에게는 잊지 못할 추억이 되었습니다."]
+    ]
+  }
+];
+
+let curId = sessionStorage.getItem("eng_cur") || "s14";
+let showKo = sessionStorage.getItem("eng_ko") !== "0";
+const rates = [0.75, 0.9, 1.0];
+let rateIdx = Number(sessionStorage.getItem("eng_rate") || 1);
+let playing = false;
+let stopFlag = false;
+let shadowTimer = null;
+
+function isDone(id) { return localStorage.getItem("eng_done_" + id) === "1"; }
+function getShadowCount(id) { return Number(localStorage.getItem("eng_shadow_" + id) || 0); }
+
+function getStory() { return STORIES.find(s => s.id === curId) || STORIES[0]; }
+
+const player = document.getElementById("player");
+
+function stopSpeech() {
+  stopFlag = true;
+  playing = false;
+  clearTimeout(shadowTimer);
+  player.pause();
+  player.onended = null;
+  player.onerror = null;
+  document.querySelectorAll(".sent").forEach(el => el.classList.remove("playing"));
+  document.getElementById("shadowBanner").classList.remove("show");
+}
+
+function speakAudio(storyId, idx, onEnd) {
+  player.pause();
+  player.src = `audio/${storyId}_${idx}.mp3`;
+  player.playbackRate = rates[rateIdx];
+  player.onended = () => { if (onEnd) onEnd(); };
+  player.onerror = () => {
+    document.getElementById("ttsWarn").classList.add("show");
+    if (onEnd) onEnd();
+  };
+  const p = player.play();
+  if (p && typeof p.catch === "function") {
+    p.catch(() => {
+      document.getElementById("ttsWarn").classList.add("show");
+      if (onEnd) onEnd();
+    });
+  }
+}
+
+function speakOne(idx) {
+  stopSpeech();
+  const s = getStory();
+  const el = document.getElementById("sent-" + idx);
+  if (el) el.classList.add("playing");
+  speakAudio(s.id, idx, () => {
+    if (el) el.classList.remove("playing");
+  });
+}
+
+function playAll(isShadow) {
+  stopSpeech();
+  stopFlag = false;
+  playing = true;
+  const s = getStory();
+  const banner = document.getElementById("shadowBanner");
+  let idx = 0;
+
+  function step() {
+    if (stopFlag || idx >= s.sentences.length) {
+      playing = false;
+      document.querySelectorAll(".sent").forEach(el => el.classList.remove("playing"));
+      banner.classList.remove("show");
+      return;
+    }
+    document.querySelectorAll(".sent").forEach(el => el.classList.remove("playing"));
+    const el = document.getElementById("sent-" + idx);
+    if (el) {
+      el.classList.add("playing");
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    if (isShadow) {
+      banner.textContent = `🗣️ ${idx + 1}/${s.sentences.length} 듣는 중... 끝나면 2.5초 동안 따라 말해 보세요!`;
+      banner.classList.add("show");
+    }
+    speakAudio(s.id, idx, () => {
+      if (stopFlag) return;
+      if (isShadow) {
+        banner.textContent = `🎤 지금 따라 말해 보세요! (${idx + 1}/${s.sentences.length})`;
+        shadowTimer = setTimeout(() => { idx++; step(); }, 2500);
+      } else {
+        shadowTimer = setTimeout(() => { idx++; step(); }, 450);
+      }
+    });
+  }
+  step();
+}
+
+function toggleKo() {
+  showKo = !showKo;
+  sessionStorage.setItem("eng_ko", showKo ? "1" : "0");
+  renderReader();
+}
+
+function cycleRate() {
+  rateIdx = (rateIdx + 1) % rates.length;
+  sessionStorage.setItem("eng_rate", String(rateIdx));
+  document.getElementById("rateBtn").textContent = "속도 " + rates[rateIdx] + "x";
+}
+
+function toggleDone() {
+  const s = getStory();
+  if (isDone(s.id)) localStorage.removeItem("eng_done_" + s.id);
+  else localStorage.setItem("eng_done_" + s.id, "1");
+  renderList();
+  renderReader();
+}
+
+function addShadowCount() {
+  const s = getStory();
+  const next = getShadowCount(s.id) + 1;
+  localStorage.setItem("eng_shadow_" + s.id, String(next));
+  renderReader();
+}
+
+function renderList() {
+  const listEl = document.getElementById("storyList");
+  listEl.innerHTML = STORIES.map(s => `
+    <button class="story-btn ${s.id === curId ? "active" : ""}" onclick="selectStory('${s.id}')">
+      <div class="story-btn-top">
+        <span>${s.level}</span>
+        ${isDone(s.id) ? '<span class="done-tag">✓ 완료</span>' : ""}
+      </div>
+      <div class="story-btn-title">${s.title}</div>
+      <div class="sub">${s.koTitle}</div>
+    </button>
+  `).join("");
+}
+
+function selectStory(id) {
+  stopSpeech();
+  curId = id;
+  sessionStorage.setItem("eng_cur", id);
+  renderList();
+  renderReader();
+}
+
+function renderReader() {
+  const s = getStory();
+  document.getElementById("rTitle").textContent = s.title;
+  document.getElementById("rKo").textContent = `${s.level} · ${s.koTitle}`;
+
+  const doneBtn = document.getElementById("doneBtn");
+  const done = isDone(s.id);
+  doneBtn.textContent = done ? "✓ 읽기 완료" : "읽기 완료 표시";
+  doneBtn.className = done ? "btn green" : "btn";
+
+  const koBtn = document.getElementById("koToggleBtn");
+  koBtn.textContent = showKo ? "해석 켜짐" : "해석 꺼짐";
+  koBtn.className = showKo ? "btn active" : "btn";
+
+  document.getElementById("rateBtn").textContent = "속도 " + rates[rateIdx] + "x";
+
+  document.getElementById("sentences").innerHTML = s.sentences.map((pair, i) => `
+    <div class="sent" id="sent-${i}">
+      <div class="sent-row">
+        <p class="en">${pair[0]}</p>
+        <button class="speak-btn" onclick="speakOne(${i})">🔊 듣기</button>
+      </div>
+      <p class="ko ${showKo ? "" : "hidden"}">${pair[1]}</p>
+    </div>
+  `).join("");
+
+  document.getElementById("vocab").innerHTML = s.vocab.map(([w, m]) => `
+    <button class="vocab-chip" onclick="this.dataset.open = this.dataset.open === '1' ? '0' : '1'; this.innerHTML = this.dataset.open === '1' ? '<strong>${w}</strong> : ${m}' : '<strong>${w}</strong>'">
+      <strong>${w}</strong>
+    </button>
+  `).join("");
+
+  document.getElementById("grammar").textContent = s.grammar;
+  document.getElementById("shadowCountText").textContent = `이 스토리 쉐도잉 기록: ${getShadowCount(s.id)}회`;
+}
+
+renderList();
+renderReader();
+</script>
+</body>
+</html>
