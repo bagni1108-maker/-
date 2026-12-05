@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="혼공 진도표">
+<title>중등 혼공 진도 · 공부량 체크</title>
+<style>
+  :root {
+    --bg: #faf8f3;
+    --grid: rgba(30, 58, 95, 0.055);
+    --card: #ffffff;
+    --ink: #17253b;
+    --muted: #5c6b80;
+    --line: #e2dfd5;
+    --accent: #1d4ed8;
+    --accent-soft: #e8efff;
+    --concept: #0f766e;
+    --concept-soft: #e6f6f4;
+    --deep: #b45309;
+    --deep-soft: #fef3c7;
+    --done: #15803d;
+    --done-soft: #dcfce7;
+    --pill-bg: #f1efe8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111622;
+      --grid: rgba(148, 163, 184, 0.06);
+      --card: #1a2234;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #2a354d;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --concept: #2dd4bf;
+      --concept-soft: rgba(45, 212, 191, 0.14);
+      --deep: #fbbf24;
+      --deep-soft: rgba(251, 191, 36, 0.15);
+      --done: #4ade80;
+      --done-soft: rgba(74, 222, 128, 0.16);
+      --pill-bg: #242e42;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .title-box h1 {
+    margin: 0;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .title-box p {
+    margin: 4px 0 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 8px 12px;
+  }
+  .timer-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-width: 58px;
+    text-align: center;
+  }
+  .timer-btn {
+    border: 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 6px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .timer-btn.secondary {
+    background: var(--pill-bg);
+    color: var(--muted);
+  }
+
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 720px) {
+    .top-grid { grid-template-columns: 1fr 1.25fr; }
+  }
+  .progress-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .progress-top strong {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+  }
+  .bar-bg {
+    height: 10px;
+    background: var(--pill-bg);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--concept), var(--accent));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .study-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mode-pills {
+    display: inline-flex;
+    background: var(--pill-bg);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: var(--card);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .slots-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .slot-btn {
+    flex: 1 1 70px;
+    border: 1px solid var(--line);
+    background: var(--pill-bg);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .slot-btn.checked {
+    background: var(--done-soft);
+    border-color: var(--done);
+    color: var(--done);
+  }
+  .study-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    gap: 8px;
+  }
+  .study-foot strong {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink);
+  }
+
+  .main-switch {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .main-tab {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .main-tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .tabs-wrap {
+    min-width: 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.3;
+  }
+  .tab-btn span {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .period-banner {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+  .badge.c { background: var(--concept-soft); color: var(--concept); }
+  .badge.d { background: var(--deep-soft); color: var(--deep); }
+  .badge.h { background: var(--pill-bg); color: var(--muted); }
+
+  .units-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .units-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .unit-card {
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    transition: border-color 0.2s;
+  }
+  .unit-card.all-done {
+    border-color: var(--done);
+  }
+  .unit-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .unit-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+  .unit-week {
+    flex: 0 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .unit-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .step-btn {
+    border: 1px solid var(--line);
+    background: var(--pill-bg);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 7px 4px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .step-btn.checked {
+    background: var(--done-soft);
+    border-color: var(--done);
+    color: var(--done);
+    font-weight: 700;
+  }
+  .routine-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .routine-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--ink);
+    font-size: 0.86rem;
+  }
+  .routine-item.checked {
+    background: var(--done-soft);
+    border-color: var(--done);
+    color: var(--done);
+  }
+  .routine-time {
+    flex: 0 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .note-box {
+    margin-top: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+  .note-box label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .note-box textarea {
+    width: 100%;
+    min-height: 62px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    resize: vertical;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-box">
+      <h1>📚 중등 혼공 진도 · 공부량 체크</h1>
+      <p>방학 하루 3h×주 4회(12h) · 학기 중 하루 2h×주 5회(10h)</p>
+    </div>
+    <div class="timer-box">
+      <span class="timer-time" id="timerDisplay">50:00</span>
+      <button class="timer-btn" id="timerToggle">시작</button>
+      <button class="timer-btn secondary" id="timerReset">리셋</button>
+    </div>
+  </header>
+
+  <div class="top-grid">
+    <div class="progress-card">
+      <div class="progress-top">
+        <span>수학 단원 전체 달성도</span>
+        <strong id="totalPercent">0% (0/0)</strong>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="totalBar"></div></div>
+      <p style="margin:10px 0 0;font-size:0.78rem;color:var(--muted);line-height:1.45;">
+        단원마다 <strong>개념 → 백지설명 → 유형 → 오답</strong> 4단계를 눌러 도장을 채워 주세요.
+      </p>
+    </div>
+
+    <div class="progress-card">
+      <div class="study-head">
+        <span style="font-size:0.9rem;font-weight:700;">⏱️ 이번 주 공부량 체크</span>
+        <div class="mode-pills">
+          <button class="mode-btn" id="modeBreak">방학 3h×4</button>
+          <button class="mode-btn" id="modeTerm">학기 2h×5</button>
+        </div>
+      </div>
+      <div class="slots-row" id="slotsRow"></div>
+      <div class="study-foot">
+        <span>이번 주 <strong id="weekHoursText">0 / 12h</strong> · 누적 <strong id="totalHoursText">0h</strong></span>
+        <button class="timer-btn secondary" id="nextWeekBtn">이번 주 마감</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-switch">
+    <button class="main-tab active" id="tabMath">📐 수학 단원별 진도</button>
+    <button class="main-tab" id="tabEngKor">📖 영어 · 국어 시간 루틴</button>
+  </div>
+
+  <div id="mathView">
+    <div class="tabs-wrap" id="tabs"></div>
+    <div class="period-banner" id="periodBanner"></div>
+    <div class="units-grid" id="unitsGrid"></div>
+    <div class="note-box">
+      <label for="periodMemo">이 시기 혼공 메모 (사용 교재 · 막힌 단원 기록)</label>
+      <textarea id="periodMemo" placeholder="예: 개념원리 + 쎈, 일차방정식 활용 거속시 다시 풀기"></textarea>
+    </div>
+  </div>
+
+  <div id="engKorView" style="display:none;">
+    <div class="units-grid" id="engKorGrid"></div>
+    <div class="note-box">
+      <label for="ekMemo">영어 · 국어 혼공 메모 (읽은 책 · 시사 주제 기록)</label>
+      <textarea id="ekMemo" placeholder="예: 12월 시사 - AI 저작권 / 영어 어휘 1회독 완료"></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+const PERIODS = [
+  {
+    id: 'p1',
+    tab: '12~2월 (겨울)',
+    sub: '개념 중1-1',
+    title: '1️⃣ 예비중1 겨울방학 (12~2월 · 12주)',
+    concept: '개념 중1-1',
+    deep: '심화 없음 (유형서 1권 완주)',
+    hours: '주 12시간 (방학 수학 2회×3h + 영·국 각 1회)',
+    units: [
+      { id: 'p1_1', week: '1~2주', name: '1. 소인수분해', desc: '소수·합성수, 거듭제곱, 최대공약수·최소공배수' },
+      { id: 'p1_2', week: '3~5주', name: '2. 정수와 유리수', desc: '양수·음수, 절댓값, 사칙연산과 혼합계산' },
+      { id: 'p1_3', week: '6~8주', name: '3. 문자와 식 · 일차방정식', desc: '일차식 계산, 등식의 성질, 일차방정식 활용' },
+      { id: 'p1_4', week: '9~10주', name: '4. 좌표평면과 그래프', desc: '순서쌍, 사분면, 정비례·반비례 그래프' },
+      { id: 'p1_5', week: '11~12주', name: '5. 중1-1 총복습', desc: '유형서 오답 전체 재풀이 및 단원 마무리' }
+    ]
+  },
+  {
+    id: 'p2',
+    tab: '중1-1 (3~6월)',
+    sub: '중1-2 + 심화1-1',
+    title: '2️⃣ 중1 1학기 (3~6월 · 17주)',
+    concept: '개념 중1-2',
+    deep: '심화 중1-1',
+    hours: '주 10시간 (학기 수학 3회×2h + 영·국 각 1회)',
+    units: [
+      { id: 'p2_1', week: '1~4주', name: '1. 기본 도형 · 작도와 합동', desc: '점·선·면·각, 동위각·엇각, 삼각형 합동(SSS·SAS·ASA) + 심화 소인수분해' },
+      { id: 'p2_2', week: '5~8주', name: '2. 평면도형 (다각형·원)', desc: '내각·외각, 대각선, 부채꼴 호와 넓이 + 심화 정수와 유리수' },
+      { id: 'p2_3', week: '9~13주', name: '3. 입체도형 (겉넓이·부피)', desc: '다면체·회전체, 기둥·뿔·구의 겉넓이와 부피 + 심화 일차방정식' },
+      { id: 'p2_4', week: '14~17주', name: '4. 자료의 정리와 해석', desc: '대푯값(2022개정 신설), 도수분포표·상대도수 + 심화 좌표·그래프' }
+    ]
+  },
+  {
+    id: 'p3',
+    tab: '여름방학 (7~8월)',
+    sub: '중2-1 + 심화1-2',
+    title: '3️⃣ 중1 여름방학 (7~8월 · 5~6주)',
+    concept: '개념 중2-1',
+    deep: '심화 중1-2',
+    hours: '주 12시간 (방학 수학 2회×3h + 영·국 각 1회)',
+    units: [
+      { id: 'p3_1', week: '1~2주', name: '1. 유리수와 순환소수 · 식의 계산', desc: '순환소수 분수 변환, 지수법칙, 단항·다항식 + 심화 기본도형·작도' },
+      { id: 'p3_2', week: '3~4주', name: '2. 일차부등식 · 연립일차방정식', desc: '부등식 해와 활용, 가감법·대입법 + 심화 평면·입체도형' },
+      { id: 'p3_3', week: '5~6주', name: '3. 일차함수와 그래프', desc: '기울기·절편, 일차함수와 일차방정식 관계 + 심화 도형·통계 마무리' }
+    ]
+  },
+  {
+    id: 'p4',
+    tab: '중1-2 (9~12월)',
+    sub: '중2-2 + 심화2-1',
+    title: '4️⃣ 중1 2학기 (9~12월 · 17주)',
+    concept: '개념 중2-2',
+    deep: '심화 중2-1',
+    hours: '주 10시간 (학기 수학 3회×2h + 영·국 각 1회)',
+    units: [
+      { id: 'p4_1', week: '1~4주', name: '1. 삼각형의 성질', desc: '이등변·직각삼각형, 외심과 내심 증명 + 심화 수와 식' },
+      { id: 'p4_2', week: '5~8주', name: '2. 사각형의 성질', desc: '평행사변형과 여러 사각형 조건 + 심화 부등식·연립방정식' },
+      { id: 'p4_3', week: '9~13주', name: '3. 도형의 닮음 · 피타고라스', desc: '닮음 조건, 무게중심, 피타고라스 정리 + 심화 일차함수' },
+      { id: 'p4_4', week: '14~17주', name: '4. 경우의 수와 확률', desc: '합·곱의 법칙, 확률 계산 + 중2-1 종합 심화' }
+    ]
+  },
+  {
+    id: 'p5',
+    tab: '겨울방학 (1~2월)',
+    sub: '중3-1 + 심화2-2',
+    title: '5️⃣ 중1→중2 겨울방학 (1~2월 · 8주)',
+    concept: '개념 중3-1',
+    deep: '심화 중2-2',
+    hours: '주 12시간 (방학 수학 2회×3h + 영·국 각 1회)',
+    units: [
+      { id: 'p5_1', week: '1~2주', name: '1. 제곱근과 실수', desc: '제곱근 성질, 무리수와 실수, 근호 사칙연산 + 심화 삼각·사각형' },
+      { id: 'p5_2', week: '3~4주', name: '2. 다항식의 곱셈과 인수분해', desc: '곱셈공식, 인수분해 공식과 응용 + 심화 도형의 닮음' },
+      { id: 'p5_3', week: '5~6주', name: '3. 이차방정식', desc: '인수분해·근의 공식·판별식과 활용 + 심화 피타고라스' },
+      { id: 'p5_4', week: '7~8주', name: '4. 이차함수와 그래프', desc: '꼭짓점, 평행이동, 일반형↔표준형 + 심화 경우의 수·확률' }
+    ]
+  },
+  {
+    id: 'p6',
+    tab: '중2-1 (3~6월)',
+    sub: '중3-2 + 심화3-1',
+    title: '6️⃣ 중2 1학기 (3~6월 · 17주)',
+    concept: '개념 중3-2',
+    deep: '심화 중3-1',
+    hours: '주 10시간 (학기 수학 3회×2h + 영·국 각 1회)',
+    units: [
+      { id: 'p6_1', week: '1~5주', name: '1. 삼각비와 활용', desc: 'sin·cos·tan 특수각, 길이·넓이 구하기 + 심화 제곱근·실수' },
+      { id: 'p6_2', week: '6~12주', name: '2. 원의 성질', desc: '현과 접선, 원주각, 원과 사각형 + 심화 인수분해·이차방정식' },
+      { id: 'p6_3', week: '13~17주', name: '3. 통계 (산포도·상자그림)', desc: '분산·표준편차, 상자그림(2022개정), 산점도 + 심화 이차함수' }
+    ]
+  },
+  {
+    id: 'p7',
+    tab: '여름방학 (7~8월)',
+    sub: '공통수학1 + 심화3-2',
+    title: '7️⃣ 중2 여름방학 (7~8월 · 5~6주)',
+    concept: '고등 공통수학1',
+    deep: '심화 중3-2',
+    hours: '주 12시간 (방학 수학 2회×3h + 영·국 각 1회)',
+    units: [
+      { id: 'p7_1', week: '1~2주', name: '1. 다항식 (고등)', desc: '다항식 연산, 항등식·나머지정리, 고차 인수분해 + 심화 삼각비' },
+      { id: 'p7_2', week: '3~4주', name: '2. 방정식과 부등식', desc: '복소수, 이차방정식·이차함수 관계, 연립·절댓값 부등식 + 심화 원의 성질' },
+      { id: 'p7_3', week: '5~6주', name: '3. 경우의 수 · 행렬', desc: '순열·조합, 행렬(2022개정 신설) + 중3-2 통계·도형 총정리' }
+    ]
+  }
+];
+
+const ENG_KOR = [
+  {
+    id: 'eng',
+    title: '🔤 영어 혼공 루틴',
+    badge: '주 1회 (방학 3h / 학기 2h)',
+    items: [
+      { id: 'ek_e1', time: '30분', text: '어휘 30개 · 뜻 가리고 소리 내어 말하기' },
+      { id: 'ek_e2', time: '45분', text: '문법 · 구문 1단원 개념 + 예문 백지 쓰기' },
+      { id: 'ek_e3', time: '45분', text: '직독직해 지문 2~3개 + 쉐도잉 3번' },
+      { id: 'ek_e4', time: '방학 +1h', text: '원서 챕터북 또는 긴 지문 소리 내어 읽기' }
+    ]
+  },
+  {
+    id: 'kor',
+    title: '✍️ 국어 · 외고 면접 루틴',
+    badge: '주 1회 (방학 3h / 학기 2h)',
+    items: [
+      { id: 'ek_k1', time: '50분', text: '비문학 독해 2~3지문 · 문단별 핵심 한 줄' },
+      { id: 'ek_k2', time: '40분', text: '문학 갈래 또는 중등 국어 문법 1주제' },
+      { id: 'ek_k3', time: '30분', text: '시사 기사 1편 읽고 내 생각 5줄 · 1분 말하기' },
+      { id: 'ek_k4', time: '방학 +1h', text: '긴 비문학 1지문 + 시사 찬반 정리 노트' }
+    ]
+  }
+];
+
+const STEPS = ['개념', '백지', '유형', '오답'];
+let activeMain = sessionStorage.getItem('main_tab') || 'math';
+let activePeriod = sessionStorage.getItem('math_active_period') || 'p1';
+let studyMode = localStorage.getItem('study_mode') || 'break';
+
+function getModeSpec() {
+  if (studyMode === 'term') {
+    return {
+      perHours: 2,
+      target: 10,
+      slots: ['수학1 (2h)', '수학2 (2h)', '수학3 (2h)', '영어 (2h)', '국어 (2h)']
+    };
+  }
+  return {
+    perHours: 3,
+    target: 12,
+    slots: ['수학1 (3h)', '수학2 (3h)', '영어 (3h)', '국어 (3h)']
+  };
+}
+
+function renderStudyTracker() {
+  const spec = getModeSpec();
+  document.getElementById('modeBreak').classList.toggle('active', studyMode === 'break');
+  document.getElementById('modeTerm').classList.toggle('active', studyMode === 'term');
+
+  const row = document.getElementById('slotsRow');
+  row.innerHTML = '';
+  let checkedCount = 0;
+  spec.slots.forEach((label, i) => {
+    const key = `wk_slot_${i}`;
+    const isChecked = localStorage.getItem(key) === '1';
+    if (isChecked) checkedCount++;
+    const btn = document.createElement('button');
+    btn.className = 'slot-btn' + (isChecked ? ' checked' : '');
+    btn.textContent = (isChecked ? '✓ ' : '') + label;
+    btn.onclick = () => {
+      if (localStorage.getItem(key) === '1') localStorage.removeItem(key);
+      else localStorage.setItem(key, '1');
+      renderStudyTracker();
+    };
+    row.appendChild(btn);
+  });
+  const weekHours = checkedCount * spec.perHours;
+  const totalLogged = Number(localStorage.getItem('total_hours_logged') || '0');
+  document.getElementById('weekHoursText').textContent = `${weekHours} / ${spec.target}h`;
+  document.getElementById('totalHoursText').textContent = `${totalLogged + weekHours}h`;
+}
+
+document.getElementById('modeBreak').onclick = () => {
+  studyMode = 'break';
+  localStorage.setItem('study_mode', 'break');
+  renderStudyTracker();
+};
+document.getElementById('modeTerm').onclick = () => {
+  studyMode = 'term';
+  localStorage.setItem('study_mode', 'term');
+  renderStudyTracker();
+};
+document.getElementById('nextWeekBtn').onclick = () => {
+  const spec = getModeSpec();
+  let weekHours = 0;
+  for (let i = 0; i < 5; i++) {
+    const key = `wk_slot_${i}`;
+    if (i < spec.slots.length && localStorage.getItem(key) === '1') weekHours += spec.perHours;
+    localStorage.removeItem(key);
+  }
+  const prev = Number(localStorage.getItem('total_hours_logged') || '0');
+  localStorage.setItem('total_hours_logged', String(prev + weekHours));
+  renderStudyTracker();
+};
+
+document.getElementById('tabMath').onclick = () => {
+  activeMain = 'math';
+  sessionStorage.setItem('main_tab', 'math');
+  render();
+};
+document.getElementById('tabEngKor').onclick = () => {
+  activeMain = 'engkor';
+  sessionStorage.setItem('main_tab', 'engkor');
+  render();
+};
+
+function render() {
+  renderStudyTracker();
+
+  document.getElementById('tabMath').classList.toggle('active', activeMain === 'math');
+  document.getElementById('tabEngKor').classList.toggle('active', activeMain === 'engkor');
+  document.getElementById('mathView').style.display = activeMain === 'math' ? 'block' : 'none';
+  document.getElementById('engKorView').style.display = activeMain === 'engkor' ? 'block' : 'none';
+
+  let total = 0, done = 0;
+  PERIODS.forEach(p => p.units.forEach(u => {
+    STEPS.forEach((_, idx) => {
+      total++;
+      if (localStorage.getItem(`s_${u.id}_${idx}`) === '1') done++;
+    });
+  }));
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('totalPercent').textContent = `${pct}% (${done}/${total})`;
+  document.getElementById('totalBar').style.width = `${pct}%`;
+
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = '';
+  PERIODS.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (p.id === activePeriod ? ' active' : '');
+    btn.innerHTML = `${p.tab}<span>${p.sub}</span>`;
+    btn.onclick = () => {
+      activePeriod = p.id;
+      sessionStorage.setItem('math_active_period', p.id);
+      render();
+    };
+    tabsEl.appendChild(btn);
+  });
+
+  const period = PERIODS.find(p => p.id === activePeriod) || PERIODS[0];
+  document.getElementById('periodBanner').innerHTML = `
+    <div>
+      <strong style="font-size:1.05rem;">${period.title}</strong>
+      <div class="badges">
+        <span class="badge c">개념: ${period.concept}</span>
+        <span class="badge d">심화: ${period.deep}</span>
+        <span class="badge h">${period.hours}</span>
+      </div>
+    </div>
+  `;
+
+  const grid = document.getElementById('unitsGrid');
+  grid.innerHTML = '';
+  period.units.forEach(u => {
+    const checkedArr = STEPS.map((_, idx) => localStorage.getItem(`s_${u.id}_${idx}`) === '1');
+    const allDone = checkedArr.every(Boolean);
+    const card = document.createElement('div');
+    card.className = 'unit-card' + (allDone ? ' all-done' : '');
+
+    const head = document.createElement('div');
+    head.className = 'unit-head';
+    head.innerHTML = `<div class="unit-title">${u.name}</div><span class="unit-week">${u.week}</span>`;
+
+    const sub = document.createElement('div');
+    sub.className = 'unit-sub';
+    sub.textContent = u.desc;
+
+    const stepsDiv = document.createElement('div');
+    stepsDiv.className = 'steps';
+    STEPS.forEach((label, idx) => {
+      const b = document.createElement('button');
+      b.className = 'step-btn' + (checkedArr[idx] ? ' checked' : '');
+      b.textContent = (checkedArr[idx] ? '✓ ' : '') + label;
+      b.onclick = () => {
+        const key = `s_${u.id}_${idx}`;
+        if (localStorage.getItem(key) === '1') localStorage.removeItem(key);
+        else localStorage.setItem(key, '1');
+        render();
+      };
+      stepsDiv.appendChild(b);
+    });
+
+    card.appendChild(head);
+    card.appendChild(sub);
+    card.appendChild(stepsDiv);
+    grid.appendChild(card);
+  });
+
+  const memo = document.getElementById('periodMemo');
+  memo.value = localStorage.getItem(`memo_${period.id}`) || '';
+  memo.oninput = () => {
+    localStorage.setItem(`memo_${period.id}`, memo.value);
+  };
+
+  const ekGrid = document.getElementById('engKorGrid');
+  ekGrid.innerHTML = '';
+  ENG_KOR.forEach(sec => {
+    const card = document.createElement('div');
+    card.className = 'unit-card';
+    card.innerHTML = `
+      <div class="unit-head">
+        <div class="unit-title">${sec.title}</div>
+        <span class="unit-week">${sec.badge}</span>
+      </div>
+    `;
+    const list = document.createElement('div');
+    list.className = 'routine-list';
+    sec.items.forEach(it => {
+      const isChecked = localStorage.getItem(it.id) === '1';
+      const btn = document.createElement('button');
+      btn.className = 'routine-item' + (isChecked ? ' checked' : '');
+      btn.innerHTML = `<span>${isChecked ? '✓ ' : ''}${it.text}</span><span class="routine-time">${it.time}</span>`;
+      btn.onclick = () => {
+        if (localStorage.getItem(it.id) === '1') localStorage.removeItem(it.id);
+        else localStorage.setItem(it.id, '1');
+        render();
+      };
+      list.appendChild(btn);
+    });
+    card.appendChild(list);
+    ekGrid.appendChild(card);
+  });
+
+  const ekMemo = document.getElementById('ekMemo');
+  ekMemo.value = localStorage.getItem('memo_ek') || '';
+  ekMemo.oninput = () => {
+    localStorage.setItem('memo_ek', ekMemo.value);
+  };
+}
+
+let secLeft = 50 * 60;
+let timerId = null;
+const display = document.getElementById('timerDisplay');
+const toggleBtn = document.getElementById('timerToggle');
+const resetBtn = document.getElementById('timerReset');
+
+function updateTimerText() {
+  const m = String(Math.floor(secLeft / 60)).padStart(2, '0');
+  const s = String(secLeft % 60).padStart(2, '0');
+  display.textContent = `${m}:${s}`;
+}
+toggleBtn.onclick = () => {
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+    toggleBtn.textContent = '시작';
+  } else {
+    toggleBtn.textContent = '일시정지';
+    timerId = setInterval(() => {
+      if (secLeft > 0) {
+        secLeft--;
+        updateTimerText();
+      } else {
+        clearInterval(timerId);
+        timerId = null;
+        toggleBtn.textContent = '완료!';
+        if (typeof AudioContext !== 'undefined') {
+          try {
+            const ctx = new AudioContext();
+            const osc = ctx.createOscillator();
+            osc.frequency.value = 880;
+            osc.connect(ctx.destination);
+            osc.start();
+            setTimeout(() => osc.stop(), 300);
+          } catch (e) {}
+        }
+      }
+    }, 1000);
+  }
+};
+resetBtn.onclick = () => {
+  clearInterval(timerId);
+  timerId = null;
+  secLeft = 50 * 60;
+  toggleBtn.textContent = '시작';
+  updateTimerText();
+};
+
+render();
+</script>
+</body>
+</html>
