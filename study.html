@@ -434,6 +434,115 @@
     font-size: 0.88rem;
     resize: vertical;
   }
+  .log-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .log-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .log-form { grid-template-columns: 88px 1.3fr 0.9fr 0.9fr; }
+  }
+  .log-form .full-span {
+    grid-column: 1 / -1;
+  }
+  .meta-picks {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+  }
+  .meta-btn {
+    flex: 1 1 95px;
+    border: 1px solid var(--line);
+    background: var(--pill-bg);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+  }
+  .meta-btn.active.m-high { background: var(--done-soft); border-color: var(--done); color: var(--done); }
+  .meta-btn.active.m-mid { background: var(--deep-soft); border-color: var(--deep); color: var(--deep); }
+  .meta-btn.active.m-low { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .log-form select, .log-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.86rem;
+  }
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .log-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .log-main {
+    min-width: 0;
+    flex: 1;
+  }
+  .log-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    word-break: keep-all;
+  }
+  .log-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .log-dur {
+    flex: 0 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+  .log-del {
+    border: 0;
+    background: var(--pill-bg);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .print-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 7px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -447,6 +556,7 @@
       <span class="timer-time" id="timerDisplay">50:00</span>
       <button class="timer-btn" id="timerToggle">시작</button>
       <button class="timer-btn secondary" id="timerReset">리셋</button>
+      <button class="print-btn" id="printSheetBtn" type="button">🖨️ 프린트표 저장</button>
     </div>
   </header>
 
@@ -480,7 +590,8 @@
 
   <div class="main-switch">
     <button class="main-tab active" id="tabMath">📐 수학 단원별 진도</button>
-    <button class="main-tab" id="tabEngKor">📖 영어 · 국어 시간 루틴</button>
+    <button class="main-tab" id="tabEngKor">📖 영어 · 국어 루틴</button>
+    <button class="main-tab" id="tabTimeLog">⏱️ 범위 · 시간 기록</button>
   </div>
 
   <div id="mathView">
@@ -499,6 +610,31 @@
       <label for="ekMemo">영어 · 국어 혼공 메모 (읽은 책 · 시사 주제 기록)</label>
       <textarea id="ekMemo" placeholder="예: 12월 시사 - AI 저작권 / 영어 어휘 1회독 완료"></textarea>
     </div>
+  </div>
+
+  <div id="timeLogView" style="display:none;">
+    <div class="log-card">
+      <div style="font-size:0.9rem;font-weight:700;margin-bottom:6px;">⏱️ 범위 · 시간 · 점수 · 메타인지 기록</div>
+      <p style="margin:0 0 10px;font-size:0.8rem;color:var(--muted);">범위, 걸린 시간, 문제집 점수와 내가 진짜 아는 정도(완전학습)를 스스로 체크해요.</p>
+      <div class="log-form">
+        <select id="logSubject">
+          <option value="수학">수학</option>
+          <option value="영어">영어</option>
+          <option value="국어">국어</option>
+        </select>
+        <input id="logRange" type="text" placeholder="교재·범위 (예: 수학의 발견 6-11쪽)">
+        <input id="logDuration" type="text" placeholder="시간 (예: 1시간 30분)">
+        <input id="logScore" type="text" placeholder="점수 (예: 18/20, 90점)">
+        <div class="meta-picks" id="metaPicks">
+          <button type="button" class="meta-btn m-high" data-meta="🟢 완전학습 (설명 가능)">🟢 완전학습 (설명 가능)</button>
+          <button type="button" class="meta-btn m-mid" data-meta="🟡 보통 (유형 더 필요)">🟡 보통 (유형 더 필요)</button>
+          <button type="button" class="meta-btn m-low" data-meta="🔴 헷갈림 (개념 다시)">🔴 헷갈림 (개념 다시)</button>
+        </div>
+        <input id="logEval" class="full-span" type="text" placeholder="한 줄 공부 평가 (예: 식 세우는 건 쉬운데 활용 9쪽이 헷갈림)">
+        <button class="timer-btn full-span" id="addLogBtn" type="button" style="padding:10px 14px;">기록 저장</button>
+      </div>
+    </div>
+    <div class="log-list" id="logList"></div>
   </div>
 </div>
 
@@ -715,14 +851,158 @@ document.getElementById('tabEngKor').onclick = () => {
   sessionStorage.setItem('main_tab', 'engkor');
   render();
 };
+document.getElementById('tabTimeLog').onclick = () => {
+  activeMain = 'timelog';
+  sessionStorage.setItem('main_tab', 'timelog');
+  render();
+};
+
+function getLogIds() {
+  try { return JSON.parse(localStorage.getItem('log_ids') || '[]'); }
+  catch { return []; }
+}
+function getLogs() {
+  return getLogIds().map(id => {
+    try { return JSON.parse(localStorage.getItem('log_item_' + id) || 'null'); }
+    catch { return null; }
+  }).filter(Boolean);
+}
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+let selectedMeta = '🟡 보통 (유형 더 필요)';
+document.getElementById('metaPicks').addEventListener('click', e => {
+  const btn = e.target.closest('.meta-btn');
+  if (!btn) return;
+  selectedMeta = btn.dataset.meta;
+  document.querySelectorAll('#metaPicks .meta-btn').forEach(b => b.classList.toggle('active', b === btn));
+});
+document.querySelector('#metaPicks .m-mid').classList.add('active');
+
+document.getElementById('addLogBtn').onclick = () => {
+  const subj = document.getElementById('logSubject').value;
+  const range = document.getElementById('logRange').value.trim();
+  const dur = document.getElementById('logDuration').value.trim();
+  const score = document.getElementById('logScore').value.trim();
+  const evalText = document.getElementById('logEval').value.trim();
+  if (!range && !dur && !score && !evalText) return;
+  const id = String(Date.now());
+  const d = new Date();
+  const dateStr = `${d.getMonth() + 1}/${d.getDate()}`;
+  const entry = {
+    id, date: dateStr, subj,
+    range: range || '-',
+    dur: dur || '-',
+    score: score || '-',
+    meta: selectedMeta,
+    evalText: evalText || ''
+  };
+  const ids = getLogIds();
+  ids.unshift(id);
+  localStorage.setItem('log_ids', JSON.stringify(ids));
+  localStorage.setItem('log_item_' + id, JSON.stringify(entry));
+  document.getElementById('logRange').value = '';
+  document.getElementById('logDuration').value = '';
+  document.getElementById('logScore').value = '';
+  document.getElementById('logEval').value = '';
+  render();
+};
+
+document.getElementById('printSheetBtn').onclick = () => {
+  const period = PERIODS.find(p => p.id === activePeriod) || PERIODS[0];
+  const mode = localStorage.getItem('study_mode') || 'break';
+  const spec = STUDY_MODES[mode] || STUDY_MODES.break;
+  const logs = getLogs();
+
+  const unitRows = period.units.map(u => {
+    const marks = STEPS.map((_, idx) => localStorage.getItem(`s_${u.id}_${idx}`) === '1' ? '☑' : '☐');
+    return `<tr>
+      <td>${escHtml(u.week)}</td>
+      <td><strong>${escHtml(u.name)}</strong><br><small>${escHtml(u.desc)}</small></td>
+      <td class="c">${marks[0]}</td>
+      <td class="c">${marks[1]}</td>
+      <td class="c">${marks[2]}</td>
+      <td class="c">${marks[3]}</td>
+    </tr>`;
+  }).join('');
+
+  const slotBoxes = spec.slots.map((label, i) => {
+    const done = localStorage.getItem(`wk_slot_${i}`) === '1';
+    return `<span class="slot">${done ? '☑' : '☐'} ${escHtml(label)} (${spec.perHours}h)</span>`;
+  }).join('');
+
+  const emptyCount = Math.max(8, 12 - logs.length);
+  const logRows = logs.slice(0, 12).map(l => `
+    <tr>
+      <td>${escHtml(l.date)}</td>
+      <td>${escHtml(l.subj)}</td>
+      <td>${escHtml(l.range)}</td>
+      <td>${escHtml(l.dur)}</td>
+      <td>${escHtml(l.score || '-')}</td>
+      <td>${escHtml(l.meta || '')}</td>
+      <td>${escHtml(l.evalText || '')}</td>
+    </tr>
+  `).join('') + Array.from({ length: emptyCount }, () => `
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td style="font-size:11px;color:#666;">○ / △ / ×</td><td></td></tr>
+  `).join('');
+
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<title>중등 혼공 진도·시간·메타인지 체크표</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; color: #111; margin: 0; padding: 14px; line-height: 1.38; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  .sub { font-size: 11.5px; color: #555; margin-bottom: 10px; }
+  .slots { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; font-size: 11.5px; }
+  .slot { border: 1px solid #333; padding: 4px 8px; border-radius: 6px; }
+  h2 { font-size: 13.5px; margin: 12px 0 5px; border-left: 3px solid #111; padding-left: 7px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 10px; }
+  th, td { border: 1px solid #444; padding: 5px 6px; text-align: left; vertical-align: middle; }
+  th { background: #f2f2f2; text-align: center; }
+  td.c { text-align: center; font-size: 13px; width: 38px; }
+  small { color: #555; font-size: 10.5px; }
+  .no-print { margin-bottom: 10px; }
+  @media print { .no-print { display: none; } body { padding: 0; } }
+</style></head><body>
+<div class="no-print"><button onclick="window.print()" style="padding:8px 14px;font-size:13px;cursor:pointer;">🖨️ 인쇄하기</button></div>
+<h1>📚 중등 혼공 진도 · 시간 · 메타인지 체크표</h1>
+<div class="sub">${escHtml(period.title)} · ${escHtml(period.hours)}</div>
+<div class="slots">${slotBoxes}</div>
+<h2>1. 단원별 진도 체크</h2>
+<table>
+  <thead><tr><th style="width:58px;">주차</th><th>단원 및 내용</th><th>개념</th><th>백지</th><th>유형</th><th>오답</th></tr></thead>
+  <tbody>${unitRows}</tbody>
+</table>
+<h2>2. 공부 범위 · 시간 · 문제집 점수 · 메타인지(완전학습 ○/△/×)</h2>
+<table>
+  <thead><tr><th style="width:48px;">날짜</th><th style="width:42px;">과목</th><th>교재 · 쪽수 (범위)</th><th style="width:74px;">걸린 시간</th><th style="width:64px;">점수</th><th style="width:78px;">완전학습</th><th>공부 평가 / 막힌 점</th></tr></thead>
+  <tbody>${logRows}</tbody>
+</table>
+</body></html>`;
+
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `혼공_진도_체크표_${period.id}.html`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+};
 
 function render() {
   renderStudyTracker();
 
   document.getElementById('tabMath').classList.toggle('active', activeMain === 'math');
   document.getElementById('tabEngKor').classList.toggle('active', activeMain === 'engkor');
+  document.getElementById('tabTimeLog').classList.toggle('active', activeMain === 'timelog');
   document.getElementById('mathView').style.display = activeMain === 'math' ? 'block' : 'none';
   document.getElementById('engKorView').style.display = activeMain === 'engkor' ? 'block' : 'none';
+  document.getElementById('timeLogView').style.display = activeMain === 'timelog' ? 'block' : 'none';
 
   let total = 0, done = 0;
   PERIODS.forEach(p => p.units.forEach(u => {
@@ -838,6 +1118,34 @@ function render() {
   ekMemo.oninput = () => {
     localStorage.setItem('memo_ek', ekMemo.value);
   };
+
+  const logList = document.getElementById('logList');
+  const logs = getLogs();
+  if (!logs.length) {
+    logList.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:0.85rem;padding:24px 0;">아직 기록이 없어요. 오늘 공부한 교재와 쪽수, 걸린 시간을 적어 보세요!</div>';
+  } else {
+    logList.innerHTML = '';
+    logs.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'log-row';
+      row.innerHTML = `
+        <div class="log-main">
+          <div class="log-title">[${escHtml(item.subj)}] ${escHtml(item.range)}</div>
+          <div class="log-meta">${escHtml(item.date)}${item.score && item.score !== '-' ? ' · 점수 ' + escHtml(item.score) : ''}${item.meta ? ' · ' + escHtml(item.meta) : ''}</div>
+          ${item.evalText ? `<div class="log-meta" style="color:var(--ink);margin-top:3px;">${escHtml(item.evalText)}</div>` : ''}
+        </div>
+        <span class="log-dur">${escHtml(item.dur)}</span>
+        <button class="log-del" type="button">삭제</button>
+      `;
+      row.querySelector('.log-del').onclick = () => {
+        const next = getLogIds().filter(x => x !== item.id);
+        localStorage.setItem('log_ids', JSON.stringify(next));
+        localStorage.removeItem('log_item_' + item.id);
+        render();
+      };
+      logList.appendChild(row);
+    });
+  }
 }
 
 let secLeft = 50 * 60;
