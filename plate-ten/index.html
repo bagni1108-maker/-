@@ -466,8 +466,8 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     streak: Number(sessionStorage.getItem('np10.streak') || 0) || 0,
     lives:5, maxLives:5,
     fuel:160, maxFuel:160, fuelPctText:'100%',
-    traffic:[], targetCar:null, switchAnim:null,
-    dashOffset:0, last:0, nextId:1,
+    traffic:[], pickups:[], targetCar:null, switchAnim:null,
+    dashOffset:0, dist:0, roadCurve:0, last:0, nextId:1,
     player:{
       lanePos:1.0, vLane:0, targetLanePos:null, angle:0,
       typeIdx:0, color:'#c83b42',
@@ -545,10 +545,12 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     var y = hy + (H - hy) * p;
     var roadW = W * 0.20 + (W * 0.78) * p;
     var scale = 0.18 + 0.92 * p;
-    return { p:p, y:y, roadW:roadW, scale:scale };
+    var curveOff = (S.roadCurve || 0) * Math.pow(Math.max(0, 1 - z), 1.45) * (W * 0.30);
+    var cx = W * 0.5 + curveOff;
+    return { p:p, y:y, roadW:roadW, scale:scale, cx:cx };
   }
   function laneScreenX(lanePos, pr){
-    return W * 0.5 + (lanePos - 1.0) * (pr.roadW / 3.0);
+    return pr.cx + (lanePos - 1.0) * (pr.roadW / 3.0);
   }
 
   function resize(){
@@ -603,6 +605,22 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
 
       /* 실제 차량 사진 */
       ctx.drawImage(img, left, top, bw, bh);
+
+      /* 깜빡이 (차선 변경 예고) */
+      if (opts.signal){
+        ctx.save();
+        if (Math.floor(performance.now() / 160) % 2 === 0){
+          var sy = top + bh * (type.tailY || 0.42);
+          var sx = opts.signal < 0 ? left + bw*0.14 : left + bw*0.86;
+          ctx.fillStyle = '#ffaa2b';
+          ctx.shadowColor = '#ffaa2b';
+          ctx.shadowBlur = 12 * u;
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.max(3, 4.5*u), 0, Math.PI*2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
 
       /* 브레이크등 발광 */
       if (opts.brake){
@@ -953,8 +971,11 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     return {
       id: S.nextId++,
       lane: rnd(0, 2),
+      targetLane: null,
+      signalCd: 0,
+      laneShiftCd: 1.5 + Math.random()*2.5,
       z: zInit,
-      relSpeed: (Math.random() < 0.55 ? -1 : 1) * (0.04 + Math.random()*0.07),
+      relSpeed: (Math.random() < 0.55 ? -1 : 1) * (0.05 + Math.random()*0.09),
       typeIdx: typeIdx,
       color: pick(COLORS),
       lead: lead,
@@ -1067,33 +1088,34 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     ctx.fillStyle = gr;
     ctx.fillRect(0, hy, W, H - hy);
 
-    /* 원근 도로 */
-    var pTop = proj(0), pBot = proj(1);
-    var roadGrad = ctx.createLinearGradient(0, hy, 0, H);
-    roadGrad.addColorStop(0, '#182236');
-    roadGrad.addColorStop(1, '#111827');
-    ctx.fillStyle = roadGrad;
-    ctx.beginPath();
-    ctx.moveTo(W/2 - pTop.roadW/2, hy);
-    ctx.lineTo(W/2 + pTop.roadW/2, hy);
-    ctx.lineTo(W/2 + pBot.roadW/2, H);
-    ctx.lineTo(W/2 - pBot.roadW/2, H);
-    ctx.closePath();
-    ctx.fill();
+    /* 원근 도로 (커브 반영) */
+    var segs = 14;
+    for (var ri=0; ri<segs; ri++){
+      var rz1 = ri / segs, rz2 = (ri + 1) / segs;
+      var rp1 = proj(rz1), rp2 = proj(rz2);
+      var shadeVal = ri % 2 === 0 ? '#162033' : '#131c2e';
+      ctx.fillStyle = shadeVal;
+      ctx.beginPath();
+      ctx.moveTo(rp1.cx - rp1.roadW/2, rp1.y);
+      ctx.lineTo(rp1.cx + rp1.roadW/2, rp1.y);
+      ctx.lineTo(rp2.cx + rp2.roadW/2, rp2.y + 1);
+      ctx.lineTo(rp2.cx - rp2.roadW/2, rp2.y + 1);
+      ctx.closePath();
+      ctx.fill();
 
-    /* 도로 가장자리 실선 */
-    ctx.strokeStyle = 'rgba(232,240,255,.55)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(W/2 - pTop.roadW/2, hy); ctx.lineTo(W/2 - pBot.roadW/2, H);
-    ctx.moveTo(W/2 + pTop.roadW/2, hy); ctx.lineTo(W/2 + pBot.roadW/2, H);
-    ctx.stroke();
+      /* 가장자리 실선 */
+      ctx.strokeStyle = 'rgba(232,240,255,.55)';
+      ctx.lineWidth = 1.5 + 1.2 * rp1.p;
+      ctx.beginPath();
+      ctx.moveTo(rp1.cx - rp1.roadW/2, rp1.y); ctx.lineTo(rp2.cx - rp2.roadW/2, rp2.y + 1);
+      ctx.moveTo(rp1.cx + rp1.roadW/2, rp1.y); ctx.lineTo(rp2.cx + rp2.roadW/2, rp2.y + 1);
+      ctx.stroke();
+    }
 
     /* 원근 차선 점선 & 가로등 */
-    var segs = 12;
     var off = ((S.dashOffset % 1) + 1) % 1;
-    for (var si=0; si<segs; si++){
-      var z1 = (si + off) / segs;
+    for (var si=0; si<12; si++){
+      var z1 = (si + off) / 12;
       var z2 = z1 + 0.042;
       if (z2 > 1.05) continue;
       var a = proj(Math.max(0, z1));
@@ -1102,8 +1124,8 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
       ctx.lineWidth = 1.2 + 2.2 * a.p;
       for (var li=-0.5; li<=0.5; li+=1){
         ctx.beginPath();
-        ctx.moveTo(W/2 + li * (a.roadW / 3), a.y);
-        ctx.lineTo(W/2 + li * (b.roadW / 3), b.y);
+        ctx.moveTo(a.cx + li * (a.roadW / 3), a.y);
+        ctx.lineTo(b.cx + li * (b.roadW / 3), b.y);
         ctx.stroke();
       }
       /* 가로등 불빛 */
@@ -1111,10 +1133,33 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
         var lampR = 2.5 + 4 * a.p;
         ctx.fillStyle = 'rgba(255,214,130,' + (0.12 + 0.25 * a.p).toFixed(2) + ')';
         ctx.beginPath();
-        ctx.arc(W/2 - a.roadW/2 - 12*a.scale, a.y - 18*a.scale, lampR, 0, Math.PI*2);
-        ctx.arc(W/2 + a.roadW/2 + 12*a.scale, a.y - 18*a.scale, lampR, 0, Math.PI*2);
+        ctx.arc(a.cx - a.roadW/2 - 12*a.scale, a.y - 18*a.scale, lampR, 0, Math.PI*2);
+        ctx.arc(a.cx + a.roadW/2 + 12*a.scale, a.y - 18*a.scale, lampR, 0, Math.PI*2);
         ctx.fill();
       }
+    }
+
+    /* 도로 위 기름통(⛽) 아이템 */
+    for (var pi=0; pi<S.pickups.length; pi++){
+      var pk = S.pickups[pi];
+      if (pk.z < 0.06 || pk.z > 1.05) continue;
+      var pkp = proj(pk.z);
+      var pkx = laneScreenX(pk.lane, pkp);
+      var pkr = Math.max(8, 13 * pkp.scale);
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,209,102,.24)';
+      ctx.beginPath();
+      ctx.arc(pkx, pkp.y - pkr*0.6, pkr*1.35, 0, Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle = '#e0434a';
+      rr(pkx - pkr*0.65, pkp.y - pkr*1.25, pkr*1.3, pkr*1.2, 3);
+      ctx.fill();
+      ctx.fillStyle = '#ffd166';
+      ctx.font = '700 ' + Math.max(9, Math.round(pkr*0.9)) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('⛽', pkx, pkp.y - pkr*0.62);
+      ctx.restore();
     }
 
     /* 부스트/가속 속도선 */
@@ -1143,7 +1188,8 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
       var box = drawRealCarRear(cx, cp.y, cp.scale, TYPES[c.typeIdx], c.color, plateTxt, {
         brake: isTarget && (S.mode === 'stopping' || S.mode === 'stopped'),
         locked: isTarget,
-        solved: isTarget && S.solved
+        solved: isTarget && S.solved,
+        signal: c.targetLane !== null ? (c.targetLane < c.lane ? -1 : 1) : 0
       });
       S.boxes.push({ car:c, box:box });
     }
@@ -1245,7 +1291,7 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     if (S.mode === 'cruising'){
       targetSpd = (S.boost > 0 || S.player.accel) ? pType.boost : pType.cruise;
       if (S.bumpCd > 0.8) targetSpd *= 0.45;
-      var drain = S.player.accel ? 5.6 : 3.4;
+      var drain = S.player.accel ? 6.4 : 4.2;
       S.fuel = Math.max(0, S.fuel - drain * dt);
       updateFuelHud();
       if (S.fuel <= 0){
@@ -1261,7 +1307,11 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     S.curSpeed += (targetSpd - S.curSpeed) * Math.min(1, dt * (S.mode === 'stopping' || S.mode === 'gameover' ? 7.5 : 4.2));
     if (S.curSpeed < 0.8 && (S.mode === 'stopping' || S.mode === 'stopped' || S.mode === 'gameover')) S.curSpeed = 0;
 
-    S.dashOffset += (S.curSpeed * 0.032) * dt;
+    S.dashOffset += (S.curSpeed * 0.036) * dt;
+    if (S.mode === 'cruising' || S.mode === 'switching'){
+      S.dist += S.curSpeed * dt * 0.04;
+      S.roadCurve = Math.sin(S.dist * 0.55) * 0.65 + Math.sin(S.dist * 0.23) * 0.35;
+    }
 
     var kmh = Math.round(S.curSpeed);
     var spdTxt = S.mode === 'stopped' ? '0 km/h · 정지' : (S.mode === 'gameover' ? '0 km/h · 멈춤' : (kmh + ' km/h'));
@@ -1276,7 +1326,7 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     if (S.mode === 'cruising'){
       if (dir !== 0){
         p.targetLanePos = null;
-        p.vLane = dir * 2.3;
+        p.vLane = dir * 2.5;
         p.lanePos += p.vLane * dt;
       } else if (p.targetLanePos !== null){
         var dl = p.targetLanePos - p.lanePos;
@@ -1284,6 +1334,7 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
         else { p.vLane = clamp(dl * 7, -2.5, 2.5); p.lanePos += p.vLane * dt; }
       } else {
         p.vLane *= Math.max(0, 1 - dt * 10);
+        p.lanePos -= S.roadCurve * 0.18 * dt;
       }
     } else if (S.mode === 'stopping' && S.targetCar){
       var dlt = S.targetCar.lane - p.lanePos;
@@ -1295,16 +1346,52 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     p.lanePos = clamp(p.lanePos, -0.15, 2.15);
     p.angle = clamp(p.vLane * 0.055, -0.14, 0.14);
 
-    /* 다른 차들 이동 */
+    /* 다른 차들 & 기름통 이동 */
     if (S.mode === 'cruising'){
-      while (S.traffic.length < 4){
-        S.traffic.push(createTrafficCar(0.06 + Math.random()*0.18));
+      if (S.pickups.length < 1 && Math.random() < 0.35 * dt){
+        S.pickups.push({ lane: rnd(0, 2), z: 0.06 });
+      }
+      for (var pi=S.pickups.length-1; pi>=0; pi--){
+        var pk = S.pickups[pi];
+        pk.z += 0.22 * ((S.boost > 0 || S.player.accel) ? 1.8 : 1) * dt;
+        if (Math.abs(pk.z - 0.86) < 0.07 && Math.abs(pk.lane - p.lanePos) < 0.45){
+          S.fuel = Math.min(S.maxFuel, S.fuel + Math.round(S.maxFuel * 0.18));
+          updateFuelHud();
+          setMsg('⛽ 기름통 획득! 연료가 채워졌어요', 'ok');
+          S.pickups.splice(pi, 1);
+          continue;
+        }
+        if (pk.z > 1.08) S.pickups.splice(pi, 1);
+      }
+      while (S.traffic.length < 6){
+        S.traffic.push(createTrafficCar(0.05 + Math.random()*0.22));
       }
       for (var i=0; i<S.traffic.length; i++){
         var c = S.traffic[i];
-        c.z += (0.085 + c.relSpeed) * ((S.boost > 0 || S.player.accel) ? 1.8 : 1) * dt;
+        c.z += (0.15 + c.relSpeed) * ((S.boost > 0 || S.player.accel) ? 1.85 : 1) * dt;
+        /* 가끔 깜빡이 켜고 차선 변경 */
+        if (c.z > 0.20 && c.z < 0.68){
+          c.laneShiftCd -= dt;
+          if (c.laneShiftCd <= 0 && c.targetLane === null){
+            var cand = c.lane + (Math.random() < 0.5 ? -1 : 1);
+            if (cand >= 0 && cand <= 2){
+              c.targetLane = cand;
+              c.signalCd = 0.65;
+            }
+            c.laneShiftCd = 2.5 + Math.random()*3;
+          }
+          if (c.targetLane !== null){
+            if (c.signalCd > 0){
+              c.signalCd -= dt;
+            } else {
+              var dlane = c.targetLane - c.lane;
+              if (Math.abs(dlane) < 0.03){ c.lane = c.targetLane; c.targetLane = null; }
+              else { c.lane += Math.sign(dlane) * 1.15 * dt; }
+            }
+          }
+        }
         /* 충돌 판정 (생명 1 깎임) */
-        if (Math.abs(c.z - 0.86) < 0.06 && Math.abs(c.lane - p.lanePos) < 0.42){
+        if (Math.abs(c.z - 0.86) < 0.065 && Math.abs(c.lane - p.lanePos) < 0.46){
           if (S.bumpCd <= 0){
             S.lives = Math.max(0, S.lives - 1);
             S.bumpCd = 1.35;
@@ -1321,6 +1408,10 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
               setMsg('쿵! 차와 부딪혀 생명이 깎였어요 (남은 생명 ' + S.lives + ')', 'warn');
             }
           }
+        }
+        if (c.z > 0.88 && c.z < 0.96 && !c.nearMiss && Math.abs(c.lane - p.lanePos) < 0.72 && Math.abs(c.lane - p.lanePos) >= 0.46){
+          c.nearMiss = true;
+          if (S.bumpCd <= 0) setMsg('💨 아슬아슬! 깔끔하게 피했어요', 'ok');
         }
         if (c.z > 1.08){
           var nc = createTrafficCar(0.05 + Math.random()*0.10);
