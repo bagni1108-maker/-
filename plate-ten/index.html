@@ -44,6 +44,11 @@ header{
 h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;margin:0;font-weight:400;white-space:nowrap}
 .head-streak{font-size:12px;color:var(--muted);white-space:nowrap}
 .head-streak b{color:var(--gold)}
+.head-level{
+  font-size:11.5px;font-weight:700;color:#06131a;
+  background:var(--gold);padding:2px 7px;border-radius:999px;
+  font-family:'JetBrains Mono','Pretendard',sans-serif;white-space:nowrap;
+}
 .help-btn{
   height:30px;padding:0 10px;border-radius:999px;
   border:1px solid var(--line);background:rgba(21,35,64,.85);
@@ -326,6 +331,7 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
   <header>
     <div class="head-left">
       <h1>번호판 10 만들기</h1>
+      <span class="head-level" id="levelHud">Lv.1</span>
       <span class="head-streak" id="streak">연속 <b>0</b>대</span>
     </div>
     <button class="help-btn" id="helpBtn" type="button">? 게임 방법</button>
@@ -466,6 +472,7 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     streak: Number(sessionStorage.getItem('np10.streak') || 0) || 0,
     lives:5, maxLives:5,
     fuel:160, maxFuel:160, fuelPctText:'100%',
+    driveTime:0, level:1,
     traffic:[], pickups:[], targetCar:null, switchAnim:null,
     dashOffset:0, dist:0, roadCurve:0, last:0, nextId:1,
     player:{
@@ -481,7 +488,7 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
 
   /* ---------- DOM ---------- */
   var canvas = $('road'), ctx = canvas.getContext('2d');
-  var heartsHud = $('heartsHud'), fuelHud = $('fuelHud'), speedHud = $('speedHud'), myCarHud = $('myCarHud'), targetHud = $('targetHud');
+  var heartsHud = $('heartsHud'), fuelHud = $('fuelHud'), speedHud = $('speedHud'), myCarHud = $('myCarHud'), targetHud = $('targetHud'), levelHud = $('levelHud');
   var hitFlash = $('hitFlash'), gameoverOverlay = $('gameoverOverlay'), gameoverTitle = $('gameoverTitle'), gameoverSub = $('gameoverSub'), restartBtn = $('restartBtn');
   var roadActionBtn = $('roadActionBtn'), roadTip = $('roadTip');
   var introModal = $('introModal'), introStartBtn = $('introStartBtn'), helpBtn = $('helpBtn');
@@ -968,14 +975,16 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     var typeIdx = rnd(0, TYPES.length - 1);
     var lead = String(rnd(1, 99));
     if (lead.length < 2) lead = '0' + lead;
+    var lv = S.level || 1;
+    var lvMult = 1 + Math.min(0.6, (lv - 1) * 0.10);
     return {
       id: S.nextId++,
       lane: rnd(0, 2),
       targetLane: null,
       signalCd: 0,
-      laneShiftCd: 1.5 + Math.random()*2.5,
+      laneShiftCd: Math.max(0.7, (1.5 + Math.random()*2.5) / lvMult),
       z: zInit,
-      relSpeed: (Math.random() < 0.55 ? -1 : 1) * (0.05 + Math.random()*0.09),
+      relSpeed: (Math.random() < 0.55 ? -1 : 1) * (0.05 + Math.random()*0.09) * lvMult,
       typeIdx: typeIdx,
       color: pick(COLORS),
       lead: lead,
@@ -1246,7 +1255,7 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     accelBtn.classList.remove('on');
     targetHud.textContent = '운행 종료';
     gameoverTitle.textContent = title;
-    gameoverSub.textContent = '연속 ' + S.streak + '대 갈아타기 성공';
+    gameoverSub.textContent = 'Lv.' + S.level + ' · 연속 ' + S.streak + '대 갈아타기 성공';
     gameoverOverlay.classList.add('show');
     render();
   }
@@ -1259,6 +1268,9 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     S.fuel = pType.maxFuel;
     S.cruiseSpeed = pType.cruise;
     S.streak = 0;
+    S.driveTime = 0;
+    S.level = 1;
+    levelHud.textContent = 'Lv.1';
     sessionStorage.setItem('np10.streak', '0');
     S.bumpCd = 0;
     S.roadShake = 0;
@@ -1285,13 +1297,21 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     if (S.bumpCd > 0) S.bumpCd = Math.max(0, S.bumpCd - dt);
     if (S.roadShake > 0) S.roadShake = Math.max(0, S.roadShake - dt);
 
-    /* 목표 속도 결정 & 기름 소모 */
+    /* 목표 속도 결정 & 기름 소모 & 레벨 상승 */
     var pType = TYPES[S.player.typeIdx % TYPES.length];
     var targetSpd = 0;
     if (S.mode === 'cruising'){
+      S.driveTime += dt;
+      var newLevel = 1 + Math.floor(S.driveTime / 20);
+      if (newLevel > S.level){
+        S.level = newLevel;
+        levelHud.textContent = 'Lv.' + S.level;
+        setMsg('🔥 Lv.' + S.level + ' 달성! 차가 더 빨라졌어요', 'ok');
+      }
+      var lvSpeed = 1 + (S.level - 1) * 0.14;
       targetSpd = (S.boost > 0 || S.player.accel) ? pType.boost : pType.cruise;
       if (S.bumpCd > 0.8) targetSpd *= 0.45;
-      var drain = S.player.accel ? 6.4 : 4.2;
+      var drain = (S.player.accel ? 6.4 : 4.2) * (1 + (S.level - 1) * 0.06);
       S.fuel = Math.max(0, S.fuel - drain * dt);
       updateFuelHud();
       if (S.fuel <= 0){
@@ -1310,7 +1330,8 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     S.dashOffset += (S.curSpeed * 0.036) * dt;
     if (S.mode === 'cruising' || S.mode === 'switching'){
       S.dist += S.curSpeed * dt * 0.04;
-      S.roadCurve = Math.sin(S.dist * 0.55) * 0.65 + Math.sin(S.dist * 0.23) * 0.35;
+      var curveAmp = 1 + Math.min(0.5, (S.level - 1) * 0.08);
+      S.roadCurve = (Math.sin(S.dist * 0.55) * 0.65 + Math.sin(S.dist * 0.23) * 0.35) * curveAmp;
     }
 
     var kmh = Math.round(S.curSpeed);
@@ -1363,12 +1384,14 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
         }
         if (pk.z > 1.08) S.pickups.splice(pi, 1);
       }
-      while (S.traffic.length < 6){
+      var maxTraffic = Math.min(8, 5 + Math.floor((S.level + 1) / 2));
+      while (S.traffic.length < maxTraffic){
         S.traffic.push(createTrafficCar(0.05 + Math.random()*0.22));
       }
+      var lvFactor = 1 + (S.level - 1) * 0.14;
       for (var i=0; i<S.traffic.length; i++){
         var c = S.traffic[i];
-        c.z += (0.15 + c.relSpeed) * ((S.boost > 0 || S.player.accel) ? 1.85 : 1) * dt;
+        c.z += (0.15 + c.relSpeed) * lvFactor * ((S.boost > 0 || S.player.accel) ? 1.85 : 1) * dt;
         /* 가끔 깜빡이 켜고 차선 변경 */
         if (c.z > 0.20 && c.z < 0.68){
           c.laneShiftCd -= dt;
