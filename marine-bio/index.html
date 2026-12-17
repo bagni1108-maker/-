@@ -608,7 +608,7 @@
     </div>
   </section>
 
-  <main class="grid" id="list"></main>
+  <main class="grid" id="list"><div class="empty" id="loading" style="grid-column:1 / -1">목록을 불러오는 중…</div></main>
 
   <footer class="foot">
     <button class="restore-btn" id="restoreBtn" type="button" style="display:none" onclick="restoreDeleted()">삭제한 항목 복원</button>
@@ -634,8 +634,10 @@
   </div>
 </div>
 
-<script src="data.js"></script>
 <script>
+/* ---------------- 데이터 ---------------- */
+let ITEMS = [];
+
 /* ---------------- 상태 저장 ---------------- */
 function isSeen(id) { return localStorage.getItem("mb_seen_" + id) === "1"; }
 function isFav(id) { return localStorage.getItem("mb_fav_" + id) === "1"; }
@@ -978,7 +980,25 @@ if (!window.matchMedia("(display-mode: standalone)").matches && !window.navigato
   if (note) note.style.display = "block";
 }
 
-render();
+/* ---------------- 시작: 목록 불러오기 ---------------- */
+async function loadItems() {
+  try {
+    const res = await fetch("data.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const list = await res.json();
+    if (!Array.isArray(list)) throw new Error("bad data");
+    ITEMS = list;
+    render();
+  } catch (err) {
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+    const box = el("div", "empty", "목록을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.");
+    box.style.gridColumn = "1 / -1";
+    list.appendChild(box);
+    document.getElementById("statText").textContent = "0 / 0 완료";
+  }
+}
+loadItems();
 </script>
 </body>
 </html>
