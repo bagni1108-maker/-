@@ -882,6 +882,10 @@ function openPlayer(item) {
   iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
   iframe.setAttribute("allowfullscreen", "");
   iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  /* 플레이어 안의 유튜브 로고·광고 링크로 새 탭이 열리지 않게 막는다 (?sb=0 으로 끌 수 있음) */
+  if (new URLSearchParams(location.search).get("sb") !== "0") {
+    iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-forms");
+  }
   frame.appendChild(iframe);
   sheetBody.appendChild(frame);
 
