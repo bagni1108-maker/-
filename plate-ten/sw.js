@@ -1,7 +1,7 @@
 /* 번호판 10 만들기 — 오프라인 캐시 서비스 워커
    범위: /plate-ten/  (이 파일이 있는 폴더)
-   방식: install 때 모든 게임 파일을 미리 받아 두고, cache-first 로 응답.
-         온라인일 때는 뒤에서 조용히 최신 파일로 바꿔 두어 다음에 열 때 반영. */
+   방식: install 때 게임 파일을 미리 받아 두고(cache-first) 오프라인에서도 열리게 함.
+         온라인일 때는 뒤에서 최신 파일로 조용히 바꿔 두어 다음에 열 때 반영. */
 const CACHE = 'np10-47b81db493';
 const PRECACHE = [
   './',
@@ -20,16 +20,28 @@ const PRECACHE = [
   'cars/truck.png'
 ];
 
+const timeout = (ms) => new Promise(resolve => setTimeout(() => resolve(null), ms));
+
+/* 한 파일 받기: 10초 안에 안 되면 포기 (설치가 영영 안 끝나는 일 방지) */
+async function grab(cache, url) {
+  try {
+    const req = new Request(url, { cache: 'reload' });
+    const res = await Promise.race([fetch(req), timeout(10000)]);
+    if (res && res.ok) {
+      await cache.put(url, res.clone());
+      return url;
+    }
+  } catch (_) { /* 오프라인이거나 실패 — 다음 기회에 */ }
+  return null;
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // 한 파일이 실패해도 나머지는 살린다 (addAll 은 하나만 실패해도 전체 실패)
-    await Promise.all(PRECACHE.map(async url => {
-      try {
-        const res = await fetch(new Request(url, { cache: 'reload' }));
-        if (res && res.ok) await cache.put(url, res);
-      } catch (_) { /* 오프라인이면 다음에 채워진다 */ }
-    }));
+    // 3개씩 나눠 받는다 (한꺼번에 몰아 요청하지 않도록)
+    for (let i = 0; i < PRECACHE.length; i += 3) {
+      await Promise.all(PRECACHE.slice(i, i + 3).map(url => grab(cache, url)));
+    }
     await self.skipWaiting();
   })());
 });
