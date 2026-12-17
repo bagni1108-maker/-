@@ -1,0 +1,21 @@
+{
+  "name": "해양·민물 생물 아카이브",
+  "short_name": "해양생물",
+  "description": "공부방 태블릿 전용 해양·민물 생물 영어 아카이브 — 영상은 이 화면 안에서만 재생됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/-/marine-bio/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#08131c",
+  "theme_color": "#0b5d7a",
+  "categories": ["education", "kids", "science"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
