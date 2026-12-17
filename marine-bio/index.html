@@ -723,6 +723,100 @@
     cursor: pointer;
   }
   .card.flash { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* ---------- 🔊 단어 발음 · 영어 본문 읽어주기 ---------- */
+  .vocab-row { justify-content: flex-start; }
+  .vocab-row.is-playing { background: var(--ocean-bg); border-radius: 8px; padding-left: 6px; padding-right: 6px; }
+  .vocab-row.is-playing .vocab-w { color: var(--ocean); }
+  .btn-say {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ocean);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 8px;
+    margin-left: 7px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-say.is-playing { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .btn-read {
+    appearance: none;
+    border: 1px solid var(--ocean);
+    background: var(--ocean-bg);
+    color: var(--ocean);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-read.is-playing { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .left-actions { flex-wrap: wrap; }
+  .read-box {
+    display: none;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--ocean);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .read-box.open { display: block; }
+  .read-box.is-playing { border-left-color: var(--accent); background: var(--ocean-bg); }
+  .read-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .read-tag {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ocean);
+  }
+  .read-ctrl { display: flex; gap: 4px; }
+  .spd {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .spd.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .read-en {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text);
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  #mbToast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    max-width: 86vw;
+    background: rgba(15, 37, 50, 0.94);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    padding: 11px 16px;
+    border-radius: 14px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 99;
+  }
+  #mbToast.show { opacity: 1; }
   @media print {
     body { background: #fff; color: #000; }
     .controls, .hero-stats, .card-actions, footer.foot { display: none !important; }
@@ -730,6 +824,7 @@
     #archiveView { display: block !important; }
     .vocab-box { display: block !important; border: 1px solid #ccc; background: #fff; }
     .card { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; }
+    .read-box, .btn-read, .btn-say { display: none !important; }
   }
 </style>
 </head>
@@ -902,6 +997,58 @@ function el(tag, cls, text) {
   return n;
 }
 
+function vocabRow(v) {
+  const row = el("div", "vocab-row");
+  row.dataset.pkey = "w:" + v.w;
+  row.appendChild(el("span", "vocab-w", v.w));
+  const b = el("button", "btn-say", "🔊");
+  b.type = "button";
+  b.dataset.pkey = "w:" + v.w;
+  b.dataset.w = v.w;
+  b.title = "발음 듣기";
+  b.setAttribute("aria-label", v.w + " 발음 듣기");
+  b.onclick = () => sayWord(b);
+  row.appendChild(b);
+  row.appendChild(el("span", "vocab-m", v.m));
+  return row;
+}
+
+function readBlock(item) {
+  const frag = document.createDocumentFragment();
+  const key = "a:" + item.id;
+  const box = el("div", "read-box open");
+  box.id = "read-" + item.id;
+  box.dataset.pkey = key;
+  const head = el("div", "read-head");
+  head.appendChild(el("span", "read-tag", "🗣️ ENGLISH · 소리 내어 읽기"));
+  const ctrl = el("span", "read-ctrl");
+  [0.8, 1].forEach(sp => {
+    const b = el("button", "spd" + (Math.abs(mbSpeed - sp) < 0.001 ? " active" : ""), sp.toFixed(1) + "x");
+    b.type = "button";
+    b.dataset.spd = String(sp);
+    b.onclick = () => setSpeed(sp, true);
+    ctrl.appendChild(b);
+  });
+  head.appendChild(ctrl);
+  box.appendChild(head);
+  const p = el("p", "read-en", item.enRead);
+  p.lang = "en";
+  box.appendChild(p);
+  frag.appendChild(box);
+  const play = el("button", "btn-read", "🔊 " + (item.type === "article" ? "기사 읽어주기" : "읽어주기"));
+  play.type = "button";
+  play.dataset.pkey = key;
+  play.dataset.on = "⏹ 멈춤";
+  play.onclick = () => playRead(item.id);
+  frag.appendChild(play);
+  return frag;
+}
+
+function openItemSheet(item) {
+  if (item.type === "video" && youtubeTarget(item.url)) openPlayer(item);
+  else openReader(item);
+}
+
 function buildCard(item) {
   const card = el("article", "card");
   card.dataset.id = item.id;
@@ -926,12 +1073,7 @@ function buildCard(item) {
 
   const vbox = el("div", "vocab-box");
   vbox.id = "vocab-" + item.id;
-  (item.vocab || []).forEach(v => {
-    const row = el("div", "vocab-row");
-    row.appendChild(el("span", "vocab-w", v.w));
-    row.appendChild(el("span", "vocab-m", v.m));
-    vbox.appendChild(row);
-  });
+  (item.vocab || []).forEach(v => vbox.appendChild(vocabRow(v)));
   card.appendChild(vbox);
 
   const actions = el("div", "card-actions");
@@ -955,6 +1097,14 @@ function buildCard(item) {
     main.classList.add("disabled");
   }
   left.appendChild(main);
+  if (item.enRead) {
+    const rbtn = el("button", "btn-read", "🔊 " + (item.type === "article" ? "기사 읽어주기" : "읽어주기"));
+    rbtn.type = "button";
+    rbtn.dataset.pkey = "a:" + item.id;
+    rbtn.dataset.on = "⏹ 멈춤";
+    rbtn.onclick = () => { openItemSheet(item); setTimeout(() => playRead(item.id), 120); };
+    left.appendChild(rbtn);
+  }
   const vbtn = el("button", "btn-vocab", "📖 단어 (" + (item.vocab || []).length + ")");
   vbtn.type = "button";
   vbtn.onclick = () => toggleVocab(item.id);
@@ -1038,6 +1188,7 @@ function openSheet(item, kindLabel) {
 }
 
 function closeSheet() {
+  mbStop();
   sheet.classList.remove("open");
   document.body.classList.remove("locked");
   sheetBody.innerHTML = "";
@@ -1047,12 +1198,7 @@ function vocabBlock(item) {
   const frag = document.createDocumentFragment();
   frag.appendChild(el("p", "sheet-vocab-title", "📖 미리 보는 핵심 단어 " + (item.vocab || []).length + "개"));
   const box = el("div", "sheet-vocab");
-  (item.vocab || []).forEach(v => {
-    const row = el("div", "vocab-row");
-    row.appendChild(el("span", "vocab-w", v.w));
-    row.appendChild(el("span", "vocab-m", v.m));
-    box.appendChild(row);
-  });
+  (item.vocab || []).forEach(v => box.appendChild(vocabRow(v)));
   frag.appendChild(box);
   return frag;
 }
@@ -1077,12 +1223,14 @@ function openPlayer(item) {
     sheetBody.appendChild(m);
   }
   if (item.desc) sheetBody.appendChild(el("div", "read-summary", item.desc));
+  if (item.enRead) sheetBody.appendChild(readBlock(item));
   sheetBody.appendChild(vocabBlock(item));
 }
 
 function openReader(item) {
   openSheet(item, item.type === "book" ? "BOOK · 소개와 단어" : "ARTICLE · 요약과 단어");
   if (item.desc) sheetBody.appendChild(el("div", "read-summary", item.desc));
+  if (item.enRead) sheetBody.appendChild(readBlock(item));
   if (item.meta) sheetBody.appendChild(el("div", "meta-line", item.meta));
   sheetBody.appendChild(vocabBlock(item));
 
@@ -1192,6 +1340,151 @@ async function loadItems() {
     document.getElementById("statText").textContent = "0 / 0 완료";
   }
 }
+const MB_WORDS = {"CT scan":[0.0,2.064],"abyssal":[2.514,4.386],"activate":[4.836,6.708],"adaptation":[7.158,9.126],"amphibious":[9.576,11.448],"anglerfish":[11.898,13.77],"aquarium":[14.22,16.092],"archerfish":[16.542,18.414],"biodiversity":[18.864,20.952],"bioluminescence":[21.402,23.514],"bony fish":[23.964,25.884],"brackish":[26.334,28.206],"brackish water":[28.656,30.648],"brood pouch":[31.098,32.97],"buoyancy":[33.42,35.292],"bycatch":[35.742,37.614],"camouflage":[38.064,40.008],"category":[40.458,42.33],"circuit":[42.78,44.652],"cladistics":[45.102,46.974],"cleaner fish":[47.424,49.32],"coelacanth":[49.77,51.642],"cold-water fish":[52.092,54.204],"conservation":[54.654,56.622],"countershading":[57.072,59.04],"creature":[59.49,61.362],"critically endangered":[61.812,63.996],"decline":[64.446,66.318],"discharge":[66.768,68.64],"ecosystem":[69.09,70.986],"electrocyte":[71.436,73.404],"electroreception":[73.854,76.062],"evolution":[76.512,78.384],"expedition":[78.834,80.754],"fearless":[81.204,83.076],"fin":[83.526,85.398],"flying fish":[85.848,87.888],"food chain":[88.338,90.234],"forage":[90.684,92.556],"freshwater":[93.006,94.878],"frigatebird":[95.328,97.2],"giant catfish":[97.65,99.762],"gill":[100.212,102.084],"glide":[102.534,104.406],"gorgonian":[104.856,106.728],"habitat":[107.178,109.05],"hagfish":[109.5,111.372],"hydrothermal vent":[111.822,113.886],"ichthyologist":[114.336,116.424],"inland fishery":[116.874,118.938],"interlock":[119.388,121.26],"jawless":[121.71,123.582],"jet":[124.032,125.904],"juvenile":[126.354,128.226],"limb":[128.676,130.548],"living fossil":[130.998,132.966],"lobe-finned fish":[133.416,135.576],"marine biologist":[136.026,138.33],"melanosome":[138.78,140.676],"micro-CT":[141.126,143.238],"midnight zone":[143.688,145.68],"migrate":[146.13,148.002],"mudflat":[148.452,150.324],"mudskipper":[150.774,152.766],"nutrient":[153.216,155.088],"ocean sunfish":[155.538,157.65],"oxygen":[158.1,159.972],"pacu":[160.422,162.294],"papilla":[162.744,164.616],"parasite":[165.066,166.938],"pectoral fin":[167.388,169.284],"piranha":[169.734,171.606],"polyp":[172.056,173.928],"predator":[174.378,176.25],"prey":[176.7,178.572],"protein fiber":[179.022,181.062],"reflectance":[181.512,183.456],"refraction":[183.906,185.778],"remotely operated vehicle":[186.228,188.94],"replace":[189.39,191.262],"rescue":[191.712,193.584],"roe":[194.034,195.906],"scavenger":[196.356,198.276],"school of fish":[198.726,200.766],"scuba diving":[201.216,203.232],"sea robin":[203.682,205.554],"seahorse":[206.004,207.876],"slime":[208.326,210.198],"snailfish":[210.648,212.616],"spawn":[213.066,214.938],"species description":[215.388,217.668],"species richness":[218.118,220.398],"specimen":[220.848,222.72],"stratification":[223.17,225.282],"surface":[225.732,227.604],"swim bladder":[228.054,229.95],"tag and release":[230.4,232.44],"taste bud":[232.89,234.762],"taxonomy":[235.212,237.084],"tetrapod":[237.534,239.406],"trajectory":[239.856,241.728],"transform":[242.178,244.05],"transparent":[244.5,246.444],"twilight zone":[246.894,248.838],"voltage":[249.288,251.16],"watershed":[251.61,253.482],"yellowfin tuna":[253.932,256.068]};
+const MB_SPECIES = {"Yellowfin tuna":[0.0,2.136],"Ocean sunfish":[2.586,4.698],"Flying fish":[5.148,7.188],"Giant manta ray":[7.638,9.822],"Sea robin":[10.272,12.144],"Clownfish":[12.594,14.466],"Great white shark":[14.916,17.076],"Giant oarfish":[17.526,19.614],"Pygmy seahorse":[20.064,22.176],"Seahorse":[22.626,24.498],"Deep-sea anglerfish":[24.948,27.228],"Barreleye":[27.678,29.55],"Hagfish":[30.0,31.872],"Coelacanth":[32.322,34.194],"Snailfish":[34.644,36.612],"Gulper eel":[37.062,38.958],"Alligator gar":[39.408,41.448],"Upside-down catfish":[41.898,44.346],"Electric eel":[44.796,46.74],"Piranha":[47.19,49.062],"Arapaima":[49.512,51.384],"Sturgeon":[51.834,53.706],"Pacific salmon":[54.156,56.196],"Mekong giant catfish":[56.646,59.238],"Mudskipper":[59.688,61.68],"Archerfish":[62.13,64.002]};
+/* ---------------- 🔊 음성: mp3 스프라이트 우선, 없으면 브라우저 내장 음성(TTS) ---------------- */
+const MB_NOTICE = "이 화면에서는 음성이 재생되지 않아요. 태블릿 웹판(공부방 화면)에서 바로 들을 수 있어요.";
+const mbAudio = document.createElement("audio");
+mbAudio.preload = "auto";
+let mbSpeed = 1;
+try { mbSpeed = parseFloat(localStorage.getItem("mb_speed")) === 0.8 ? 0.8 : 1; } catch (e) {}
+let mbKey = null;
+let mbEnd = null;
+
+function mbToast(msg) {
+  const t = document.getElementById("mbToast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), 3600);
+}
+
+function mbMark(key, on) {
+  document.querySelectorAll("[data-pkey]").forEach(el => {
+    const mine = !!on && el.getAttribute("data-pkey") === key;
+    el.classList.toggle("is-playing", mine);
+    if (el.hasAttribute("data-on")) {
+      if (!el.hasAttribute("data-off")) el.setAttribute("data-off", el.textContent.trim());
+      el.textContent = mine ? el.getAttribute("data-on") : el.getAttribute("data-off");
+    }
+  });
+}
+
+function mbStop() {
+  try { mbAudio.pause(); } catch (e) {}
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  mbKey = null;
+  mbEnd = null;
+  mbMark(null, false);
+}
+
+function mbSpeak(text, rate) {
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return false;
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = rate;
+    u.pitch = 1;
+    const vs = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+    const v = vs.find(x => /^en[-_]US/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang));
+    if (v) u.voice = v;
+    u.onend = () => mbStop();
+    u.onerror = () => { mbStop(); mbToast(MB_NOTICE); };
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch (e) { return false; }
+}
+
+function mbPlay(key, file, text, start, end) {
+  if (mbKey === key) { mbStop(); return; }
+  mbStop();
+  mbKey = key;
+  mbEnd = (typeof end === "number") ? end : null;
+  mbMark(key, true);
+  let usedTts = false;
+  const useTts = () => {
+    if (usedTts) return;
+    usedTts = true;
+    try { mbAudio.pause(); } catch (e) {}
+    mbEnd = null;
+    if (!mbSpeak(text, mbSpeed)) { mbStop(); mbToast(MB_NOTICE); }
+  };
+  const src = "audio/" + file;
+  mbAudio.onended = () => mbStop();
+  mbAudio.onerror = useTts;
+  mbAudio.ontimeupdate = () => {
+    if (mbEnd !== null && mbAudio.currentTime >= mbEnd) mbStop();
+  };
+  if (mbAudio.getAttribute("data-src") !== src) {
+    mbAudio.setAttribute("data-src", src);
+    mbAudio.src = src;
+  }
+  const go = () => {
+    if (mbKey !== key) return;
+    try { if (typeof start === "number") mbAudio.currentTime = start; } catch (e) {}
+    try { mbAudio.playbackRate = mbSpeed; } catch (e) {}
+    try { mbAudio.preservesPitch = true; } catch (e) {}
+    try { mbAudio.webkitPreservesPitch = true; } catch (e) {}
+    const p = mbAudio.play();
+    if (p && p.catch) p.catch(useTts);
+  };
+  if (mbAudio.readyState >= 1 && mbAudio.getAttribute("data-src") === src) {
+    go();
+  } else {
+    mbAudio.addEventListener("loadedmetadata", go, { once: true });
+    setTimeout(() => { if (mbKey === key && mbAudio.readyState < 1 && mbAudio.error) useTts(); }, 1200);
+  }
+}
+
+function mbPlayText(key, text) {
+  if (mbKey === key) { mbStop(); return; }
+  mbStop();
+  mbKey = key;
+  mbEnd = null;
+  mbMark(key, true);
+  if (!mbSpeak(text, mbSpeed)) { mbStop(); mbToast(MB_NOTICE); }
+}
+
+function sayWord(btn) {
+  const w = btn.getAttribute("data-w");
+  if (!w) return;
+  const t = MB_WORDS[w];
+  if (t) mbPlay("w:" + w, "words.mp3", w, t[0], t[1]);
+  else mbPlayText("w:" + w, w);
+}
+
+function saySpecies(btn) {
+  const en = btn.getAttribute("data-w");
+  if (!en) return;
+  const speak = en.replace(/\(.*?\)/g, "").trim() || en;
+  const t = MB_SPECIES[en];
+  if (t) mbPlay("s:" + en, "species.mp3", speak, t[0], t[1]);
+  else mbPlayText("s:" + en, speak);
+}
+
+function playRead(id) {
+  const box = document.getElementById("read-" + id);
+  if (box) box.classList.add("open");
+  const p = box ? box.querySelector(".read-en") : null;
+  mbPlay("a:" + id, "a-" + id + ".mp3", p ? p.textContent : "");
+}
+
+function toggleReadBox(id) {
+  const box = document.getElementById("read-" + id);
+  if (box) box.classList.toggle("open");
+}
+
+function setSpeed(v, save) {
+  mbSpeed = (Number(v) === 0.8) ? 0.8 : 1;
+  if (save) { try { localStorage.setItem("mb_speed", String(mbSpeed)); } catch (e) {} }
+  document.querySelectorAll(".spd").forEach(b => {
+    b.classList.toggle("active", Math.abs(parseFloat(b.getAttribute("data-spd")) - mbSpeed) < 0.001);
+  });
+  try { mbAudio.playbackRate = mbSpeed; } catch (e) {}
+}
+
 /* ---------------- 보기 전환: 아카이브 ↔ 🐟 어종 도감 ---------------- */
 const GUIDE = [
   {
@@ -1469,6 +1762,7 @@ let guideHab = "all";
 let guideQuery = "";
 
 function switchView(v, opt) {
+  if (typeof mbStop === "function") mbStop();
   stateView = v;
   try { sessionStorage.setItem("mb_view", v); } catch (e) {}
   document.querySelectorAll("#viewTabs .vt").forEach(b => b.classList.toggle("active", b.dataset.view === v));
@@ -1513,6 +1807,19 @@ function buildSpecies(sp) {
     const i = document.createElement("i");
     i.textContent = sp.latin;
     en.appendChild(i);
+  }
+  if (sp.en) {
+    const say = document.createElement("button");
+    say.type = "button";
+    say.className = "btn-say";
+    say.textContent = "🔊";
+    say.title = "영문명 발음 듣기";
+    say.setAttribute("aria-label", sp.en + " 발음 듣기");
+    say.setAttribute("data-pkey", "s:" + sp.en);
+    say.setAttribute("data-w", sp.en);
+    say.onclick = () => saySpecies(say);
+    en.appendChild(document.createTextNode(" "));
+    en.appendChild(say);
   }
   card.appendChild(en);
 
@@ -1601,8 +1908,10 @@ document.getElementById("guideSearch").addEventListener("input", e => {
 });
 switchView(stateView, { noScroll: true });
 renderGuide();
+setSpeed(mbSpeed, false);
 
 loadItems();
 </script>
+<div id="mbToast" role="status"></div>
 </body>
 </html>

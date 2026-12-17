@@ -30,7 +30,8 @@
         "w": "juvenile",
         "m": "어린 개체, 치어"
       }
-    ]
+    ],
+    "enRead": "The pygmy seahorse is smaller than your fingernail. It lives on a soft coral called a gorgonian. Its skin is covered with bumps that look exactly like the coral's polyps, and its color matches too. A diver can stare right at it and still see nothing. The male seahorse keeps the eggs in a brood pouch and gives birth to the young, so in this family the father does the job of pregnancy."
   },
   {
     "id": "20261217-deeplook-archerfish",
@@ -63,7 +64,8 @@
         "w": "brackish",
         "m": "기수의 (민물과 바닷물이 섞인)"
       }
-    ]
+    ],
+    "enRead": "An archerfish hunts insects that rest on leaves above the water. It presses its tongue against a groove in the roof of its mouth and shoots a narrow jet of water. Light bends as it leaves the water, so the insect is not where it looks. The fish learns to aim low and can knock down a bug from two metres away. It even changes the force of the jet to match the size of its prey."
   },
   {
     "id": "20261217-teded-electric-eel",
@@ -96,7 +98,8 @@
         "w": "circuit",
         "m": "회로"
       }
-    ]
+    ],
+    "enRead": "An electric eel can send out a shock of about eight hundred and sixty volts. Its body is full of cells called electrocytes, stacked the way cells sit inside a battery. When the fish gives the signal, every cell releases a tiny charge at the same moment, and the small charges add up. The eel also sends out weak pulses all the time. In dark, muddy water those pulses work like a map of everything around it."
   },
   {
     "id": "20261217-smithsonian-hagfish",
@@ -129,7 +132,8 @@
         "w": "protein fiber",
         "m": "단백질 섬유"
       }
-    ]
+    ],
+    "enRead": "The hagfish has no jaw and no backbone. When a predator grabs it, the hagfish pours out a slime made of protein fibers. The slime swells in seawater and can block the attacker's gills, so most hunters let go. The hagfish is also a scavenger. It burrows into the body of a dead whale and eats it, and on the deep seafloor that cleaning job matters to the whole ecosystem."
   },
   {
     "id": "20261217-teded-coelacanth",
@@ -162,7 +166,8 @@
         "w": "specimen",
         "m": "표본"
       }
-    ]
+    ],
+    "enRead": "People thought the coelacanth had been extinct for sixty-five million years. Then, in nineteen thirty-eight, a fisherman brought one up near South Africa. The fish has fins with bones inside them, arranged much like the bones of our own arms and legs. That is one reason scientists study it: it shows how a fish-like animal might have begun to move onto land. It is often called a living fossil."
   },
   {
     "id": "20261217-bbc-sunfish",
@@ -195,7 +200,8 @@
         "w": "surface",
         "m": "수면"
       }
-    ]
+    ],
+    "enRead": "The ocean sunfish is the heaviest bony fish in the sea. It can weigh more than two tonnes and looks like a huge flat disc. Its skin carries many kinds of parasites, so it visits cleaner fish that eat them off. The sunfish also dives into cold deep water to hunt, then comes back to the surface to warm up in the sun. This rare footage from the Galapagos shows the cleaning, metre by metre."
   },
   {
     "id": "20261217-bbc-flyingfish",
@@ -228,7 +234,8 @@
         "w": "predator",
         "m": "포식자"
       }
-    ]
+    ],
+    "enRead": "A flying fish does not really fly, but it can glide a long way. It beats its tail hard against the water to launch itself into the air. Then it spreads its large pectoral fins like wings and slides on the wind for up to two hundred metres. The sea below is full of hunters, but the sky is dangerous too, because frigatebirds wait above. Its escape is a race between two kinds of predator."
   },
   {
     "id": "20261217-article-snexplores-searobin",
@@ -261,7 +268,8 @@
         "w": "forage",
         "m": "먹이를 찾아다니다"
       }
-    ]
+    ],
+    "enRead": "Sea robins are fish with two big wing-like fins and six legs. Two new studies in the journal Current Biology found that the ends of those legs are covered with papillae, small bumps that work like taste buds. As the fish walks along the seafloor, it tastes prey that is buried under the sand. So its legs are limbs for walking and for tasting at the same time. That combination had never been shown in fish before."
   },
   {
     "id": "20261217-article-mbari-snailfish",
@@ -294,7 +302,8 @@
         "w": "species description",
         "m": "신종 기재 (새 종을 학술적으로 처음 기록하는 일)"
       }
-    ]
+    ],
+    "enRead": "In twenty nineteen, MBARI's robot submarine Doc Ricketts filmed a pink fish swimming just above the deep seafloor off California. Scientists at SUNY Geneseo have now described it as a new species, the bumpy snailfish. Snailfishes have a large head, a jelly-like body and loose skin, and many have a disk on the belly that grips the seafloor. They live under crushing pressure, in cold and total darkness. One snailfish holds the record for the deepest fish ever seen."
   },
   {
     "id": "20261217-article-snexplores-piranha",
@@ -327,7 +336,8 @@
         "w": "interlock",
         "m": "서로 맞물리다"
       }
-    ]
+    ],
+    "enRead": "Piranhas and their plant-eating cousins, pacus, live in the rivers of the Amazon. Both have teeth that look more like a mammal's teeth than a fish's. The new study shows that these fish lose all the teeth on one side of the mouth at once, then grow a new set while the other side keeps working. Scientists used CT scans to see the spare rows of teeth inside the jaws. Because pacus eat fruit and nuts, the team thinks the trick is about keeping teeth sharp, not about eating meat."
   },
   {
     "id": "20261217-bizarre-ultrablack",
@@ -360,7 +370,8 @@
         "w": "bioluminescence",
         "m": "생물발광 (스스로 빛을 내는 현상)"
       }
-    ]
+    ],
+    "enRead": "Some deep-sea fish are blacker than black. Their skin reflects less than one percent of the light that hits it, which is about as dark as a black hole. The secret is in the melanosomes, tiny packets of pigment inside the skin cells. They are packed in a way that traps light instead of bouncing it back. For animals that hunt with flashes of blue light, this is perfect camouflage, and MBARI scientists have found sixteen species that use it."
   },
   {
     "id": "20261217-deeplook-catfish",
@@ -393,7 +404,8 @@
         "w": "countershading",
         "m": "명암역전 (등은 어둡고 배는 밝은 위장 무늬)"
       }
-    ]
+    ],
+    "enRead": "An upside-down catfish swims with its belly facing up. It looks strange, but that position puts its mouth right at the water's surface, where food and oxygen gather. Its gills work better that way too, and its swim bladder holds it in place without effort. This African catfish has been feeding like this for millions of years. Deep Look films it in 4K macro so you can see how it moves."
   },
   {
     "id": "20261217-bizarre-gar",
@@ -426,7 +438,8 @@
         "w": "roe",
         "m": "물고기의 알"
       }
-    ]
+    ],
+    "enRead": "A gar is a fish from an ancient family that still lives in the rivers and swamps of North America. Its swim bladder can work like a lung, so a gar can breathe air when the water holds too little oxygen. It also lays eggs that are poisonous to many animals, which keeps them from being eaten. This mix of an old body design and clever tricks has kept the family alive for a very long time. In the video you can watch a gar come up for air."
   },
   {
     "id": "20261217-mbari-intothedeep",
@@ -459,7 +472,8 @@
         "w": "transparent",
         "m": "투명한 (배럴아이 물고기 머리처럼)"
       }
-    ]
+    ],
+    "enRead": "MBARI is a research institute that sends robots into the deep ocean. Its cameras record animals that people almost never see: a barreleye fish with a clear head, jelly animals that make their own light, and life around hot vents. This playlist follows real expeditions from the twilight zone down to the midnight zone, below one thousand metres. Each short film shows how scientists work at sea and what they find. It is a good place to hear the English of real science."
   },
   {
     "id": "20261217-deeplook-mudskipper",
@@ -492,7 +506,8 @@
         "w": "predator",
         "m": "포식자 (다른 동물을 잡아먹는 동물)"
       }
-    ]
+    ],
+    "enRead": "A mudskipper is a fish that spends much of its life out of the water, on mudflats. It walks on its front fins and breathes through its skin and the lining of its mouth. It keeps its eyes wet by blinking, using a cup of skin around each eye. When the tide goes out, a mudskipper can hunt insects that other fish can never reach. Watching it move is like watching one step in the long journey of life from water to land."
   },
   {
     "id": "20261217-natgeo-shark-tuna",
@@ -525,7 +540,8 @@
         "w": "prey",
         "m": "먹잇감"
       }
-    ]
+    ],
+    "enRead": "Yellowfin tuna are among the fastest fish in the ocean, built for long journeys. Off Ascension Island in the Atlantic, huge schools of them pass through water full of sharks. The film follows the tuna as they feed, migrate and try to stay alive. Speed alone does not save them; they must also stay with the school and know when to run. This National Geographic film shows a food chain in action, with no computer effects at all."
   },
   {
     "id": "20261217-article-snexplores-freshwater",
@@ -558,7 +574,8 @@
         "w": "watershed",
         "m": "유역 (강물이 모여 흐르는 전체 지역)"
       }
-    ]
+    ],
+    "enRead": "Freshwater fish are in trouble all over the world. In Cambodia's Tonle Sap Lake, the catch fell to about twelve percent of what it was in two thousand three. Millions of people there depend on those fish for food. Dams, invasive species and lost habitat are the main causes, and a warming climate adds more pressure. Scientists say the good news is that rivers can recover when we let water flow and protect the places where fish spawn."
   },
   {
     "id": "20261217-article-mongabay-climate",
@@ -591,7 +608,8 @@
         "w": "biodiversity",
         "m": "생물 다양성"
       }
-    ]
+    ],
+    "enRead": "Climate change is altering rivers and lakes faster than many fish can follow. In the United States, thirty years of data from about three thousand streams show cold-water fish declining as the water warms. Warm-water fish gain only a little, and deep cold water no longer works as a refuge in some lakes. In the Mekong, weaker monsoons mean the flood that fish depend on may not come. Researchers warn that old ways of managing fisheries are no longer enough."
   },
   {
     "id": "20261217-article-natgeo-megafish",
@@ -624,7 +642,8 @@
         "w": "inland fishery",
         "m": "내수면(강·호수) 어업"
       }
-    ]
+    ],
+    "enRead": "The Mekong River holds more giant freshwater fish than any other river on Earth. These megafish were once common, but overfishing, dams and changing water levels pushed them toward extinction. In twenty twenty-five, Cambodia started a national hotline, a phone app and a rapid-response team. When a fisher catches a protected giant by accident, the team measures it, tags it and puts it back in the river. In one season they saved ninety-two large fish, including Mekong giant catfish and giant barb."
   },
   {
     "id": "20261217-book-whyfish",
@@ -657,7 +676,8 @@
         "w": "category",
         "m": "범주, 분류"
       }
-    ]
+    ],
+    "enRead": "Why Fish Don't Exist is a book about a scientist named David Starr Jordan. In the eighteen hundreds he named and ordered thousands of kinds of fish, and his life mixed real discovery with terrible ideas. The writer, Lulu Miller, follows him and asks what it means to sort the living world into boxes. Her answer is surprising: modern biology shows that fish are not one natural group at all. It is a book about order, chaos and hope, written as science and as memoir."
   },
   {
     "id": "20261217-book-sharklady",
@@ -690,7 +710,8 @@
         "w": "fearless",
         "m": "두려움이 없는, 용감한"
       }
-    ]
+    ],
+    "enRead": "Shark Lady tells the true story of Eugenie Clark. As a girl she loved fish more than anything, and she grew up to become a famous ichthyologist, a scientist who studies fish. People said sharks were stupid killers, so she learned to dive with them and watched how they behave. Her work showed that sharks can learn and remember. The book is written for young readers, with short sentences and bright pictures, so it makes a good first English book about a real scientist."
   },
   {
     "id": "20261217-wildkratts-ocean",
@@ -723,6 +744,7 @@
         "w": "transform",
         "m": "변신하다, 변형하다"
       }
-    ]
+    ],
+    "enRead": "Wild Kratts is a cartoon made by two real zoologists, Chris and Martin Kratt. In each episode the brothers meet an animal and learn its creature powers. Then they use those powers to rescue animals in trouble. The English is simple and full of action, so it is easy to follow even without subtitles. The ocean episodes are a light way to hear the names of sharks, seahorses and other sea creatures."
   }
 ]
