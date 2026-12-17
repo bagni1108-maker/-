@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>번호판 10 만들기</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1930">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="번호판 10">
 <style>
 :root{
   --bg:#070d18;
@@ -118,6 +124,21 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
   color:#e8fffb;font-size:14px;font-weight:700;font-family:'Pretendard',sans-serif;
   cursor:pointer;
 }
+.gameover-breakdown{
+  width:100%;max-width:300px;display:flex;flex-direction:column;gap:6px;
+  background:rgba(14,25,48,.9);border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;text-align:left;
+}
+.go-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+.go-row b{color:var(--ink);font-weight:700;font-family:'JetBrains Mono','Pretendard',monospace;white-space:nowrap}
+.go-total{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px dashed var(--line);padding-top:7px;margin-top:1px;
+  font-size:14px;color:var(--gold);font-weight:700;
+}
+.go-total b{color:var(--gold);font-size:20px;font-family:'JetBrains Mono','Pretendard',monospace}
+.go-best{font-size:11.5px;color:var(--muted);text-align:center}
+.go-best.new{color:var(--gold);font-weight:700}
 .steer-bar{
   position:absolute;left:9px;right:9px;bottom:9px;
   display:flex;justify-content:space-between;align-items:center;gap:8px;
@@ -323,6 +344,97 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
   cursor:pointer;white-space:nowrap;flex:0 0 auto;
 }
 .puzzle-stats{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* ---------- 단계 선택 (상단 띠) ---------- */
+.stage-strip{
+  display:flex;gap:5px;flex:0 0 auto;min-width:0;position:relative;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 1px;
+  scroll-behavior:smooth;
+}
+.stage-strip::-webkit-scrollbar{display:none}
+.stage-chip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  height:28px;padding:0 9px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(21,35,64,.85);
+  color:var(--muted);font-size:11px;font-weight:700;
+  font-family:'Pretendard',sans-serif;cursor:pointer;white-space:nowrap;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.stage-chip b{font-family:'JetBrains Mono',monospace;font-size:11px;color:#7f93b8;font-weight:700}
+.stage-chip.on{
+  background:linear-gradient(180deg,#ffd166,#e8b53f);
+  border-color:#ffe6a3;color:#1a1204;
+  box-shadow:0 3px 10px rgba(255,209,102,.22);
+}
+.stage-chip.on b{color:#4a3608}
+
+/* ---------- 2~7단계 풀이 (① 수 쪼개기 → ② 답) ---------- */
+.steps{display:none;align-items:center;gap:6px;flex-wrap:wrap}
+body.mental .steps{display:flex}
+.step{
+  font-size:11px;font-weight:700;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;
+  font-family:'Pretendard',sans-serif;transition:all .15s;
+}
+body.mental .step{cursor:pointer}
+.step.on{background:rgba(255,209,102,.16);border-color:rgba(255,209,102,.65);color:var(--gold)}
+.step.done{background:rgba(47,208,189,.14);border-color:rgba(47,208,189,.55);color:var(--teal)}
+.step-arrow{color:#41547a;font-size:11px}
+.tf-line{
+  display:none;font-family:'JetBrains Mono','Pretendard',monospace;
+  font-size:13.5px;color:var(--teal);letter-spacing:.3px;word-break:break-all;
+}
+body.mental .tf-line.show{display:block}
+.tf-line small{font-family:'Pretendard',sans-serif;font-size:11px;color:var(--muted);margin-right:6px}
+.formula-box{display:none;flex-direction:column;gap:5px}
+body.mental .formula-box.show{display:flex}
+.formula-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);font-family:'Pretendard',sans-serif}
+.formula-bonus{color:var(--gold);font-weight:700}
+.formula-chips{display:flex;flex-wrap:wrap;gap:4px;max-height:58px;overflow-y:auto}
+.fchip{
+  display:inline-flex;align-items:center;font-family:'JetBrains Mono','Pretendard',monospace;
+  font-size:12px;color:var(--teal);background:rgba(47,208,189,.12);
+  border:1px solid rgba(47,208,189,.45);border-radius:8px;padding:2px 6px;white-space:nowrap;
+}
+.fchip.extra{color:var(--gold);background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.45)}
+.formula-add-btn{
+  height:28px;border-radius:9px;border:1px dashed rgba(255,209,102,.5);
+  background:rgba(255,209,102,.08);color:#ffe3a1;font-size:11.5px;font-weight:600;
+  font-family:'Pretendard',sans-serif;cursor:pointer;
+}
+.formula-add-btn b{color:var(--gold);font-weight:700}
+.formula-add-btn:active{transform:scale(.98)}
+.formula-add-btn:disabled{opacity:.4}
+.pad.mm{display:none}
+body.mental .pad.mm{display:grid}
+body.mental #pad{display:none}
+body.mental .switch{display:none}
+.pad.mm .key{height:44px}
+.pad.mm .key.check{grid-column:span 1;font-size:15px}
+.pad.mm .key.digit{font-size:22px}
+body.mental .key.digit:disabled{text-decoration:none;opacity:.4}
+
+/* ---------- 시작 모달의 단계 목록 ---------- */
+.intro-stages{display:flex;flex-direction:column;gap:6px}
+.stage-opt{
+  display:flex;align-items:center;gap:9px;width:100%;
+  border:1px solid var(--line);background:rgba(21,35,64,.65);
+  border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer;
+  font-family:'Pretendard',sans-serif;color:#dce8ff;
+}
+.stage-opt .num{
+  width:22px;height:22px;border-radius:50%;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;
+  background:rgba(255,255,255,.08);color:#cfe0ff;
+}
+.stage-opt .txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.stage-opt .t{font-size:13px;font-weight:700;color:#fff}
+.stage-opt .d{font-size:11.5px;color:var(--muted)}
+.stage-opt.on{border-color:rgba(255,209,102,.7);background:rgba(255,209,102,.12)}
+.stage-opt.on .num{background:var(--gold);color:#1a1204}
+.stage-opt.on .t{color:var(--gold)}
+
 @media (min-width:700px){ .app{max-width:520px} }
 </style>
 </head>
@@ -337,6 +449,16 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     <button class="help-btn" id="helpBtn" type="button">? 게임 방법</button>
   </header>
 
+  <div class="stage-strip" id="stageStrip" role="tablist" aria-label="단계 선택">
+    <button class="stage-chip on" type="button" data-stage="1"><b>①</b> 번호판 10</button>
+    <button class="stage-chip" type="button" data-stage="2"><b>②</b> 10 만들기 덧셈</button>
+    <button class="stage-chip" type="button" data-stage="3"><b>③</b> 어림수 뺄셈</button>
+    <button class="stage-chip" type="button" data-stage="4"><b>④</b> 가르기 덧·뺄셈</button>
+    <button class="stage-chip" type="button" data-stage="5"><b>⑤</b> 곱셈 트릭</button>
+    <button class="stage-chip" type="button" data-stage="6"><b>⑥</b> 두 자리 곱셈</button>
+    <button class="stage-chip" type="button" data-stage="7"><b>⑦</b> 사칙연산 혼합</button>
+  </div>
+
   <div class="road-wrap" id="roadWrap">
     <canvas id="road"></canvas>
     <div class="hit-flash" id="hitFlash"></div>
@@ -345,6 +467,8 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
         <span class="hud-pill hearts" id="heartsHud">❤️❤️❤️❤️❤️</span>
         <span class="hud-pill fuel" id="fuelHud">⛽ 100%</span>
         <span class="hud-pill" id="speedHud">94 km/h</span>
+        <span class="hud-pill ko teal" id="distHud">🛣 0m</span>
+        <span class="hud-pill ko accent" id="scoreHud">🏆 0점</span>
         <span class="hud-pill ko teal" id="myCarHud">내 차 · 스포츠카</span>
       </div>
       <span class="hud-pill ko accent" id="targetHud">차를 탭해 정지</span>
@@ -360,6 +484,12 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     <div class="gameover-overlay" id="gameoverOverlay">
       <div class="gameover-title" id="gameoverTitle">💥 생명이 모두 깎여서 멈췄어요!</div>
       <div class="gameover-sub" id="gameoverSub">연속 0대 갈아타기</div>
+      <div class="gameover-breakdown" id="gameoverBreakdown">
+        <div class="go-row"><span>🛣 주행 거리 점수</span><b id="goDist">0m → 0점</b></div>
+        <div class="go-row"><span>🧠 문제 · 보너스 점수</span><b id="goSolve">0점</b></div>
+        <div class="go-total"><span>🏆 총점</span><b id="goTotal">0점</b></div>
+        <div class="go-best" id="goBest">최고 총점 0점</div>
+      </div>
       <button class="gameover-btn" id="restartBtn" type="button">다시 출발하기</button>
     </div>
   </div>
@@ -369,14 +499,48 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
 <!-- 시작 게임 방법 모달 -->
 <div class="modal-backdrop show" id="introModal">
   <div class="modal-card">
-    <h2 class="intro-title">🚗 번호판 10 만들기</h2>
-    <p class="intro-sub">달리면서 마음에 드는 차를 세우고, 10을 맞춰 갈아타세요!</p>
+    <h2 class="intro-title">🚗 번호판 암산 게임</h2>
+    <p class="intro-sub" id="introSub">달리면서 마음에 드는 차를 세우고, 문제를 풀어 갈아타세요!</p>
     <ul class="intro-list">
       <li><span class="ic">🕹️</span><div><b>◀ ▶</b>·터치로 차선을 바꾸고 <b>▲ 가속</b>으로 빠르게 달려요.</div></li>
-      <li><span class="ic">🚘</span><div>마음에 드는 차를 <b>탭</b>하면 정지하고 번호판 문제 창이 열려요.</div></li>
-      <li><span class="ic">🔟</span><div>번호판 <b>뒤 4자리</b>를 모두 써서 <b>10</b>을 만들면 그 차로 갈아타고 <b>생명·기름이 100% 회복</b>돼요.</div></li>
+      <li><span class="ic">🚘</span><div>마음에 드는 차를 <b>탭</b>하면 정지하고 문제 창이 열려요.</div></li>
+      <li><span class="ic">📝</span><div id="introRule3">번호판 <b>뒤 4자리</b>를 모두 써서 <b>10</b>을 만들면 그 차로 갈아타고 <b>생명·기름이 100% 회복</b>돼요.</div></li>
       <li><span class="ic">⛽</span><div>달리는 동안 <b>기름</b>이 줄어들고, 다른 차와 부딪히면 <b>생명(❤️)</b>이 깎여요. 좋은 차일수록 문제는 어렵지만 생명·기름이 많아요!</div></li>
+      <li><span class="ic">🏆</span><div>정답 <b>+100점</b>, <b>다른 식</b>을 하나 더 쓸 때마다 <b>보너스 +50점</b>! 게임이 끝나면 <b>주행 거리</b>(10m마다 1점)와 문제·보너스 점수를 합친 <b>총점</b>이 나와요.</div></li>
     </ul>
+    <div>
+      <div style="font-size:12px;color:var(--muted);margin:0 0 6px">단계 선택 — 고른 단계로 도로의 문제가 바뀌어요</div>
+      <div class="intro-stages" id="introStages">
+        <button class="stage-opt on" type="button" data-stage="1">
+          <span class="num">1</span>
+          <span class="txt"><span class="t">번호판 10 만들기</span><span class="d">번호판 네 자리로 10 만들기</span></span>
+        </button>
+        <button class="stage-opt" type="button" data-stage="2">
+          <span class="num">2</span>
+          <span class="txt"><span class="t">10 만들기 덧셈</span><span class="d">19+24 → 20+24−1 (끝자리 8·9 + 받아올림)</span></span>
+        </button>
+        <button class="stage-opt" type="button" data-stage="3">
+          <span class="num">3</span>
+          <span class="txt"><span class="t">어림수 뺄셈</span><span class="d">52−19 → 52−20+1 (받아내림)</span></span>
+        </button>
+        <button class="stage-opt" type="button" data-stage="4">
+          <span class="num">4</span>
+          <span class="txt"><span class="t">수 가르기 덧·뺄셈</span><span class="d">53−27 → 53−20−7 처럼 십·일로 갈라서</span></span>
+        </button>
+        <button class="stage-opt" type="button" data-stage="5">
+          <span class="num">5</span>
+          <span class="txt"><span class="t">곱셈 트릭 ×5 · ×9 · ×11 · ×25</span><span class="d">16×5 → 8×10, 23×9 → 230−23</span></span>
+        </button>
+        <button class="stage-opt" type="button" data-stage="6">
+          <span class="num">6</span>
+          <span class="txt"><span class="t">두 자리 곱셈 · 어림수</span><span class="d">19×23 → 20×23−23 처럼 어림수로</span></span>
+        </button>
+        <button class="stage-opt" type="button" data-stage="7">
+          <span class="num">7</span>
+          <span class="txt"><span class="t">사칙연산 혼합</span><span class="d">②~⑥ 문제가 골고루 섞여서</span></span>
+        </button>
+      </div>
+    </div>
     <button class="intro-start-btn" id="introStartBtn" type="button">운전 시작하기</button>
   </div>
 </div>
@@ -407,6 +571,16 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     </div>
 
     <div class="display" id="display">
+      <div class="steps" id="steps">
+        <span class="step on" id="stepPill1">① 식 쓰기</span>
+        <span class="step-arrow">→</span>
+        <span class="step" id="stepPill2">② 답</span>
+      </div>
+      <div class="formula-box" id="formulaBox">
+        <div class="formula-head"><span id="formulaCount">내 식 0개</span><span class="formula-bonus" id="formulaBonus"></span></div>
+        <div class="formula-chips" id="formulaChips"></div>
+        <button class="formula-add-btn" id="formulaAddBtn" type="button">＋ 다른 식 더 쓰기 <b>보너스 +50점</b></button>
+      </div>
       <div class="expr" id="expr"></div>
       <div class="msg" id="msg">＋ − × ÷ ( ) ^ 로 10을 만들어요</div>
     </div>
@@ -431,6 +605,34 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
       <button class="key act hintk" data-act="hint">힌트</button>
       <button class="key check" id="checkBtn" data-act="check">확인</button>
     </div>
+
+    <!-- 2~7단계: 두 자리 암산 자판 (휴대폰 숫자 배열) -->
+    <div class="pad mm" id="padMM">
+      <button class="key digit" data-k="1">1</button>
+      <button class="key digit" data-k="2">2</button>
+      <button class="key digit" data-k="3">3</button>
+      <button class="key op" data-k="+">＋</button>
+
+      <button class="key digit" data-k="4">4</button>
+      <button class="key digit" data-k="5">5</button>
+      <button class="key digit" data-k="6">6</button>
+      <button class="key op" data-k="-">−</button>
+
+      <button class="key digit" data-k="7">7</button>
+      <button class="key digit" data-k="8">8</button>
+      <button class="key digit" data-k="9">9</button>
+      <button class="key op" data-k="*">×</button>
+
+      <button class="key op" data-k="(">(</button>
+      <button class="key digit" data-k="0">0</button>
+      <button class="key op" data-k=")">)</button>
+      <button class="key op" data-k="/">÷</button>
+
+      <button class="key act" data-k="undo">⌫</button>
+      <button class="key act" data-k="clear">지우기</button>
+      <button class="key act hintk" data-k="hint">힌트</button>
+      <button class="key check" id="mmCheckBtn" data-k="check">확인</button>
+    </div>
   </div>
 </div>
 
@@ -445,6 +647,15 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
   function fmt(sec){ sec=Math.max(0,Math.floor(sec)); var m=Math.floor(sec/60); var s=sec%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
 
   var HANGULS = ['가','나','다','라','마','바','사','아','자','차','카','타','파','하'];
+  var STAGE_DEFS = {
+    1:{ n:'①', short:'번호판 10', title:'번호판 10 만들기', tip:'번호판 네 자리로 10을 만들어요' },
+    2:{ n:'②', short:'10 만들기 덧셈', title:'10 만들기 덧셈', tip:'끝자리 8·9는 10으로 올려 더해요' },
+    3:{ n:'③', short:'어림수 뺄셈', title:'어림수 뺄셈', tip:'빼는 수를 10으로 올려 빼고 올린 만큼 더해요' },
+    4:{ n:'④', short:'가르기 덧·뺄셈', title:'수 가르기 덧·뺄셈', tip:'십·일의 자리로 가르거나 양쪽에서 빼요' },
+    5:{ n:'⑤', short:'곱셈 트릭', title:'곱셈 트릭 ×5 · ×9 · ×11 · ×25', tip:'×5는 반으로 나눠 ×10, ×9는 ×10−한 번' },
+    6:{ n:'⑥', short:'두 자리 곱셈', title:'두 자리 곱셈 · 어림수', tip:'한쪽을 어림수로 바꿔 곱해요' },
+    7:{ n:'⑦', short:'사칙연산 혼합', title:'사칙연산 혼합', tip:'②~⑥ 문제가 골고루 섞여 나와요' }
+  };
   var TYPES = [
     { id:'sport',   name:'스포츠카', w:114, h:68,  plateY:0.56, tailY:0.39, tier:'hard',   tierLabel:'최상',   tierColor:'#ff6b71', maxLives:5, maxFuel:160, cruise:94, boost:156 },
     { id:'sedan',   name:'세단',     w:108, h:81,  plateY:0.54, tailY:0.39, tier:'normal', tierLabel:'보통',   tierColor:'#7fb3ff', maxLives:4, maxFuel:125, cruise:82, boost:136 },
@@ -468,6 +679,8 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     prevMode:'cruising',
     lead:'--', hangul:'·', digits:[0,0,0,0],
     tokens:[], solved:false, hintUsed:false,
+    stage:1, problem:null, step:1, tfText:'', tfTokens:null,
+    formulas:[], score:0, meters:0, solves:0, bonus:0, scoreText:'', distText:'',
     startTime:0, elapsed:0, timerText:'00:00',
     streak: Number(sessionStorage.getItem('np10.streak') || 0) || 0,
     lives:5, maxLives:5,
@@ -499,6 +712,12 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
   var timerEl=$('timer'), streakEl=$('streak'), powToggle=$('powToggle'), powKey=$('powKey'), skipBtn=$('skipBtn');
   var exprEl=$('expr'), msgEl=$('msg'), displayEl=$('display');
   var checkBtn=$('checkBtn'), padEl=$('pad');
+  var padMMEl=$('padMM'), mmCheckBtn=$('mmCheckBtn');
+  var stepPill1=$('stepPill1'), stepPill2=$('stepPill2');
+  var formulaBox=$('formulaBox'), formulaChips=$('formulaChips'), formulaCount=$('formulaCount'), formulaBonus=$('formulaBonus'), formulaAddBtn=$('formulaAddBtn');
+  var distHud=$('distHud'), scoreHud=$('scoreHud');
+  var goDist=$('goDist'), goSolve=$('goSolve'), goTotal=$('goTotal'), goBest=$('goBest');
+  var stageStrip=$('stageStrip'), introSub=$('introSub'), introRule3=$('introRule3');
 
   /* ---------- 유틸 ---------- */
   function solvableDigits(tier){
@@ -525,6 +744,42 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
   }
   function powOn(){ return !!powToggle.checked; }
   function isReady(){ return S.mode === 'stopped' && !S.solved; }
+  function isMental(){ return S.stage >= 2; }
+  function stageDef(){ return STAGE_DEFS[S.stage] || STAGE_DEFS[1]; }
+  function probText(p){ return p.a + ' ' + (NP10_SYM[p.op] || p.op) + ' ' + p.b; }
+  function compactProb(p){ return String(p.a) + (NP10_SYM[p.op] || p.op) + String(p.b); }
+  function fmtNum(n){ return String(Math.round(n * 1000) / 1000); }
+  function fmtComma(n){
+    n = Math.round(Number(n) || 0);
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function updateScoreHud(){
+    var st = '🏆 ' + fmtComma(S.score) + '점';
+    if (st !== S.scoreText){ S.scoreText = st; scoreHud.textContent = st; }
+  }
+  function updateDistHud(){
+    var dt = '🛣 ' + fmtComma(Math.floor(S.meters)) + 'm';
+    if (dt !== S.distText){ S.distText = dt; distHud.textContent = dt; }
+  }
+  function startAddFormula(){
+    if (!isReady() || !isMental() || !S.formulas.length) return;
+    S.step = 1;
+    S.tokens = [];
+    setMsg('다른 방법으로 만든 식을 써 봐요 — 새 식이면 보너스 +' + NP10_POINTS.extraFormula + '점!', 'hint');
+    render();
+  }
+
+  /* 차종 등급에 맞춰 문제를 새로 붙인다. */
+  function assignProblem(car){
+    var ct = TYPES[car.typeIdx];
+    if (isMental()){
+      car.prob = np10NewProblem(ct.tier, S.stage);
+      car.digits = [rnd(0,9), rnd(0,9), rnd(0,9), rnd(0,9)];
+    } else {
+      car.prob = null;
+      car.digits = solvableDigits(ct.tier);
+    }
+  }
 
   function rr(x,y,w,h,r){
     r = Math.min(r, w/2, h/2);
@@ -657,6 +912,10 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
         rr(left - 4, top - 4, bw + 8, bh + 8, 8);
         ctx.stroke();
         ctx.restore();
+      }
+      if (opts.problemTag){
+        /* 2~7단계: 차 위에 두 자리 문제 표찰 */
+        drawProblemTag(cx, top, opts.problemTag, u, type.tierColor);
       } else if (!opts.isPlayer && scale > 0.30){
         /* 차량 난이도/등급 배지 */
         ctx.save();
@@ -955,6 +1214,29 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     ctx.restore();
   }
 
+  /* 2~7단계: 차 위에 뜨는 문제 표찰 (예: 19×23) */
+  function drawProblemTag(cx, topY, text, u, color){
+    var fs = Math.max(9.5, Math.min(15, 12 * u));
+    ctx.save();
+    ctx.font = '800 ' + fs.toFixed(1) + 'px "JetBrains Mono", "Pretendard", monospace';
+    var tw = ctx.measureText(text).width;
+    var bw = tw + fs * 1.3;
+    var bh = fs + 6;
+    var bx = cx - bw / 2;
+    var by = topY - bh - 3 * u;
+    if (by < 2) by = 2;
+    ctx.fillStyle = 'rgba(8,13,22,.88)';
+    rr(bx, by, bw, bh, 999); ctx.fill();
+    ctx.strokeStyle = color || '#ffd166';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillStyle = '#f4f8ff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, by + bh / 2 + 0.5);
+    ctx.restore();
+  }
+
   function drawMiniPlate(cx, cy, pw, ph, text, u){
     pw = Math.max(pw, 24);
     ph = Math.max(ph, 8);
@@ -977,7 +1259,7 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     if (lead.length < 2) lead = '0' + lead;
     var lv = S.level || 1;
     var lvMult = 1 + Math.min(0.6, (lv - 1) * 0.10);
-    return {
+    var car = {
       id: S.nextId++,
       lane: rnd(0, 2),
       targetLane: null,
@@ -989,8 +1271,11 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
       color: pick(COLORS),
       lead: lead,
       hangul: pick(HANGULS),
-      digits: solvableDigits(TYPES[typeIdx].tier)
+      digits: [0,0,0,0],
+      prob: null
     };
+    assignProblem(car);
+    return car;
   }
 
   function initTraffic(){
@@ -1016,6 +1301,11 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     S.tokens = [];
     S.solved = false;
     S.hintUsed = false;
+    S.step = 1;
+    S.formulas = [];
+    S.tfText = '';
+    S.tfTokens = null;
+    S.problem = (car.prob) ? { a:car.prob.a, op:car.prob.op, b:car.prob.b, answer:car.prob.answer } : null;
     S.elapsed = 0;
     S.timerText = '00:00';
     timerEl.textContent = '00:00';
@@ -1023,7 +1313,11 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     plateEl.classList.remove('cruising');
     S.player.targetLanePos = car.lane;
     var ct = TYPES[car.typeIdx];
-    targetHud.textContent = ct.name + ' · ' + ct.tierLabel + ' (❤️' + ct.maxLives + ' · ⛽' + ct.maxFuel + ')';
+    if (isMental() && S.problem){
+      targetHud.textContent = probText(S.problem) + ' · ' + ct.name;
+    } else {
+      targetHud.textContent = ct.name + ' · ' + ct.tierLabel + ' (❤️' + ct.maxLives + ' · ⛽' + ct.maxFuel + ')';
+    }
     setMsg('차를 세우고 있어요...');
     render();
   }
@@ -1034,13 +1328,18 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     S.mode = 'cruising';
     S.solved = false;
     S.tokens = [];
+    S.step = 1;
+    S.formulas = [];
+    S.tfText = '';
+    S.tfTokens = null;
+    S.problem = null;
     S.lead = '--';
     S.hangul = '·';
     S.digits = [0,0,0,0];
     plateEl.classList.add('cruising');
     plateEl.classList.remove('solved');
     targetHud.textContent = '차를 탭해 정지';
-    setMsg('도로 위 마음에 드는 차를 탭하면 문제 창이 열려요');
+    setMsg(defaultMsg());
     render();
   }
 
@@ -1193,11 +1492,13 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
       var cp = proj(c.z);
       var cx = laneScreenX(c.lane, cp);
       var isTarget = S.targetCar && S.targetCar.id === c.id;
-      var plateTxt = (c.z > 0.28 || isTarget) ? (c.lead + c.hangul + c.digits.join('')) : '';
+      var mmCar = isMental() && c.prob;
+      var plateTxt = mmCar ? '' : ((c.z > 0.28 || isTarget) ? (c.lead + c.hangul + c.digits.join('')) : '');
       var box = drawRealCarRear(cx, cp.y, cp.scale, TYPES[c.typeIdx], c.color, plateTxt, {
         brake: isTarget && (S.mode === 'stopping' || S.mode === 'stopped'),
         locked: isTarget,
         solved: isTarget && S.solved,
+        problemTag: (mmCar && (c.z > 0.34 || isTarget)) ? compactProb(c.prob) : '',
         signal: c.targetLane !== null ? (c.targetLane < c.lane ? -1 : 1) : 0
       });
       S.boxes.push({ car:c, box:box });
@@ -1256,6 +1557,21 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     targetHud.textContent = '운행 종료';
     gameoverTitle.textContent = title;
     gameoverSub.textContent = 'Lv.' + S.level + ' · 연속 ' + S.streak + '대 갈아타기 성공';
+    var b = np10TotalBreakdown(S.score, S.meters);
+    var prevBest = 0;
+    try { prevBest = Number(localStorage.getItem('np10.bestTotal') || 0) || 0; } catch(_){}
+    var isNewBest = b.total > prevBest;
+    if (isNewBest){
+      prevBest = b.total;
+      try { localStorage.setItem('np10.bestTotal', String(b.total)); } catch(_){}
+    }
+    goDist.textContent = fmtComma(b.distanceMeters) + 'm → ' + fmtComma(b.distancePoints) + '점';
+    goSolve.textContent = fmtComma(b.solvePoints) + '점' + (S.bonus > 0 ? ' (보너스 +' + fmtComma(S.bonus) + ')' : '');
+    goTotal.textContent = fmtComma(b.total) + '점';
+    if (goBest){
+      goBest.textContent = (isNewBest && b.total > 0 ? '🎉 신기록! ' : '') + '최고 총점 ' + fmtComma(prevBest) + '점';
+      goBest.className = 'go-best' + (isNewBest && b.total > 0 ? ' new' : '');
+    }
     gameoverOverlay.classList.add('show');
     render();
   }
@@ -1268,6 +1584,13 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     S.fuel = pType.maxFuel;
     S.cruiseSpeed = pType.cruise;
     S.streak = 0;
+    S.score = 0;
+    S.meters = 0;
+    S.solves = 0;
+    S.bonus = 0;
+    S.formulas = [];
+    updateScoreHud();
+    updateDistHud();
     S.driveTime = 0;
     S.level = 1;
     levelHud.textContent = 'Lv.1';
@@ -1330,6 +1653,8 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     S.dashOffset += (S.curSpeed * 0.036) * dt;
     if (S.mode === 'cruising' || S.mode === 'switching'){
       S.dist += S.curSpeed * dt * 0.04;
+      S.meters += (S.curSpeed / 3.6) * dt;
+      updateDistHud();
       var curveAmp = 1 + Math.min(0.5, (S.level - 1) * 0.08);
       S.roadCurve = (Math.sin(S.dist * 0.55) * 0.65 + Math.sin(S.dist * 0.23) * 0.35) * curveAmp;
     }
@@ -1456,10 +1781,17 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
         S.mode = 'stopped';
         S.startTime = performance.now();
         var ct2 = TYPES[tc.typeIdx];
-        targetHud.textContent = ct2.name + ' · ' + ct2.tierLabel + ' (❤️' + ct2.maxLives + ' · ⛽' + ct2.maxFuel + ')';
         puzzleCarImg.src = 'cars/' + ct2.id + '.png';
         puzzleCarName.textContent = ct2.name + ' · ' + ct2.tierLabel + ' 난이도';
-        puzzleCarSpec.textContent = '갈아타면 ❤️' + ct2.maxLives + ' · ⛽' + ct2.maxFuel + ' 회복';
+        if (isMental() && tc.prob){
+          S.problem = { a:tc.prob.a, op:tc.prob.op, b:tc.prob.b, answer:tc.prob.answer };
+          targetHud.textContent = probText(S.problem) + ' · ' + ct2.name;
+          puzzleCarSpec.textContent = stageDef().n + ' ' + stageDef().short + ' · 갈아타면 ❤️' + ct2.maxLives + ' · ⛽' + ct2.maxFuel;
+        } else {
+          S.problem = null;
+          targetHud.textContent = ct2.name + ' · ' + ct2.tierLabel + ' (❤️' + ct2.maxLives + ' · ⛽' + ct2.maxFuel + ')';
+          puzzleCarSpec.textContent = '갈아타면 ❤️' + ct2.maxLives + ' · ⛽' + ct2.maxFuel + ' 회복';
+        }
         puzzleModal.classList.add('show');
         roadActionBtn.textContent = '다른 차 고르기';
         roadActionBtn.classList.add('teal');
@@ -1535,6 +1867,151 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     for (var i=0;i<S.tokens.length;i++) if (S.tokens[i].type === 'digit') n++;
     return n;
   }
+
+  /* ---------- 2~7단계: 수 조작 식 입력 ---------- */
+  function mmLast(){ return S.tokens[S.tokens.length - 1] || null; }
+  function mmEndsValue(t){ return !!t && (t.type === 'num' || t.ch === ')'); }
+  function mmRaw(){
+    var s = '';
+    for (var i=0;i<S.tokens.length;i++){
+      var t = S.tokens[i];
+      s += (t.type === 'num') ? t.v : t.ch;
+    }
+    return s;
+  }
+  function mmPretty(){
+    var out = '';
+    for (var i=0;i<S.tokens.length;i++){
+      var t = S.tokens[i];
+      var s = (t.type === 'num') ? t.v : (NP10_SYM[t.ch] || t.ch);
+      if (!out){ out = s; continue; }
+      var prev = S.tokens[i-1];
+      var tight = (t.ch === ')') || (prev.ch === '(');
+      out += (tight ? '' : ' ') + s;
+    }
+    return out;
+  }
+  function mmDigit(d){
+    if (!isReady()) return;
+    var maxLen = (S.step === 2) ? 5 : 3;
+    var last = mmLast();
+    if (last && last.type === 'num'){
+      if (last.v === '0') last.v = d;
+      else if (last.v.length < maxLen) last.v += d;
+      else return;
+    } else {
+      if (S.tokens.length >= 15) return;
+      S.tokens.push({ type:'num', v:d });
+    }
+    setMsg(defaultMsg());
+    render();
+  }
+  function mmOp(ch){
+    if (!isReady()) return;
+    if (S.step === 2){ setMsg('지금은 식이 아니라 답을 숫자로 입력해요', 'warn'); return; }
+    var last = mmLast();
+    if (!mmEndsValue(last)){
+      if (ch !== '-') return;
+      if (last && last.ch === ')') return;
+      if (S.tokens.length >= 15) return;
+      S.tokens.push({ type:'op', ch:'-' });
+      setMsg(defaultMsg()); render();
+      return;
+    }
+    if (S.tokens.length >= 15) return;
+    S.tokens.push({ type:'op', ch:ch });
+    setMsg(defaultMsg());
+    render();
+  }
+  function mmParen(ch){
+    if (!isReady()) return;
+    if (S.step === 2){ setMsg('지금은 식이 아니라 답을 숫자로 입력해요', 'warn'); return; }
+    var last = mmLast();
+    if (ch === '('){
+      if (mmEndsValue(last)) return;
+      if (S.tokens.length >= 15) return;
+      S.tokens.push({ type:'paren', ch:'(' });
+    } else {
+      if (!mmEndsValue(last)) return;
+      var open = 0, close = 0;
+      for (var i=0;i<S.tokens.length;i++){
+        if (S.tokens[i].ch === '(') open++;
+        else if (S.tokens[i].ch === ')') close++;
+      }
+      if (open <= close) return;
+      if (S.tokens.length >= 15) return;
+      S.tokens.push({ type:'paren', ch:')' });
+    }
+    setMsg(defaultMsg());
+    render();
+  }
+  function mmUndo(){
+    if (!isReady()) return;
+    var last = mmLast();
+    if (last && last.type === 'num' && last.v.length > 1) last.v = last.v.slice(0, -1);
+    else S.tokens.pop();
+    setMsg(defaultMsg());
+    render();
+  }
+  function mmClear(){
+    if (!isReady()) return;
+    S.tokens = [];
+    setMsg(defaultMsg());
+    render();
+  }
+
+  function mmCheck(){
+    if (!isReady() || !S.problem) return;
+    var p = S.problem;
+
+    if (S.step === 1){
+      var raw = mmRaw();
+      if (!raw){
+        if (S.formulas.length) setMsg('식을 쓰거나 ② 답을 눌러 답 입력으로 돌아가요', 'hint');
+        else setMsg('식을 먼저 써 주세요 — 수를 쪼개거나 어림수로 바꾼 식을 써요', 'warn');
+        shake();
+        return;
+      }
+      var res = np10RegisterFormula(S.formulas, raw, p.a, p.op, p.b, mmPretty());
+      if (!res.ok){
+        var why = res.reason;
+        if (why === 'duplicate'){
+          setMsg('이미 쓴 식이에요 — 다른 방법으로 써 봐요 (보너스는 새 식만)', 'warn');
+        } else if (why === 'answerOnly'){
+          setMsg('답만 쓰면 안 돼요 — 수를 쪼개거나 어림수로 바꾼 식을 써요', 'warn');
+        } else if (why === 'sameAsOriginal'){
+          setMsg('원래 식 그대로예요 — 수 하나를 어림수로 바꾸거나 쪼개 봐요', 'warn');
+        } else if (why === 'wrongValue'){
+          setMsg('계산하면 ' + fmtNum(res.value) + '이에요 — 문제의 답과 같아야 해요', 'warn');
+        } else {
+          setMsg(res.message || '식을 확인해 주세요', 'warn');
+        }
+        shake();
+        return;
+      }
+      S.tokens = [];
+      S.tfTokens = null;
+      S.tfText = res.text;
+      S.step = 2;
+      if (res.count === 1){
+        setMsg('좋아요! 이제 답을 구해요 · 다른 식을 더 쓰면 +' + NP10_POINTS.extraFormula + '점 보너스!', 'ok');
+      } else {
+        setMsg('✨ 새 방법 추가! +' + res.bonus + '점 보너스 (총 ' + res.count + '개 식 · 답을 맞히면 합산)', 'ok');
+      }
+      render();
+      return;
+    }
+
+    /* 2단계: 답 */
+    var txt = mmRaw();
+    if (!txt){ setMsg('답을 숫자로 입력해요', 'warn'); shake(); return; }
+    if (!/^-?\d+$/.test(txt)){ setMsg('식이 아니라 최종 답을 숫자로 입력해요', 'warn'); shake(); return; }
+    var v = Number(txt);
+    if (!isFinite(v)){ setMsg('답을 확인해 주세요', 'warn'); shake(); return; }
+    if (Math.abs(v - p.answer) < 1e-9){ success(); return; }
+    setMsg('답이 달라요 — 위의 내 식을 다시 계산해 봐요', 'warn');
+    shake();
+  }
   function setMsg(text, cls){
     msgEl.textContent = text;
     msgEl.className = 'msg' + (cls ? ' ' + cls : '');
@@ -1544,15 +2021,31 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     }
   }
   function defaultMsg(){
-    if (S.mode === 'cruising') return '도로 위 마음에 드는 차를 탭하면 정지해요';
+    if (S.mode === 'cruising') return isMental() ? stageDef().tip + ' · 차를 탭해 정지' : '도로 위 마음에 드는 차를 탭하면 정지해요';
     if (S.mode === 'stopping') return '차를 세우고 있어요...';
     if (S.mode === 'switching') return '새 차로 갈아타고 출발해요!';
     if (S.solved) return '새 차로 갈아타는 중이에요';
+    if (isMental()){
+      if (S.step === 2) return '이제 답을 구해요 — 답을 입력해요';
+      if (S.formulas.length) return '다른 방법으로 만든 식을 써 봐요 — 새 식이면 +' + NP10_POINTS.extraFormula + '점 보너스!';
+      return '수를 쪼개거나 어림수로 바꾼 식을 써요 (원래 식 그대로는 안 돼요)';
+    }
     var used = usedCount();
     return used ? used + '/4자리 사용' : '＋ − × ÷ ( ) ^ 로 10을 만들어요';
   }
 
   function render(){
+    var mm = isMental();
+    if (document.body.classList.contains('mental') !== mm) document.body.classList.toggle('mental', mm);
+    if (mm) renderMental(); else renderPlate();
+    streakEl.innerHTML = '연속 <b>' + S.streak + '</b>대';
+    checkBtn.disabled = !isReady();
+    if (mmCheckBtn) mmCheckBtn.disabled = !isReady();
+    skipBtn.disabled = (S.mode !== 'stopped' && S.mode !== 'stopping');
+  }
+
+  /* 1단계: 번호판 네 자리로 10 만들기 (기존 방식) */
+  function renderPlate(){
     plateLead.textContent = S.lead;
     plateHangul.textContent = S.hangul;
     var used = {};
@@ -1574,15 +2067,58 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     }
 
     exprEl.innerHTML = exprText() + (isReady() ? '<span class="caret"></span>' : '');
-    checkBtn.disabled = !isReady();
-    skipBtn.disabled = (S.mode !== 'stopped' && S.mode !== 'stopping');
     var acts = padEl.querySelectorAll('[data-act]');
     for (var a=0;a<acts.length;a++){
       if (acts[a].dataset.act === 'check') continue;
       acts[a].disabled = !isReady();
     }
     powKey.disabled = !isReady() || !powOn();
-    streakEl.innerHTML = '연속 <b>' + S.streak + '</b>대';
+  }
+
+  /* 2~7단계: 번호판 자리에 두 자리 문제, 아래에 수 쪼개기 식·답 입력 */
+  function renderMental(){
+    var p = S.problem;
+    var pDigits = p ? String(p.b).split('') : [];
+    var nuts = '';
+    for (var d=0; d<pDigits.length; d++) nuts += '<span class="d">' + pDigits[d] + '</span>';
+    if (!p) nuts = '<span class="d">·</span>';
+    plateLead.textContent = p ? String(p.a) : '--';
+    plateHangul.textContent = p ? (NP10_SYM[p.op] || p.op) : '·';
+    plateNums.innerHTML = nuts;
+    if (plateEl.classList.contains('cruising') !== (S.mode === 'cruising')) plateEl.classList.toggle('cruising', S.mode === 'cruising');
+
+    if (stepPill1) stepPill1.className = 'step ' + (S.step === 1 ? 'on' : 'done');
+    if (stepPill2) stepPill2.className = 'step ' + (S.step === 2 ? 'on' : (S.formulas.length ? 'done' : ''));
+
+    if (formulaBox){
+      var showBox = S.formulas.length > 0;
+      formulaBox.classList.toggle('show', showBox);
+      if (showBox){
+        formulaCount.textContent = '내 식 ' + S.formulas.length + '개';
+        var bonusSoFar = Math.max(0, S.formulas.length - 1) * NP10_POINTS.extraFormula;
+        formulaBonus.textContent = bonusSoFar > 0 ? ('보너스 +' + bonusSoFar + '점') : ('더 쓰면 +' + NP10_POINTS.extraFormula + '점');
+        var chips = '';
+        for (var fi=0; fi<S.formulas.length; fi++){
+          chips += '<span class="fchip' + (fi > 0 ? ' extra' : '') + '">' + (fi > 0 ? '＋ ' : '') + S.formulas[fi].text + '</span>';
+        }
+        formulaChips.innerHTML = chips;
+        var canAdd = (S.step === 2 && isReady());
+        formulaAddBtn.style.display = isReady() ? '' : 'none';
+        formulaAddBtn.disabled = !isReady();
+        formulaAddBtn.innerHTML = canAdd
+          ? ('＋ 다른 식 더 쓰기 <b>보너스 +' + NP10_POINTS.extraFormula + '점</b>')
+          : '② 답 입력으로 돌아가기';
+      }
+    }
+
+    exprEl.innerHTML = (mmPretty() || '<span style="color:#41547a">' + (S.step === 2 ? '답' : '수를 쪼갠 식') + '</span>') + (isReady() ? '<span class="caret"></span>' : '');
+
+    var mmKeys = padMMEl.querySelectorAll('button');
+    for (var k=0;k<mmKeys.length;k++){
+      var kk = mmKeys[k].dataset.k;
+      var isOpOrParen = (kk === '+' || kk === '-' || kk === '*' || kk === '/' || kk === '(' || kk === ')');
+      mmKeys[k].disabled = !isReady() || (S.step === 2 && isOpOrParen);
+    }
   }
 
   function addDigit(idx){
@@ -1612,12 +2148,14 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
   }
   function undo(){
     if (!isReady()) return;
+    if (isMental()){ mmUndo(); return; }
     S.tokens.pop();
     setMsg(defaultMsg());
     render();
   }
   function clearAll(){
     if (!isReady()) return;
+    if (isMental()){ mmClear(); return; }
     S.tokens = [];
     setMsg(defaultMsg());
     render();
@@ -1630,6 +2168,7 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
 
   function check(){
     if (!isReady()) return;
+    if (isMental()){ mmCheck(); return; }
     var used = usedCount();
     if (used < 4){
       setMsg('네 자리를 다 쓰지 않았어요 (' + used + '/4)', 'warn');
@@ -1669,13 +2208,27 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     S.elapsed = (performance.now() - S.startTime) / 1000;
     S.streak += 1;
     sessionStorage.setItem('np10.streak', String(S.streak));
+
+    var formulaCount = (isMental() && S.formulas.length) ? S.formulas.length : 1;
+    var gained = np10SolvePoints(formulaCount);
+    var bonusPts = gained - NP10_POINTS.solve;
+    S.score += gained;
+    S.solves += 1;
+    S.bonus += bonusPts;
+    updateScoreHud();
+
     plateEl.classList.add('solved');
     confetti();
     render();
 
     var tc = S.targetCar;
     if (tc){
-      setMsg('정답! ' + fmt(S.elapsed) + ' · ' + TYPES[tc.typeIdx].name + '로 갈아타고 출발!', 'ok');
+      var head = '정답! +' + gained + '점 · ';
+      if (isMental() && S.problem){
+        var first = S.formulas.length ? S.formulas[0].text : S.tfText;
+        head = '정답! ' + first + ' = ' + fmtNum(S.problem.answer) + ' · +' + gained + '점' + (bonusPts > 0 ? ' (보너스 +' + bonusPts + ')' : '') + ' · ';
+      }
+      setMsg(head + fmt(S.elapsed) + ' · ' + TYPES[tc.typeIdx].name + '로 갈아타고 출발!', 'ok');
       setTimeout(function(){
         puzzleModal.classList.remove('show');
         S.mode = 'switching';
@@ -1698,6 +2251,12 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
 
   function hint(){
     if (!isReady()) return;
+    if (isMental() && S.problem){
+      S.hintUsed = true;
+      var h = np10HintFor(S.problem.a, S.problem.op, S.problem.b);
+      setMsg(h ? '힌트 · ' + h : '수를 쪼개서 다시 써 봐요', 'hint');
+      return;
+    }
     var sols = np10FindSolutions(S.digits, powOn(), 8);
     if (!sols.length) sols = np10FindSolutions(S.digits, true, 8);
     if (!sols.length){
@@ -1748,6 +2307,104 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     render();
   });
 
+  /* 2~7단계 자판 */
+  padMMEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest('button');
+    if (!btn) return;
+    var k = btn.dataset.k;
+    if (k === undefined) return;
+    if (/^[0-9]$/.test(k)) { mmDigit(k); return; }
+    if (k === '(' || k === ')') { mmParen(k); return; }
+    if (k === 'undo') { mmUndo(); return; }
+    if (k === 'clear') { mmClear(); return; }
+    if (k === 'hint') { hint(); return; }
+    if (k === 'check') { check(); return; }
+    mmOp(k);
+  });
+
+  /* ① 식 쓰기 표시 → 다른 식 더 쓰기 (② 답이면 답 입력으로 돌아오기) */
+  if (stepPill1){
+    stepPill1.addEventListener('click', function(){
+      if (!isReady() || !isMental()) return;
+      if (S.step === 2) startAddFormula();
+    });
+  }
+  if (stepPill2){
+    stepPill2.addEventListener('click', function(){
+      if (!isReady() || !isMental() || !S.formulas.length) return;
+      if (S.step !== 2){
+        S.step = 2;
+        S.tokens = [];
+        setMsg('이제 답을 구해요 — 답을 입력해요');
+        render();
+      }
+    });
+  }
+  if (formulaAddBtn) formulaAddBtn.addEventListener('click', function(){
+    if (isMental() && isReady() && S.step === 1 && S.formulas.length){
+      S.step = 2;
+      S.tokens = [];
+      setMsg('이제 답을 구해요 — 답을 입력해요');
+      render();
+    } else {
+      startAddFormula();
+    }
+  });
+
+  /* ---------- 단계 선택 ---------- */
+  function setStage(n, opts){
+    opts = opts || {};
+    n = Math.max(1, Math.min(7, Number(n) || 1));
+    var changed = (n !== S.stage);
+    S.stage = n;
+    try { localStorage.setItem('np10.stage', String(n)); } catch(_){}
+
+    var chips = document.querySelectorAll('.stage-chip');
+    for (var i=0;i<chips.length;i++) chips[i].classList.toggle('on', Number(chips[i].dataset.stage) === n);
+    var onChip = document.querySelector('.stage-chip.on');
+    if (onChip && stageStrip.scrollWidth > stageStrip.clientWidth + 4){
+      var want = onChip.offsetLeft - (stageStrip.clientWidth - onChip.offsetWidth) / 2;
+      stageStrip.scrollLeft = Math.max(0, want);
+    }
+    var sos = document.querySelectorAll('.stage-opt');
+    for (var j=0;j<sos.length;j++) sos[j].classList.toggle('on', Number(sos[j].dataset.stage) === n);
+
+    var d = stageDef();
+    if (introRule3){
+      introRule3.innerHTML = (n === 1)
+        ? '번호판 <b>뒤 4자리</b>를 모두 써서 <b>10</b>을 만들면 그 차로 갈아타고 <b>생명·기름이 100% 회복</b>돼요.'
+        : '차를 세우면 <b>' + d.title + '</b> 문제가 나와요. ① 수를 쪼개거나 어림수로 바꾼 <b>식</b>을 먼저 쓰고 ② <b>답</b>을 맞히면 그 차로 갈아타고 <b>생명·기름이 100% 회복</b>돼요.';
+    }
+    if (introSub){
+      introSub.textContent = (n === 1)
+        ? '달리면서 마음에 드는 차를 세우고, 번호판으로 10을 만들어 갈아타세요!'
+        : '달리면서 마음에 드는 차를 세우고, ' + d.title + ' 문제를 풀어 갈아타세요!';
+    }
+
+    if (changed){
+      if (S.mode === 'stopped' || S.mode === 'stopping') onBackToCruise();
+      S.targetCar = null;
+      for (var k=0;k<S.traffic.length;k++) assignProblem(S.traffic[k]);
+    }
+    S.step = 1; S.tfText = ''; S.tfTokens = null; S.formulas = [];
+    if (!opts.silent) setMsg(defaultMsg());
+    render();
+  }
+
+  stageStrip.addEventListener('click', function(ev){
+    var btn = ev.target.closest('.stage-chip');
+    if (!btn) return;
+    setStage(Number(btn.dataset.stage));
+  });
+  var introStagesEl = $('introStages');
+  if (introStagesEl){
+    introStagesEl.addEventListener('click', function(ev){
+      var btn = ev.target.closest('.stage-opt');
+      if (!btn) return;
+      setStage(Number(btn.dataset.stage));
+    });
+  }
+
   function onBackToCruise(){
     if (S.mode === 'stopped' || S.mode === 'stopping'){
       roadActionBtn.textContent = '가까운 차 세우기';
@@ -1759,7 +2416,12 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
   restartBtn.addEventListener('click', restartGame);
   introStartBtn.addEventListener('click', function(){
     introModal.classList.remove('show');
-    if (S.mode === 'intro') S.mode = S.prevMode || 'cruising';
+    if (S.mode === 'intro'){
+      var back = S.prevMode || 'cruising';
+      /* 단계를 바꿔서 문제 창이 닫렸으면 주행으로 돌아간다 */
+      if ((back === 'stopped' || back === 'stopping') && !puzzleModal.classList.contains('show')) back = 'cruising';
+      S.mode = back;
+    }
     introStartBtn.textContent = '계속 운전하기';
   });
   helpBtn.addEventListener('click', function(){
@@ -1835,6 +2497,12 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
     if (k === 'Enter'){ ev.preventDefault(); check(); return; }
     if (k === 'Backspace'){ ev.preventDefault(); undo(); return; }
     if (k === 'Escape'){ clearAll(); return; }
+    if (isMental() && isReady()){
+      if (/^[0-9]$/.test(k)){ ev.preventDefault(); mmDigit(k); return; }
+      if (k === 'x' || k === 'X'){ ev.preventDefault(); mmOp('*'); return; }
+      if (k === '+' || k === '-' || k === '*' || k === '/' || k === '^'){ ev.preventDefault(); mmOp(k === '^' ? '*' : k); return; }
+      if (k === '(' || k === ')'){ ev.preventDefault(); mmParen(k); return; }
+    }
     if (/^[0-9]$/.test(k)){
       for (var i=0;i<4;i++){
         if (S.digits[i] === Number(k)){
@@ -1874,11 +2542,28 @@ h1{font-family:'Jua','Pretendard',sans-serif;font-size:20px;line-height:1.1;marg
   myCarHud.textContent = '내 차 · ' + initType.name;
   updateHearts();
   updateFuelHud();
+  updateScoreHud();
+  updateDistHud();
   resize();
+
+  var savedStage = 1;
+  try { savedStage = Number(localStorage.getItem('np10.stage') || 1) || 1; } catch(_){}
+  S.stage = Math.max(1, Math.min(7, savedStage));
+  setStage(S.stage, { silent: true });
+
   initTraffic();
+  setMsg(defaultMsg());
   render();
   requestAnimationFrame(frame);
 })();
+</script>
+<!-- 오프라인 실행: 게임 파일을 기기에 저장해 인터넷이 끊겨도 열리게 함 -->
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
