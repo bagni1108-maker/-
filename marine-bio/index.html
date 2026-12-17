@@ -493,10 +493,13 @@
     flex-direction: column;
     gap: 14px;
   }
+  .sheet-body > * { flex-shrink: 0; }
   .player-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: 0;
+    padding-bottom: 56.25%;
+    flex-shrink: 0;
     background: #000;
     border-radius: 14px;
     overflow: hidden;
