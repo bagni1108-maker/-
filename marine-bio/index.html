@@ -1045,11 +1045,6 @@ function readBlock(item) {
   return frag;
 }
 
-function openItemSheet(item) {
-  if (item.type === "video" && youtubeTarget(item.url)) openPlayer(item);
-  else openReader(item);
-}
-
 function buildCard(item) {
   const card = el("article", "card");
   card.dataset.id = item.id;
@@ -1103,7 +1098,7 @@ function buildCard(item) {
     rbtn.type = "button";
     rbtn.dataset.pkey = "a:" + item.id;
     rbtn.dataset.on = "⏹ 멈춤";
-    rbtn.onclick = () => { openItemSheet(item); setTimeout(() => playRead(item.id), 120); };
+    rbtn.onclick = () => { openReader(item); setTimeout(() => playRead(item.id), 120); };
     left.appendChild(rbtn);
   }
   const vbtn = el("button", "btn-vocab", "📖 단어 (" + (item.vocab || []).length + ")");
@@ -1224,12 +1219,14 @@ function openPlayer(item) {
     sheetBody.appendChild(m);
   }
   if (item.desc) sheetBody.appendChild(el("div", "read-summary", item.desc));
-  if (item.enRead) sheetBody.appendChild(readBlock(item));
   sheetBody.appendChild(vocabBlock(item));
 }
 
 function openReader(item) {
-  openSheet(item, item.type === "book" ? "BOOK · 소개와 단어" : "ARTICLE · 요약과 단어");
+  const kind = item.type === "book" ? "BOOK · 소개와 단어"
+    : item.type === "video" ? "VIDEO · 영어 요약"
+    : "ARTICLE · 요약과 단어";
+  openSheet(item, kind);
   if (item.desc) sheetBody.appendChild(el("div", "read-summary", item.desc));
   if (item.enRead) sheetBody.appendChild(readBlock(item));
   if (item.meta) sheetBody.appendChild(el("div", "meta-line", item.meta));
