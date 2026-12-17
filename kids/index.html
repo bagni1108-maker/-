@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>우리집 공부방</title>
+<meta name="description" content="수학 게임과 해양생물 아카이브를 한 화면에서 여는 우리집 공부방">
+<meta name="theme-color" content="#FFF6E9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="공부방">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --cream: #FFF6E9;
+    --cream-2: #FFEEDB;
+    --sky: #E8F6FF;
+    --ink: #23303F;
+    --ink-soft: #5C6B7C;
+    --line: rgba(35, 48, 63, 0.08);
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    color: var(--ink);
+    font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background:
+      radial-gradient(120% 90% at 85% -10%, #DDF0FF 0%, rgba(221, 240, 255, 0) 60%),
+      radial-gradient(110% 80% at 0% 0%, #FFE7CB 0%, rgba(255, 231, 203, 0) 55%),
+      linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 55%, #F4FAFF 100%);
+    background-attachment: fixed;
+    padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 18px);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+
+  header { text-align: center; margin: 8px 0 clamp(16px, 3.2vh, 28px); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FFFFFF;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: clamp(12px, 3.1vw, 14px);
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    box-shadow: 0 2px 10px rgba(35, 48, 63, 0.05);
+  }
+  h1 {
+    margin: 12px 0 0;
+    font-size: clamp(26px, 7.2vw, 40px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.15;
+  }
+  h1 .spark { color: #F59E0B; }
+  .hint {
+    margin: 10px auto 0;
+    max-width: 34em;
+    font-size: clamp(13px, 3.5vw, 16px);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 9px 14px;
+    display: inline-block;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 2.4vw, 18px);
+  }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: clamp(126px, 19vh, 168px);
+    padding: clamp(14px, 3vw, 20px);
+    border-radius: clamp(18px, 3.4vw, 24px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 3px 0 rgba(35, 48, 63, 0.07), 0 10px 22px rgba(35, 48, 63, 0.07);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 7px;
+    background: var(--accent);
+    z-index: -1;
+  }
+
+  .icon {
+    width: clamp(46px, 11vw, 58px);
+    height: clamp(46px, 11vw, 58px);
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: clamp(24px, 6vw, 31px);
+    line-height: 1;
+    background: var(--tint);
+  }
+  .name {
+    font-size: clamp(15px, 4.2vw, 19px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+    margin-top: 2px;
+    word-break: keep-all;
+  }
+  .desc {
+    font-size: clamp(11.5px, 3.1vw, 14px);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+  .tag {
+    align-self: flex-start;
+    margin-top: auto;
+    font-size: clamp(10.5px, 2.8vw, 12px);
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: var(--accent-deep);
+    background: var(--tint);
+  }
+
+  .card:active { transform: translateY(2px) scale(0.985); box-shadow: 0 1px 0 rgba(35, 48, 63, 0.08), 0 4px 10px rgba(35, 48, 63, 0.07); }
+  .card:focus-visible { outline: 3px solid #2F80ED; outline-offset: 3px; }
+
+  .c1 { --accent: #F59E0B; --tint: #FFF1D6; --accent-deep: #A2620A; }
+  .c2 { --accent: #3B82F6; --tint: #E4EFFF; --accent-deep: #1D4FA8; }
+  .c3 { --accent: #8B5CF6; --tint: #EEE7FF; --accent-deep: #5B33B8; }
+  .c4 { --accent: #10B981; --tint: #DDF7EC; --accent-deep: #0A7A57; }
+  .c5 { --accent: #FB7185; --tint: #FFE6EA; --accent-deep: #B33249; }
+  .c6 { --accent: #0EA5E9; --tint: #DCF3FF; --accent-deep: #0B6F9E; }
+
+  footer {
+    margin: clamp(18px, 4vh, 30px) 0 0;
+    text-align: center;
+    font-size: clamp(12px, 3.2vw, 14px);
+    font-weight: 600;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  footer .dot { opacity: 0.35; margin: 0 6px; }
+
+  /* 아주 낮은 가로 화면(폰 가로)일 때 */
+  @media (max-height: 430px) and (orientation: landscape) {
+    header { margin-bottom: 12px; }
+    h1 { font-size: clamp(20px, 4.6vw, 26px); margin-top: 8px; }
+    .hint { font-size: 12px; padding: 6px 12px; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { min-height: 108px; padding: 12px 14px; }
+    .icon { width: 38px; height: 38px; font-size: 21px; border-radius: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">🏠 우리집 공부방</div>
+    <h1>오늘은 <span class="spark">뭐</span> 하고 놀까?</h1>
+    <p class="hint">처음 한 번은 와이파이를 켜고, 각 게임을 한 번씩 열어 주세요.</p>
+  </header>
+
+  <main class="grid">
+    <a class="card c1" href="../plate-ten/">
+      <div class="icon" aria-hidden="true">🚗</div>
+      <div class="name">번호판 10 만들기</div>
+      <div class="desc">차를 몰며 숫자로 10 만들기</div>
+      <span class="tag">7단계 · 오프라인 OK</span>
+    </a>
+
+    <a class="card c2" href="../prime.html">
+      <div class="icon" aria-hidden="true">🛡️</div>
+      <div class="name">소인수분해 디펜스</div>
+      <div class="desc">약수·소인수로 성을 지켜요</div>
+      <span class="tag">스테이지 디펜스</span>
+    </a>
+
+    <a class="card c3" href="../mul.html">
+      <div class="icon" aria-hidden="true">⚔️</div>
+      <div class="name">곱셈 디펜스</div>
+      <div class="desc">구구단·곱셈으로 몰려오는 적을 막아요</div>
+      <span class="tag">스테이지 디펜스</span>
+    </a>
+
+    <a class="card c4" href="../bingo.html">
+      <div class="icon" aria-hidden="true">🎯</div>
+      <div class="name">약수 찾기 빙고</div>
+      <div class="desc">약수를 찾아 빙고를 완성해요</div>
+      <span class="tag">빙고 게임</span>
+    </a>
+
+    <a class="card c5" href="../fraction.html">
+      <div class="icon" aria-hidden="true">🧭</div>
+      <div class="name">분수 탐험</div>
+      <div class="desc">분수 곱셈·나눗셈을 풀어요</div>
+      <span class="tag">분수 연산</span>
+    </a>
+
+    <a class="card c6" href="../marine-bio/">
+      <div class="icon" aria-hidden="true">🌊</div>
+      <div class="name">해양·민물 생물</div>
+      <div class="desc">영어 영상·기사·단어장</div>
+      <span class="tag">영어 아카이브</span>
+    </a>
+  </main>
+
+  <footer>
+    게임을 그만둘 땐 <strong>← 뒤로가기</strong>를 누르면 이 화면으로 돌아와요<span class="dot">·</span>공부방 태블릿에서 쓰는 화면이에요
+  </footer>
+</div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* 오프라인 캐시는 없어도 화면은 열림 */ });
+    });
+  }
+</script>
+</body>
+</html>
