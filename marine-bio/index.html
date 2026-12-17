@@ -1346,6 +1346,8 @@ const MB_SPECIES = {"Yellowfin tuna":[0.0,2.136],"Ocean sunfish":[2.586,4.698],"
 const MB_NOTICE = "이 화면에서는 음성이 재생되지 않아요. 태블릿 웹판(공부방 화면)에서 바로 들을 수 있어요.";
 const mbAudio = document.createElement("audio");
 mbAudio.preload = "auto";
+mbAudio.style.display = "none";
+try { if (document.body) document.body.appendChild(mbAudio); } catch (e) {}
 let mbSpeed = 1;
 try { mbSpeed = parseFloat(localStorage.getItem("mb_speed")) === 0.8 ? 0.8 : 1; } catch (e) {}
 let mbKey = null;
