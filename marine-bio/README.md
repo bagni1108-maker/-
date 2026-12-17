@@ -16,6 +16,7 @@
 | `index.html` | 앱 화면·스타일·동작 (카드는 `data.json`에서 자동 생성) |
 | `data.json` | **콘텐츠 데이터** — 새 회차는 배열 맨 앞에 추가 |
 | `manifest.json` | 홈 화면 추가(standalone) 설정 |
+| `sw.js` | 설치형(PWA) 요건용 서비스 워커 — 캐시 없이 네트워크 그대로 통과 |
 | `icon-*.png` | 앱 아이콘 (`make_icons.py`로 재생성 가능) |
 
 ## 새 항목 추가 방법

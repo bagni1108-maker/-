@@ -974,6 +974,13 @@ document.getElementById("habRow").addEventListener("click", e => {
 document.getElementById("unseenOnly").addEventListener("change", e => { state.unseenOnly = e.target.checked; render(); });
 document.getElementById("favOnly").addEventListener("change", e => { state.favOnly = e.target.checked; render(); });
 
+/* 홈 화면에 추가(설치) 요건: 서비스 워커 등록 — 캐시는 하지 않는다 */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
 /* 홈 화면에 추가 안내: 브라우저로 열렸을 때만 */
 if (!window.matchMedia("(display-mode: standalone)").matches && !window.navigator.standalone) {
   const note = document.getElementById("installNote");
