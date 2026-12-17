@@ -569,9 +569,161 @@
     padding: 12px 14px;
     word-break: keep-all;
   }
+  /* ---------- 보기 전환 탭 ---------- */
+  .viewtabs {
+    display: flex;
+    gap: 6px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 12px;
+  }
+  .vt {
+    flex: 1 1 0;
+    min-width: 0;
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .vt.active {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+  }
+  .vt-n {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ocean);
+    background: var(--ocean-bg);
+    border-radius: 999px;
+    padding: 1px 6px;
+  }
+  .hidden { display: none !important; }
+
+  /* ---------- 어종 도감 ---------- */
+  .guide-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .guide-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .guide-count {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--text-sub);
+  }
+  .guide-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .guide-search {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .guide-search::placeholder { color: var(--text-sub); }
+  .guide-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .guide-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) {
+    .guide-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .sp {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--ocean);
+    border-radius: 14px;
+    padding: 11px 13px 12px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .sp.hab-deep { border-left-color: #4338ca; }
+  .sp.hab-fresh { border-left-color: var(--fresh); }
+  .sp.hab-brackish { border-left-color: #b45309; }
+  .sp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sp-hab {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--ocean-bg);
+    color: var(--ocean);
+    white-space: nowrap;
+  }
+  .sp.hab-deep .sp-hab { background: rgba(67, 56, 202, 0.14); color: #4f46e5; }
+  .sp.hab-fresh .sp-hab { background: var(--fresh-bg); color: var(--fresh); }
+  .sp.hab-brackish .sp-hab { background: rgba(180, 83, 9, 0.14); color: #b45309; }
+  @media (prefers-color-scheme: dark) {
+    .sp.hab-deep .sp-hab { color: #a5b4fc; }
+    .sp.hab-brackish .sp-hab { color: #fdba74; }
+  }
+  .sp-size {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--text-sub);
+    text-align: right;
+  }
+  .sp-ko { margin: 2px 0 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .sp-en { margin: 1px 0 8px; font-size: 11.5px; color: var(--text-sub); }
+  .sp-en i { font-style: italic; }
+  .sp-facts { margin: 0; display: flex; flex-direction: column; gap: 5px; }
+  .sp-facts > div { display: grid; grid-template-columns: 42px 1fr; gap: 8px; align-items: start; }
+  .sp-facts dt {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ocean);
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+  .sp-facts dd { margin: 0; font-size: 13px; color: var(--text); line-height: 1.5; word-break: keep-all; }
+  .sp-foot {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    justify-content: flex-end;
+  }
+  .sp-link {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--ocean);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .card.flash { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media print {
     body { background: #fff; color: #000; }
     .controls, .hero-stats, .card-actions, footer.foot { display: none !important; }
+    .viewtabs, #guideView, .sp-link { display: none !important; }
+    #archiveView { display: block !important; }
     .vocab-box { display: block !important; border: 1px solid #ccc; background: #fff; }
     .card { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; }
   }
@@ -591,6 +743,12 @@
     </div>
   </header>
 
+  <nav class="viewtabs" id="viewTabs" aria-label="보기 전환">
+    <button class="vt active" type="button" data-view="archive">📚 아카이브 <span class="vt-n" id="tabArchiveN">22</span></button>
+    <button class="vt" type="button" data-view="guide">🐟 어종 도감 <span class="vt-n" id="tabGuideN">26</span></button>
+  </nav>
+
+  <div id="archiveView">
   <section class="controls" aria-label="필터">
     <div class="chip-row" id="typeRow">
       <button class="chip active" data-type="all" type="button">전체</button>
@@ -612,6 +770,26 @@
   </section>
 
   <main class="grid" id="list"><div class="empty" id="loading" style="grid-column:1 / -1">목록을 불러오는 중…</div></main>
+  </div>
+
+  <section id="guideView" class="hidden" aria-label="어종 도감">
+    <div class="guide-head">
+      <h2 class="guide-title">🐟 어종 도감 · 이름과 특징 한눈에</h2>
+      <span class="guide-count" id="guideCount">26 / 26종</span>
+    </div>
+    <div class="guide-bar">
+      <input class="guide-search" id="guideSearch" type="search" placeholder="🔍 어종 이름·영문명·학명 검색" autocomplete="off" enterkeyhint="search">
+      <div class="chip-row" id="guideHabRow">
+        <button class="chip active" type="button" data-ghab="all">전체 26</button>
+        <button class="chip" type="button" data-ghab="ocean">🌊 해양 10</button>
+        <button class="chip" type="button" data-ghab="deep">🌑 심해 6</button>
+        <button class="chip" type="button" data-ghab="fresh">🏞️ 민물 8</button>
+        <button class="chip" type="button" data-ghab="brackish">🌊🏞️ 기수 2</button>
+      </div>
+    </div>
+    <div class="guide-list" id="guideList"></div>
+    <p class="empty hidden" id="guideEmpty">조건에 맞는 어종이 없어요.</p>
+  </section>
 
   <footer class="foot">
     <button class="restore-btn" id="restoreBtn" type="button" style="display:none" onclick="restoreDeleted()">삭제한 항목 복원</button>
@@ -822,6 +1000,8 @@ function render() {
   });
 
   document.getElementById("statText").textContent = seen + " / " + active + " 완료";
+  const tabA = document.getElementById("tabArchiveN");
+  if (tabA) tabA.textContent = active;
 
   if (visible === 0) {
     const empty = el("div", "empty", del > 0 && active === 0
@@ -1008,6 +1188,416 @@ async function loadItems() {
     document.getElementById("statText").textContent = "0 / 0 완료";
   }
 }
+/* ---------------- 보기 전환: 아카이브 ↔ 🐟 어종 도감 ---------------- */
+const GUIDE = [
+  {
+    "ko": "황다랑어",
+    "en": "Yellowfin tuna",
+    "latin": "Thunnus albacares",
+    "hab": "ocean",
+    "size": "최대 2.4m · 200kg",
+    "feat": "지느러미를 몸 안 홈에 접어 넣는 유선형 몸, 붉은 근육으로 물보다 체온을 높게 유지",
+    "strat": "시속 70km 안팎의 돌진과 수천 km 회유로 먹이 떼를 따라 이동",
+    "link": "20261217-natgeo-shark-tuna"
+  },
+  {
+    "ko": "개복치",
+    "en": "Ocean sunfish",
+    "latin": "Mola mola",
+    "hab": "ocean",
+    "size": "최대 3.3m · 2.3t (가장 무거운 경골어)",
+    "feat": "꼬리지느러미 대신 위아래 큰 지느러미를 날개처럼 젓는 원반형 몸",
+    "strat": "낮에는 차가운 심해로 내려가 먹이를 잡고, 수면에서 햇볕으로 몸을 데운 뒤 청소어에게 기생충을 맡김",
+    "link": "20261217-bbc-sunfish"
+  },
+  {
+    "ko": "날치",
+    "en": "Flying fish",
+    "latin": "Exocoetidae (과)",
+    "hab": "ocean",
+    "size": "30~45cm",
+    "feat": "가슴지느러미가 길고 뻣뻣해 활공 날개 역할",
+    "strat": "꼬리로 물을 차 솟구쳐 200m 넘게 활공해, 물속 포식자와 하늘의 새를 동시에 피함",
+    "link": "20261217-bbc-flyingfish"
+  },
+  {
+    "ko": "쥐가오리",
+    "en": "Giant manta ray",
+    "latin": "Mobula birostris",
+    "hab": "ocean",
+    "size": "날개 폭 최대 7m",
+    "feat": "머리 양옆 두족엽으로 플랑크톤을 입 쪽으로 밀어 넣고, 물고기 가운데 가장 큰 뇌를 가짐",
+    "strat": "무리로 몰이해 먹고, 거울에 비친 자신을 알아보는 '자기 인식' 행동이 관찰됨",
+    "link": ""
+  },
+  {
+    "ko": "성대",
+    "en": "Sea robin",
+    "latin": "Triglidae (과)",
+    "hab": "ocean",
+    "size": "30~50cm",
+    "feat": "가슴지느러미 6개가 다리처럼 뻗어 걷고, 끝에 맛을 느끼는 돌기(papillae)가 있음",
+    "strat": "모래에 몸을 숨긴 갑각류를 다리로 맛을 보며 찾아냄",
+    "link": "20261217-article-snexplores-searobin"
+  },
+  {
+    "ko": "흰동가리",
+    "en": "Clownfish",
+    "latin": "Amphiprion ocellaris",
+    "hab": "ocean",
+    "size": "8~11cm",
+    "feat": "말미잘 촉수에 닿아도 점액 덕분에 쏘이지 않음",
+    "strat": "무리의 우두머리 암컷이 죽으면 가장 큰 수컷이 암컷으로 성을 바꿈",
+    "link": ""
+  },
+  {
+    "ko": "백상아리",
+    "en": "Great white shark",
+    "latin": "Carcharodon carcharias",
+    "hab": "ocean",
+    "size": "4~6m",
+    "feat": "주둥이의 로렌치니 기관으로 아주 미세한 전기장까지 감지",
+    "strat": "냄새·전기·압력 세 감각을 겹쳐 수 km 밖 먹이의 방향을 잡음",
+    "link": ""
+  },
+  {
+    "ko": "산갈치",
+    "en": "Giant oarfish",
+    "latin": "Regalecus glesne",
+    "hab": "ocean",
+    "size": "최대 8m (경골어 중 가장 긺)",
+    "feat": "리본처럼 길고 은색 반사면이 있는 몸, 등지느러미가 머리 위까지 이어짐",
+    "strat": "거의 움직이지 않고 반사광으로 몸을 숨기며, 위협을 받으면 꼬리를 스스로 자름",
+    "link": ""
+  },
+  {
+    "ko": "피그미해마",
+    "en": "Pygmy seahorse",
+    "latin": "Hippocampus bargibanti",
+    "hab": "ocean",
+    "size": "1.5~2.7cm",
+    "feat": "피부의 혹과 색이 사는 곤봉산호 폴립과 거의 같음",
+    "strat": "산호에 붙어 거의 움직이지 않아 눈에 띄지 않고, 수컷이 육아낭에서 알을 키움",
+    "link": "20261217-deeplook-seahorse"
+  },
+  {
+    "ko": "해마",
+    "en": "Seahorse",
+    "latin": "Hippocampus (속)",
+    "hab": "ocean",
+    "size": "2~35cm (종마다 다름)",
+    "feat": "말 머리 모양, 꼬리로 해초를 붙잡고 두 눈을 따로 움직임",
+    "strat": "수컷이 임신해 새끼를 낳고, 주변과 같은 색으로 천천히 변함",
+    "link": "20261217-wildkratts-ocean"
+  },
+  {
+    "ko": "심해 아귀",
+    "en": "Deep-sea anglerfish",
+    "latin": "Melanocetidae (과)",
+    "hab": "deep",
+    "size": "암컷 20cm~1m, 수컷 수 cm",
+    "feat": "머리 위 발광 미끼(에스카)와 빛을 99.9% 흡수하는 초흑색 피부",
+    "strat": "빛나는 미끼로 먹이를 유인하고, 작은 수컷은 암컷 몸에 붙어 영양을 받으며 삶",
+    "link": "20261217-bizarre-ultrablack"
+  },
+  {
+    "ko": "배럴아이",
+    "en": "Barreleye",
+    "latin": "Macropinna microstoma",
+    "hab": "deep",
+    "size": "약 15cm",
+    "feat": "머리가 투명하고, 관 모양 눈이 머리 안에서 위쪽을 향함",
+    "strat": "위에서 내려오는 희미한 빛과 먹이의 그림자를 함께 보며 어둠 속에서 사냥",
+    "link": "20261217-mbari-intothedeep"
+  },
+  {
+    "ko": "먹장어",
+    "en": "Hagfish",
+    "latin": "Myxine glutinosa",
+    "hab": "deep",
+    "size": "40~80cm",
+    "feat": "턱과 척추가 없고, 몸에서 단백질 섬유 점액을 분비",
+    "strat": "점액이 물과 만나 몇 리터로 부풀어 포식자의 아가미를 막고, 죽은 사체를 파고들어 먹음",
+    "link": "20261217-smithsonian-hagfish"
+  },
+  {
+    "ko": "실러캔스",
+    "en": "Coelacanth",
+    "latin": "Latimeria chalumnae",
+    "hab": "deep",
+    "size": "1.5~2m · 80kg",
+    "feat": "지느러미 속에 우리 팔다리와 같은 배열의 뼈가 있음(육기어)",
+    "strat": "느린 대사로 3억 6천만 년간 형태를 거의 바꾸지 않았고, 알이 아니라 새끼를 낳음",
+    "link": "20261217-teded-coelacanth"
+  },
+  {
+    "ko": "꼼치",
+    "en": "Snailfish",
+    "latin": "Careproctus colliculi (신종)",
+    "hab": "deep",
+    "size": "10~30cm",
+    "feat": "뼈가 무르고 젤리 같은 몸, 배의 빨판으로 바닥에 붙음",
+    "strat": "세포 속 물질로 8,000m급 수압에서도 세포를 지킴 — 가장 깊은 곳에 사는 물고기 기록을 가진 과",
+    "link": "20261217-article-mbari-snailfish"
+  },
+  {
+    "ko": "구울퍼장어",
+    "en": "Gulper eel",
+    "latin": "Eurypharynx pelecanoides",
+    "hab": "deep",
+    "size": "약 1m",
+    "feat": "몸보다 훨씬 큰 펠리컨식 입과 늘어나는 위",
+    "strat": "먹이가 드문 심해에서 한 번에 큰 먹이를 통째로 삼키고, 꼬리 끝 발광으로 유인",
+    "link": "20261217-mbari-intothedeep"
+  },
+  {
+    "ko": "가아",
+    "en": "Alligator gar",
+    "latin": "Atractosteus spatula",
+    "hab": "fresh",
+    "size": "최대 3m",
+    "feat": "부레로 공기를 마시는 공기 호흡, 단단한 비늘",
+    "strat": "산소가 부족한 늪에서도 숨 쉬고, 독성 알로 포식자에게서 알을 지킴",
+    "link": "20261217-bizarre-gar"
+  },
+  {
+    "ko": "거꾸로메기",
+    "en": "Upside-down catfish",
+    "latin": "Synodontis nigriventris",
+    "hab": "fresh",
+    "size": "약 10cm",
+    "feat": "배를 위로 한 자세로 수면을 향해 헤엄",
+    "strat": "수면 바로 아래 산소가 많은 층에서 먹이를 먹어 다른 물고기와의 경쟁을 피함",
+    "link": "20261217-deeplook-catfish"
+  },
+  {
+    "ko": "전기뱀장어",
+    "en": "Electric eel",
+    "latin": "Electrophorus voltai",
+    "hab": "fresh",
+    "size": "최대 2.5m · 20kg",
+    "feat": "몸 대부분이 전기세포 6,000여 개로 이루어져 최대 860V 발생",
+    "strat": "약한 전기로 주변을 전기 지도처럼 읽고, 강한 방전으로 먹이의 신경을 마비시킴",
+    "link": "20261217-teded-electric-eel"
+  },
+  {
+    "ko": "피라냐",
+    "en": "Piranha",
+    "latin": "Pygocentrus nattereri",
+    "hab": "fresh",
+    "size": "25~30cm",
+    "feat": "삼각형 이빨이 톱니처럼 맞물려 한 번에 살점을 떼어냄",
+    "strat": "입 한쪽 이빨을 통째로 갈아 새 이빨을 준비해 날을 유지함",
+    "link": "20261217-article-snexplores-piranha"
+  },
+  {
+    "ko": "피라루쿠",
+    "en": "Arapaima",
+    "latin": "Arapaima gigas",
+    "hab": "fresh",
+    "size": "최대 3m · 200kg",
+    "feat": "악어도 뚫기 힘든 단단한 비늘 갑옷, 부레로 공기 호흡",
+    "strat": "산소가 적은 아마존 범람원에서 수면의 공기를 마시며 사는 담수 최대급 어류",
+    "link": ""
+  },
+  {
+    "ko": "철갑상어",
+    "en": "Sturgeon",
+    "latin": "Acipenser (속)",
+    "hab": "fresh",
+    "size": "2~5m, 100년 넘게 사는 종도 있음",
+    "feat": "이빨 없는 빨판 모양 입, 단단한 골판",
+    "strat": "강에서 태어나 바다에서 자라고 다시 강으로 돌아오는 긴 생활사 — 캐비어 때문에 멸종 위기",
+    "link": ""
+  },
+  {
+    "ko": "연어",
+    "en": "Pacific salmon",
+    "latin": "Oncorhynchus (속)",
+    "hab": "fresh",
+    "size": "60~120cm",
+    "feat": "바다에서도 자기 고향 강물 냄새를 구별하는 후각",
+    "strat": "바다에서 자란 뒤 태어난 지천을 냄새로 찾아 거슬러 올라와 산란하고, 남은 몸이 강과 숲을 살찌움",
+    "link": ""
+  },
+  {
+    "ko": "메콩대형메기",
+    "en": "Mekong giant catfish",
+    "latin": "Pangasianodon gigas",
+    "hab": "fresh",
+    "size": "최대 3m · 300kg",
+    "feat": "비늘이 없는 매끈한 몸과 긴 수염",
+    "strat": "모래·진흙 바닥에서 걸러 먹고, 지금은 어부의 신고를 받는 구조 핫라인으로 지켜짐",
+    "link": "20261217-article-natgeo-megafish"
+  },
+  {
+    "ko": "말뚝망둥어",
+    "en": "Mudskipper",
+    "latin": "Periophthalmus (속)",
+    "hab": "brackish",
+    "size": "15~25cm",
+    "feat": "눈을 감싸는 피부 컵으로 눈을 촉촉하게 유지하고, 가슴지느러미로 걷기",
+    "strat": "물 밖 갯벌에서 피부로 숨 쉬며, 물속 포식자를 피해 육상 곤충을 먹음",
+    "link": "20261217-deeplook-mudskipper"
+  },
+  {
+    "ko": "아처피시(물총고기)",
+    "en": "Archerfish",
+    "latin": "Toxotes jaculatrix",
+    "hab": "brackish",
+    "size": "25~40cm",
+    "feat": "입천장 홈으로 물줄기를 모아 발사",
+    "strat": "물과 공기의 굴절을 학습으로 보정해 물 밖 곤충을 맞히고, 먹이 크기에 맞춰 물줄기 힘을 조절",
+    "link": "20261217-deeplook-archerfish"
+  }
+];
+
+const GUIDE_HAB = {
+  ocean: { label: "🌊 해양", cls: "hab-ocean" },
+  deep: { label: "🌑 심해", cls: "hab-deep" },
+  fresh: { label: "🏞️ 민물", cls: "hab-fresh" },
+  brackish: { label: "🌊🏞️ 기수", cls: "hab-brackish" }
+};
+
+let stateView = "archive";
+try { stateView = sessionStorage.getItem("mb_view") || "archive"; } catch (e) {}
+let guideHab = "all";
+let guideQuery = "";
+
+function switchView(v, opt) {
+  stateView = v;
+  try { sessionStorage.setItem("mb_view", v); } catch (e) {}
+  document.querySelectorAll("#viewTabs .vt").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  document.getElementById("archiveView").classList.toggle("hidden", v !== "archive");
+  document.getElementById("guideView").classList.toggle("hidden", v !== "guide");
+  if (!opt || !opt.noScroll) {
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+  }
+}
+
+function normText(s) {
+  return String(s || "").toLowerCase().replace(/\s+/g, "");
+}
+
+function buildSpecies(sp) {
+  const hab = GUIDE_HAB[sp.hab] || { label: "", cls: "" };
+  const card = document.createElement("article");
+  card.className = "sp " + hab.cls;
+
+  const top = document.createElement("div");
+  top.className = "sp-top";
+  const badge = document.createElement("span");
+  badge.className = "sp-hab";
+  badge.textContent = hab.label;
+  const size = document.createElement("span");
+  size.className = "sp-size";
+  size.textContent = sp.size || "";
+  top.appendChild(badge);
+  top.appendChild(size);
+  card.appendChild(top);
+
+  const ko = document.createElement("h3");
+  ko.className = "sp-ko";
+  ko.textContent = sp.ko;
+  card.appendChild(ko);
+
+  const en = document.createElement("p");
+  en.className = "sp-en";
+  en.appendChild(document.createTextNode(sp.en || ""));
+  if (sp.latin) {
+    en.appendChild(document.createTextNode(" · "));
+    const i = document.createElement("i");
+    i.textContent = sp.latin;
+    en.appendChild(i);
+  }
+  card.appendChild(en);
+
+  const dl = document.createElement("dl");
+  dl.className = "sp-facts";
+  [["특징", sp.feat], ["생존 전략", sp.strat]].forEach(pair => {
+    if (!pair[1]) return;
+    const row = document.createElement("div");
+    const dt = document.createElement("dt");
+    dt.textContent = pair[0];
+    const dd = document.createElement("dd");
+    dd.textContent = pair[1];
+    row.appendChild(dt);
+    row.appendChild(dd);
+    dl.appendChild(row);
+  });
+  card.appendChild(dl);
+
+  if (sp.link) {
+    const foot = document.createElement("div");
+    foot.className = "sp-foot";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sp-link";
+    btn.textContent = "▶ 아카이브에서 보기";
+    btn.onclick = () => jumpToArchive(sp.link);
+    foot.appendChild(btn);
+    card.appendChild(foot);
+  }
+  return card;
+}
+
+function renderGuide() {
+  const list = document.getElementById("guideList");
+  if (!list) return;
+  list.innerHTML = "";
+  const q = normText(guideQuery);
+  let shown = 0;
+  GUIDE.forEach(sp => {
+    if (guideHab !== "all" && sp.hab !== guideHab) return;
+    if (q && !(normText(sp.ko).indexOf(q) >= 0
+      || normText(sp.en).indexOf(q) >= 0
+      || normText(sp.latin).indexOf(q) >= 0)) return;
+    shown++;
+    list.appendChild(buildSpecies(sp));
+  });
+  const cnt = document.getElementById("guideCount");
+  if (cnt) cnt.textContent = shown + " / " + GUIDE.length + "종";
+  const empty = document.getElementById("guideEmpty");
+  if (empty) empty.classList.toggle("hidden", shown !== 0);
+}
+
+function jumpToArchive(id) {
+  const card = document.querySelector('article.card[data-id="' + id + '"]');
+  state.type = "all";
+  state.hab = "all";
+  state.favOnly = false;
+  state.unseenOnly = false;
+  document.querySelectorAll("#typeRow .chip").forEach(c => c.classList.toggle("active", c.dataset.type === "all"));
+  document.querySelectorAll("#habRow .chip").forEach(c => c.classList.toggle("active", c.dataset.hab === "all"));
+  const fOnly = document.getElementById("favOnly"); if (fOnly) fOnly.checked = false;
+  const uOnly = document.getElementById("unseenOnly"); if (uOnly) uOnly.checked = false;
+  render();
+  switchView("archive", { noScroll: true });
+  if (!card) return;
+  try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { card.scrollIntoView(); }
+  card.classList.add("flash");
+  setTimeout(() => card.classList.remove("flash"), 1900);
+}
+
+document.getElementById("viewTabs").addEventListener("click", e => {
+  const btn = e.target.closest(".vt");
+  if (!btn) return;
+  switchView(btn.dataset.view);
+});
+document.getElementById("guideHabRow").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  guideHab = btn.dataset.ghab;
+  document.querySelectorAll("#guideHabRow .chip").forEach(c => c.classList.toggle("active", c === btn));
+  renderGuide();
+});
+document.getElementById("guideSearch").addEventListener("input", e => {
+  guideQuery = e.target.value;
+  renderGuide();
+});
+switchView(stateView, { noScroll: true });
+renderGuide();
+
 loadItems();
 </script>
 </body>

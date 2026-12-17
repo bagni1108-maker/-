@@ -1,5 +1,335 @@
 [
   {
+    "id": "20261217-deeplook-seahorse",
+    "date": "2026-12-17",
+    "type": "video",
+    "habitat": "ocean",
+    "titleEn": "Pygmy Seahorses: Masters of Camouflage (Deep Look)",
+    "titleKo": "피그미해마 — 산호 가지와 구별되지 않는 2cm의 위장",
+    "desc": "손톱보다 작은 피그미해마가 사는 곤봉산호의 폴립과 색·혹 모양을 그대로 닮아 눈에 띄지 않는 이유, 그리고 수컷이 육아낭에서 알을 품어 새끼를 낳는 해마 특유의 생식 전략을 4K 매크로로 보여 줍니다.",
+    "meta": "영상 · Deep Look 4K 매크로 · 중급",
+    "url": "https://www.youtube.com/watch?v=Q3CtGoqz3ww",
+    "vocab": [
+      {
+        "w": "camouflage",
+        "m": "위장 (주변과 구별되지 않게 숨는 것)"
+      },
+      {
+        "w": "polyp",
+        "m": "폴립 (산호의 작은 촉수 하나하나)"
+      },
+      {
+        "w": "gorgonian",
+        "m": "곤봉산호류 (가지 모양으로 자라는 산호)"
+      },
+      {
+        "w": "brood pouch",
+        "m": "육아낭 (수컷 해마가 알을 품는 주머니)"
+      },
+      {
+        "w": "juvenile",
+        "m": "어린 개체, 치어"
+      }
+    ]
+  },
+  {
+    "id": "20261217-deeplook-archerfish",
+    "date": "2026-12-17",
+    "type": "video",
+    "habitat": "fresh",
+    "titleEn": "Archerfish Says… \"I Spit in Your Face!\" (Deep Look)",
+    "titleKo": "물총고기(아처피시) — 굴절을 계산해 물 밖 곤충을 맞힌다",
+    "desc": "입천장 홈으로 물줄기를 모아 물 밖 곤충을 맞히는 아처피시. 물과 공기의 경계에서 빛이 꺾여 생기는 위치 차이를 학습으로 보정하고, 먹이 크기에 맞춰 물줄기의 힘까지 조절하는 계산 능력을 다룹니다.",
+    "meta": "영상 · Deep Look 4K 슬로모션 · 중급",
+    "url": "https://www.youtube.com/watch?v=gN81dtxilhE",
+    "vocab": [
+      {
+        "w": "archerfish",
+        "m": "아처피시, 물총고기 (물을 쏘아 먹이를 잡는 물고기)"
+      },
+      {
+        "w": "jet",
+        "m": "물줄기, (물을) 세차게 쏘다"
+      },
+      {
+        "w": "refraction",
+        "m": "굴절 (빛이 물과 공기 경계에서 꺾이는 것)"
+      },
+      {
+        "w": "trajectory",
+        "m": "궤적 (날아가는 길)"
+      },
+      {
+        "w": "brackish",
+        "m": "기수의 (민물과 바닷물이 섞인)"
+      }
+    ]
+  },
+  {
+    "id": "20261217-teded-electric-eel",
+    "date": "2026-12-17",
+    "type": "video",
+    "habitat": "fresh",
+    "titleEn": "How do fish make electricity? — Eleanor Nelsen (TED-Ed)",
+    "titleKo": "전기뱀장어는 어떻게 860V를 만들까 — 전기세포의 원리",
+    "desc": "전기세포(electrocyte)를 건전지처럼 직렬로 쌓아 전압을 만드는 몸 구조와, 약한 전기로 주변을 '전기 지도'처럼 읽는 전기수용 감각을 애니메이션으로 설명합니다.",
+    "meta": "영상 · TED-Ed 애니메이션 · 중상급",
+    "url": "https://www.youtube.com/watch?v=z0M7_HPSi14",
+    "vocab": [
+      {
+        "w": "electrocyte",
+        "m": "전기세포 (전기를 만드는 세포)"
+      },
+      {
+        "w": "voltage",
+        "m": "전압"
+      },
+      {
+        "w": "discharge",
+        "m": "방전 (전기를 한꺼번에 내보내는 것)"
+      },
+      {
+        "w": "electroreception",
+        "m": "전기수용 감각 (전기장을 느끼는 능력)"
+      },
+      {
+        "w": "circuit",
+        "m": "회로"
+      }
+    ]
+  },
+  {
+    "id": "20261217-smithsonian-hagfish",
+    "date": "2026-12-17",
+    "type": "video",
+    "habitat": "ocean",
+    "titleEn": "The Hagfish Is the Slimy Sea Creature of Your Nightmares (Smithsonian Channel)",
+    "titleKo": "먹장어 — 턱도 뼈도 없이 점액으로 5억 년을 버틴 심해 청소부",
+    "desc": "턱과 척추가 없는 먹장어가 몸에서 단백질 섬유 점액을 뿜어 포식자의 아가미를 막는 방어법과, 죽은 고래 사체를 파고들어 먹는 심해 청소부의 역할을 보여 줍니다.",
+    "meta": "영상 · Smithsonian Channel · 중상급",
+    "url": "https://www.youtube.com/watch?v=_8FVpj0p-iU",
+    "vocab": [
+      {
+        "w": "hagfish",
+        "m": "먹장어 (점액을 내뿜는 턱 없는 심해어)"
+      },
+      {
+        "w": "jawless",
+        "m": "턱이 없는"
+      },
+      {
+        "w": "slime",
+        "m": "점액, 미끈거리는 액체"
+      },
+      {
+        "w": "scavenger",
+        "m": "청소부 동물 (죽은 사체를 먹는 생물)"
+      },
+      {
+        "w": "protein fiber",
+        "m": "단백질 섬유"
+      }
+    ]
+  },
+  {
+    "id": "20261217-teded-coelacanth",
+    "date": "2026-12-17",
+    "type": "video",
+    "habitat": "ocean",
+    "titleEn": "The coelacanth: A living fossil of a fish — Erin Eastwood (TED-Ed)",
+    "titleKo": "실러캔스 — 3억 6천만 년을 버틴 '살아 있는 화석'의 지느러미",
+    "desc": "1938년 남아프리카 어시장에 다시 나타난 실러캔스. 지느러미 속 뼈 배열이 우리 팔다리와 같은 구조라는 점에서, 물에서 땅으로 건너간 척추동물의 '다리'가 된 증거를 설명합니다.",
+    "meta": "영상 4분 · TED-Ed 애니메이션 · 중상급",
+    "url": "https://www.youtube.com/watch?v=ujKL1pUHDfo",
+    "vocab": [
+      {
+        "w": "coelacanth",
+        "m": "실러캔스 (3억 년 넘게 살아남은 심해어)"
+      },
+      {
+        "w": "living fossil",
+        "m": "살아 있는 화석"
+      },
+      {
+        "w": "lobe-finned fish",
+        "m": "육기어 (지느러미 속에 뼈가 있는 물고기)"
+      },
+      {
+        "w": "tetrapod",
+        "m": "사지동물 (네 발 달린 척추동물)"
+      },
+      {
+        "w": "specimen",
+        "m": "표본"
+      }
+    ]
+  },
+  {
+    "id": "20261217-bbc-sunfish",
+    "date": "2026-12-17",
+    "type": "video",
+    "habitat": "ocean",
+    "titleEn": "Rare Footage of Ocean Sunfish Getting Cleaned (BBC Earth)",
+    "titleKo": "개복치 — 2.5톤 몸을 깊은 바다와 수면 사이에서 관리하는 법",
+    "desc": "갈라파고스 수심 80m에서 처음 촬영된 개복치의 '청소' 장면. 몸에 사는 40여 종 기생충을 청소어에게 맡기고, 깊은 바다와 수면을 오가며 몸을 데우는 생활이 담겼습니다.",
+    "meta": "영상 3분 · BBC Earth 4K · 중급",
+    "url": "https://www.youtube.com/watch?v=A1WBilMrDIU",
+    "vocab": [
+      {
+        "w": "ocean sunfish",
+        "m": "개복치 (원반 모양의 가장 무거운 경골어)"
+      },
+      {
+        "w": "parasite",
+        "m": "기생충"
+      },
+      {
+        "w": "cleaner fish",
+        "m": "청소어 (다른 물고기의 기생충을 먹는 물고기)"
+      },
+      {
+        "w": "bony fish",
+        "m": "경골어 (뼈가 단단한 물고기)"
+      },
+      {
+        "w": "surface",
+        "m": "수면"
+      }
+    ]
+  },
+  {
+    "id": "20261217-bbc-flyingfish",
+    "date": "2026-12-17",
+    "type": "video",
+    "habitat": "ocean",
+    "titleEn": "Flying Fish Picked Off From Above And Below (The Hunt, BBC Earth)",
+    "titleKo": "날치 — 물 위 200m 활공, 그 위에도 아래에도 포식자가 있다",
+    "desc": "꼬리로 물을 차고 가슴지느러미를 활공 날개처럼 펴 수백 미터를 나는 날치. 하늘의 군함조와 물속의 만새기 사이에서 살아남아야 하는 먹이사슬의 긴장을 보여 주는 BBC 다큐 장면입니다.",
+    "meta": "영상 3분 · BBC The Hunt · 중급",
+    "url": "https://www.youtube.com/watch?v=bk7McNUjWgw",
+    "vocab": [
+      {
+        "w": "flying fish",
+        "m": "날치"
+      },
+      {
+        "w": "glide",
+        "m": "활공하다 (날갯짓 없이 미끄러지듯 날다)"
+      },
+      {
+        "w": "pectoral fin",
+        "m": "가슴지느러미"
+      },
+      {
+        "w": "frigatebird",
+        "m": "군함조 (바다 위를 날며 물고기를 낚아채는 새)"
+      },
+      {
+        "w": "predator",
+        "m": "포식자"
+      }
+    ]
+  },
+  {
+    "id": "20261217-article-snexplores-searobin",
+    "date": "2026-12-17",
+    "type": "article",
+    "habitat": "ocean",
+    "titleEn": "Some fish have legs that can taste prey underfoot (Science News Explores)",
+    "titleKo": "다리로 맛을 보는 물고기, 성대(sea robin)",
+    "desc": "다리처럼 생긴 지느러미 6개 끝에 혀처럼 맛을 느끼는 돌기(papillae)가 있어, 모래 속에 숨은 먹이를 '맛'으로 찾아냅니다. Current Biology에 실린 두 편의 논문을 풀어 쓴 기사.",
+    "meta": "기사 · Science News Explores · 논문 소개",
+    "url": "https://www.snexplores.org/article/sea-robin-fish-legs-taste-prey",
+    "vocab": [
+      {
+        "w": "sea robin",
+        "m": "성대 (다리처럼 생긴 지느러미로 걷는 물고기)"
+      },
+      {
+        "w": "papilla",
+        "m": "유두 돌기 (맛을 느끼는 작은 돌기)"
+      },
+      {
+        "w": "taste bud",
+        "m": "미뢰, 맛봉오리"
+      },
+      {
+        "w": "limb",
+        "m": "팔다리"
+      },
+      {
+        "w": "forage",
+        "m": "먹이를 찾아다니다"
+      }
+    ]
+  },
+  {
+    "id": "20261217-article-mbari-snailfish",
+    "date": "2026-12-17",
+    "type": "article",
+    "habitat": "ocean",
+    "titleEn": "MBARI's advanced underwater technology reveals a new species of deep-sea snailfish (MBARI)",
+    "titleKo": "수심 3,268m에서 처음 촬영된 신종 꼼치",
+    "desc": "MBARI 탐사 로봇이 캘리포니아 앞바다 3,268m에서 만난 분홍 꼼치가 신종(Careproctus colliculi)으로 확인되기까지. 젤리 같은 몸과 배의 빨판으로 극한의 심해에 적응한 꼼치과 이야기.",
+    "meta": "기사 · MBARI · 신종 논문 소개",
+    "url": "https://www.mbari.org/news/mbaris-advanced-underwater-technology-reveals-a-new-species-of-deep-sea-snailfish/",
+    "vocab": [
+      {
+        "w": "snailfish",
+        "m": "꼼치 (심해 바닥에 사는 젤리 같은 물고기)"
+      },
+      {
+        "w": "remotely operated vehicle",
+        "m": "무인 잠수정(ROV)"
+      },
+      {
+        "w": "abyssal",
+        "m": "심연의, 심해저의"
+      },
+      {
+        "w": "micro-CT",
+        "m": "미세 컴퓨터 단층촬영"
+      },
+      {
+        "w": "species description",
+        "m": "신종 기재 (새 종을 학술적으로 처음 기록하는 일)"
+      }
+    ]
+  },
+  {
+    "id": "20261217-article-snexplores-piranha",
+    "date": "2026-12-17",
+    "type": "article",
+    "habitat": "fresh",
+    "titleEn": "Piranhas and plant-eating kin replace half their teeth at once (Science News Explores)",
+    "titleKo": "피라냐는 이빨 절반을 한꺼번에 갈아 버린다",
+    "desc": "아마존 피라냐와 초식 사촌 '파쿠'가 입 한쪽 이빨을 통째로 교체하는 독특한 방식. 40종의 표본을 CT로 찍어 톱니처럼 맞물린 이빨 구조를 밝힌 연구를 소개합니다.",
+    "meta": "기사 · Science News Explores · 논문 소개",
+    "url": "https://www.snexplores.org/article/piranhas-and-plant-eating-kin-replace-half-their-teeth-once",
+    "vocab": [
+      {
+        "w": "piranha",
+        "m": "피라냐"
+      },
+      {
+        "w": "pacu",
+        "m": "파쿠 (피라냐와 사촌인 초식 물고기)"
+      },
+      {
+        "w": "replace",
+        "m": "교체하다, 갈아 끼우다"
+      },
+      {
+        "w": "CT scan",
+        "m": "CT 촬영 (몸속을 3D로 보는 검사)"
+      },
+      {
+        "w": "interlock",
+        "m": "서로 맞물리다"
+      }
+    ]
+  },
+  {
     "id": "20261217-bizarre-ultrablack",
     "date": "2026-12-17",
     "type": "video",
