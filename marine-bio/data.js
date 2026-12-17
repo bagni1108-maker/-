@@ -225,7 +225,7 @@ window.ITEMS = [
     titleEn: "You Won't Believe What Seahorse Dads Can Do! (Wild Kratts)",
     titleKo: "아기 해마를 낳는 건 아빠? — 크랫 형제의 해마 탐험",
     desc: "실제 동물학자 크랫 형제의 모험 애니메이션. 수컷 해마가 알을 품어 새끼를 낳는 신기한 생태를 짧고 쉬운 영어로 보여 줍니다.",
-    meta: "만화 영상 1분 45초 · 초등 영어 듣기 · 쉬움",
+    meta: "만화 영상 1분 43초 · 초등 영어 듣기 · 쉬움",
     url: "https://www.youtube.com/watch?v=7HPpllFSqTA",
     vocab: [
       { w: "creature", m: "생물, 생명체" },
