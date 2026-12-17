@@ -1,28 +1,17 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>sandbox test</title>
-<style>
-body{font-family:sans-serif;margin:0;background:#111;color:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
-.cell{border:2px solid #0af}
-.lbl{font-size:12px;padding:4px}
+<style>body{font-family:sans-serif;margin:0;background:#111;color:#fff}
+#r{padding:10px;max-width:900px;margin:0 auto}
 iframe{width:100%;aspect-ratio:16/9;border:0;background:#000;display:block}
-</style></head><body>
-<div class="row" id="r"></div>
+.lbl{font-size:13px;padding:6px}</style></head><body>
+<div id="r"></div>
 <script>
-const V="https://www.youtube-nocookie.com/embed/7HPpllFSqTA?rel=0&modestbranding=1&playsinline=1&hl=en";
-const cases=[
- ["A no sandbox", null],
- ["B scripts+same-origin", "allow-scripts allow-same-origin"],
- ["C +presentation+forms", "allow-scripts allow-same-origin allow-presentation allow-forms"],
- ["D +popups", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"],
- ["E no same-origin", "allow-scripts allow-presentation"],
- ["F autoplay only", "allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"]
-];
+const p=new URLSearchParams(location.search);
+const v=p.get('v')||'A';
+const V="https://www.youtube-nocookie.com/embed/7HPpllFSqTA?rel=0&modestbranding=1&playsinline=1&autoplay=1&hl=en";
+const map={A:null,B:"allow-scripts allow-same-origin",C:"allow-scripts allow-same-origin allow-presentation allow-forms",D:"allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"};
 const r=document.getElementById('r');
-cases.forEach(([name,sb])=>{
-  const d=document.createElement('div');d.className='cell';
-  const l=document.createElement('div');l.className='lbl';l.textContent=name;d.appendChild(l);
-  const f=document.createElement('iframe');f.src=V;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.setAttribute('allowfullscreen','');
-  if(sb)f.setAttribute('sandbox',sb);
-  d.appendChild(f);r.appendChild(d);
-});
+const l=document.createElement('div');l.className='lbl';l.textContent='variant '+v+' :: '+(map[v]||'no sandbox');r.appendChild(l);
+const f=document.createElement('iframe');f.src=V;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.setAttribute('allowfullscreen','');
+if(map[v])f.setAttribute('sandbox',map[v]);
+r.appendChild(f);
 </script></body></html>
