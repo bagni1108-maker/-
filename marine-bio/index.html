@@ -880,8 +880,6 @@ function openPlayer(item) {
   iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
   iframe.setAttribute("allowfullscreen", "");
   iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-  /* 팝업·최상위 이동을 막아, 플레이어 안의 유튜브 링크를 눌러도 외부로 나가지 않게 한다 */
-  iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-forms");
   frame.appendChild(iframe);
   sheetBody.appendChild(frame);
 
