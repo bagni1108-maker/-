@@ -1039,6 +1039,7 @@ function readBlock(item) {
   play.type = "button";
   play.dataset.pkey = key;
   play.dataset.on = "⏹ 멈춤";
+  play.style.alignSelf = "flex-start";
   play.onclick = () => playRead(item.id);
   frag.appendChild(play);
   return frag;
