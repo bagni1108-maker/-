@@ -1,4 +1,4 @@
-# 우리집 공부방 — 홈 화면 아이콘 생성 (192 / 512 / maskable 512 / apple-touch 180)
+# 천재들의 놀이터 — 홈 화면 아이콘 생성 (192 / 512 / maskable 512 / apple-touch 180)
 from PIL import Image, ImageDraw, ImageFont
 
 SKY_TOP = (168, 221, 246)     # 맑은 하늘
@@ -28,7 +28,7 @@ def font(size):
 
 def make(size, scale=1.0, label=True, dy=0.0):
     """scale: 내용 크기 비율 (maskable 은 안전 영역 안으로 줄임)
-       label: 아래 '공부방' 띠를 그릴지 (maskable 은 잘릴 수 있어 끔)
+       label: 아래 '천재들의 놀이터' 이름 띠를 그릴지 (maskable 은 잘릴 수 있어 끔)
        dy: 집 전체를 위아래로 옮기는 비율"""
     img = Image.new("RGB", (size, size), SKY_TOP)
     d = ImageDraw.Draw(img)
@@ -101,7 +101,7 @@ def make(size, scale=1.0, label=True, dy=0.0):
         fill=STAR,
     )
 
-    # 아래 '공부방' 글자 띠
+    # 아래 '천재들의 놀이터' 글자 띠
     if not label:
         return img
 
@@ -114,10 +114,18 @@ def make(size, scale=1.0, label=True, dy=0.0):
             radius=max(4, int(band_h * 0.42)),
             fill=(255, 255, 255),
         )
-        f = font(int(band_h * 0.60))
-        text = "공부방"
+        text = "천재들의 놀이터"
+        max_w = (size - band_pad * 2) - int(size * 0.05)
+        fs = int(band_h * 0.60)
+        f = font(fs)
         tb = d.textbbox((0, 0), text, font=f)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]
+        # 긴 이름이 띠 밖으로 넘치지 않게 글자 크기를 줄여 맞춤
+        while tw > max_w and fs > 8:
+            fs -= 1
+            f = font(fs)
+            tb = d.textbbox((0, 0), text, font=f)
+            tw, th = tb[2] - tb[0], tb[3] - tb[1]
         tx = (size - tw) // 2 - tb[0]
         ty = band_top + (band_h - th) // 2 - tb[1]
         d.text((tx, ty), text, font=f, fill=INK)
