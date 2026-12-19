@@ -206,6 +206,18 @@
     border-color: var(--done);
     color: var(--done);
   }
+  .slot-btn {
+    line-height: 1.25;
+  }
+  .check-date {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-top: 2px;
+    opacity: 0.85;
+    white-space: nowrap;
+  }
   .study-foot {
     display: flex;
     justify-content: space-between;
@@ -374,6 +386,9 @@
     color: var(--done);
     font-weight: 700;
   }
+  .step-btn {
+    line-height: 1.2;
+  }
   .routine-list {
     display: flex;
     flex-direction: column;
@@ -397,6 +412,10 @@
     background: var(--done-soft);
     border-color: var(--done);
     color: var(--done);
+  }
+  .routine-text {
+    min-width: 0;
+    text-align: left;
   }
   .routine-time {
     flex: 0 0 auto;
@@ -446,8 +465,10 @@
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
+  .log-form #logRange { grid-column: 1 / -1; }
   @media (min-width: 640px) {
-    .log-form { grid-template-columns: 88px 1.3fr 0.9fr 0.9fr; }
+    .log-form { grid-template-columns: 112px 82px 1.3fr 0.9fr 0.9fr; }
+    .log-form #logRange { grid-column: auto; }
   }
   .log-form .full-span {
     grid-column: 1 / -1;
@@ -484,6 +505,12 @@
     color: var(--ink);
     font-family: inherit;
     font-size: 0.86rem;
+  }
+  .log-form input[type="date"] {
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    .log-form input[type="date"] { color-scheme: dark; }
   }
   .log-list {
     display: flex;
@@ -635,6 +662,7 @@
       <div style="font-size:0.9rem;font-weight:700;margin-bottom:6px;">⏱️ 범위 · 시간 · 점수 · 메타인지 기록</div>
       <p style="margin:0 0 10px;font-size:0.8rem;color:var(--muted);">범위, 걸린 시간, 문제집 점수와 내가 진짜 아는 정도(완전학습)를 스스로 체크해요.</p>
       <div class="log-form">
+        <input type="date" id="logDate" aria-label="공부한 날짜">
         <select id="logSubject">
           <option value="수학">수학</option>
           <option value="영어">영어</option>
@@ -793,6 +821,34 @@ let activeMain = sessionStorage.getItem('main_tab') || 'math';
 let activePeriod = sessionStorage.getItem('math_active_period') || 'p1';
 let studyMode = localStorage.getItem('study_mode') || 'break';
 
+function todayMD() {
+  const d = new Date();
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+function todayISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function isoToMD(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  return m ? `${Number(m[2])}/${Number(m[3])}` : todayMD();
+}
+// 체크 저장값: '1'(날짜 없는 예전 값) 또는 '1|12/19'
+function readCheck(key) {
+  const v = localStorage.getItem(key);
+  if (!v) return { checked: false, date: '' };
+  if (v === '1') return { checked: true, date: '' };
+  const bar = v.indexOf('|');
+  if (bar >= 0) return { checked: true, date: v.slice(bar + 1) };
+  return { checked: true, date: v };
+}
+function saveCheck(key) {
+  localStorage.setItem(key, '1|' + todayMD());
+}
+function checkDateHtml(date) {
+  return date ? `<span class="check-date">${escHtml(date)}</span>` : '';
+}
+
 function getModeSpec() {
   if (studyMode === 'term') {
     return {
@@ -818,15 +874,16 @@ function renderStudyTracker() {
   let checkedCount = 0;
   spec.slots.forEach((label, i) => {
     const key = `wk_slot_${i}`;
-    const isChecked = localStorage.getItem(key) === '1';
-    if (isChecked) checkedCount++;
+    const st = readCheck(key);
+    if (st.checked) checkedCount++;
     const btn = document.createElement('button');
-    btn.className = 'slot-btn' + (isChecked ? ' checked' : '');
-    btn.textContent = (isChecked ? '✓ ' : '') + label;
+    btn.className = 'slot-btn' + (st.checked ? ' checked' : '');
+    btn.innerHTML = (st.checked ? '✓ ' : '') + escHtml(label) + checkDateHtml(st.date);
     btn.onclick = () => {
-      if (localStorage.getItem(key) === '1') localStorage.removeItem(key);
-      else localStorage.setItem(key, '1');
+      if (readCheck(key).checked) localStorage.removeItem(key);
+      else saveCheck(key);
       renderStudyTracker();
+      updatePrintLink();
     };
     row.appendChild(btn);
   });
@@ -851,7 +908,7 @@ document.getElementById('nextWeekBtn').onclick = () => {
   let weekHours = 0;
   for (let i = 0; i < 5; i++) {
     const key = `wk_slot_${i}`;
-    if (i < spec.slots.length && localStorage.getItem(key) === '1') weekHours += spec.perHours;
+    if (i < spec.slots.length && readCheck(key).checked) weekHours += spec.perHours;
     localStorage.removeItem(key);
   }
   const prev = Number(localStorage.getItem('total_hours_logged') || '0');
@@ -908,8 +965,8 @@ document.getElementById('addLogBtn').onclick = () => {
   const evalText = document.getElementById('logEval').value.trim();
   if (!range && !dur && !score && !evalText) return;
   const id = String(Date.now());
-  const d = new Date();
-  const dateStr = `${d.getMonth() + 1}/${d.getDate()}`;
+  const iso = document.getElementById('logDate').value;
+  const dateStr = iso ? isoToMD(iso) : todayMD();
   const entry = {
     id, date: dateStr, subj,
     range: range || '-',
@@ -926,6 +983,7 @@ document.getElementById('addLogBtn').onclick = () => {
   document.getElementById('logDuration').value = '';
   document.getElementById('logScore').value = '';
   document.getElementById('logEval').value = '';
+  document.getElementById('logDate').value = todayISO();
   render();
 };
 
@@ -935,7 +993,11 @@ function buildPrintHtml() {
   const logs = getLogs();
 
   const unitRows = period.units.map(u => {
-    const marks = STEPS.map((_, idx) => localStorage.getItem(`s_${u.id}_${idx}`) === '1' ? '☑' : '☐');
+    const marks = STEPS.map((_, idx) => {
+      const st = readCheck(`s_${u.id}_${idx}`);
+      if (!st.checked) return '☐';
+      return '☑' + (st.date ? `<span class="dt">${escHtml(st.date)}</span>` : '');
+    });
     return `<tr>
       <td>${escHtml(u.week)}</td>
       <td><strong>${escHtml(u.name)}</strong><br><small>${escHtml(u.desc)}</small></td>
@@ -947,8 +1009,8 @@ function buildPrintHtml() {
   }).join('');
 
   const slotBoxes = spec.slots.map((label, i) => {
-    const done = localStorage.getItem(`wk_slot_${i}`) === '1';
-    return `<span class="slot">${done ? '☑' : '☐'} ${escHtml(label)} (${spec.perHours}h)</span>`;
+    const st = readCheck(`wk_slot_${i}`);
+    return `<span class="slot">${st.checked ? '☑' : '☐'} ${escHtml(label)} (${spec.perHours}h)${st.checked && st.date ? `<span class="dt">${escHtml(st.date)}</span>` : ''}</span>`;
   }).join('');
 
   const emptyCount = Math.max(8, 12 - logs.length);
@@ -977,6 +1039,8 @@ function buildPrintHtml() {
   .sub { font-size: 11.5px; color: #555; margin-bottom: 10px; }
   .slots { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; font-size: 11.5px; }
   .slot { border: 1px solid #333; padding: 4px 8px; border-radius: 6px; }
+  .dt { display: block; font-size: 9px; color: #555; font-weight: 500; line-height: 1.15; margin-top: 1px; }
+  .slot .dt { display: inline; margin: 0 0 0 4px; }
   h2 { font-size: 13.5px; margin: 12px 0 5px; border-left: 3px solid #111; padding-left: 7px; }
   table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 10px; }
   th, td { border: 1px solid #444; padding: 5px 6px; text-align: left; vertical-align: middle; }
@@ -1025,7 +1089,7 @@ function render() {
   PERIODS.forEach(p => p.units.forEach(u => {
     STEPS.forEach((_, idx) => {
       total++;
-      if (localStorage.getItem(`s_${u.id}_${idx}`) === '1') done++;
+      if (readCheck(`s_${u.id}_${idx}`).checked) done++;
     });
   }));
   const pct = total ? Math.round((done / total) * 100) : 0;
@@ -1061,7 +1125,8 @@ function render() {
   const grid = document.getElementById('unitsGrid');
   grid.innerHTML = '';
   period.units.forEach(u => {
-    const checkedArr = STEPS.map((_, idx) => localStorage.getItem(`s_${u.id}_${idx}`) === '1');
+    const stepStates = STEPS.map((_, idx) => readCheck(`s_${u.id}_${idx}`));
+    const checkedArr = stepStates.map(s => s.checked);
     const allDone = checkedArr.every(Boolean);
     const card = document.createElement('div');
     card.className = 'unit-card' + (allDone ? ' all-done' : '');
@@ -1077,13 +1142,14 @@ function render() {
     const stepsDiv = document.createElement('div');
     stepsDiv.className = 'steps';
     STEPS.forEach((label, idx) => {
+      const st = stepStates[idx];
       const b = document.createElement('button');
-      b.className = 'step-btn' + (checkedArr[idx] ? ' checked' : '');
-      b.textContent = (checkedArr[idx] ? '✓ ' : '') + label;
+      b.className = 'step-btn' + (st.checked ? ' checked' : '');
+      b.innerHTML = (st.checked ? '✓ ' : '') + label + checkDateHtml(st.date);
       b.onclick = () => {
         const key = `s_${u.id}_${idx}`;
-        if (localStorage.getItem(key) === '1') localStorage.removeItem(key);
-        else localStorage.setItem(key, '1');
+        if (readCheck(key).checked) localStorage.removeItem(key);
+        else saveCheck(key);
         render();
       };
       stepsDiv.appendChild(b);
@@ -1115,13 +1181,13 @@ function render() {
     const list = document.createElement('div');
     list.className = 'routine-list';
     sec.items.forEach(it => {
-      const isChecked = localStorage.getItem(it.id) === '1';
+      const st = readCheck(it.id);
       const btn = document.createElement('button');
-      btn.className = 'routine-item' + (isChecked ? ' checked' : '');
-      btn.innerHTML = `<span>${isChecked ? '✓ ' : ''}${it.text}</span><span class="routine-time">${it.time}</span>`;
+      btn.className = 'routine-item' + (st.checked ? ' checked' : '');
+      btn.innerHTML = `<span class="routine-text">${st.checked ? '✓ ' : ''}${escHtml(it.text)}${checkDateHtml(st.date)}</span><span class="routine-time">${escHtml(it.time)}</span>`;
       btn.onclick = () => {
-        if (localStorage.getItem(it.id) === '1') localStorage.removeItem(it.id);
-        else localStorage.setItem(it.id, '1');
+        if (readCheck(it.id).checked) localStorage.removeItem(it.id);
+        else saveCheck(it.id);
         render();
       };
       list.appendChild(btn);
@@ -1215,6 +1281,7 @@ resetBtn.onclick = () => {
   updateTimerText();
 };
 
+document.getElementById('logDate').value = todayISO();
 render();
 </script>
 </body>
