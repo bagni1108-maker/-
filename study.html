@@ -543,10 +543,28 @@
     border-radius: 10px;
     cursor: pointer;
   }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 12px;
+    padding: 7px 13px;
+    min-height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .back-link:active { background: var(--pill-bg); }
+  @media print { .no-print { display: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="back-link no-print" href="./yegang/">← 예강 공부방</a>
   <header>
     <div class="title-box">
       <h1>📚 중등 혼공 진도 · 공부량 체크</h1>
@@ -913,8 +931,7 @@ document.getElementById('addLogBtn').onclick = () => {
 
 function buildPrintHtml() {
   const period = PERIODS.find(p => p.id === activePeriod) || PERIODS[0];
-  const mode = localStorage.getItem('study_mode') || 'break';
-  const spec = STUDY_MODES[mode] || STUDY_MODES.break;
+  const spec = getModeSpec();
   const logs = getLogs();
 
   const unitRows = period.units.map(u => {
@@ -1113,9 +1130,6 @@ function render() {
     ekGrid.appendChild(card);
   });
 
-  updatePrintLink();
-}
-
   const ekMemo = document.getElementById('ekMemo');
   ekMemo.value = localStorage.getItem('memo_ek') || '';
   ekMemo.oninput = () => {
@@ -1149,6 +1163,8 @@ function render() {
       logList.appendChild(row);
     });
   }
+
+  updatePrintLink();
 }
 
 let secLeft = 50 * 60;
