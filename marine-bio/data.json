@@ -1,5 +1,141 @@
 [
   {
+    "id": "20261219-mbari-bestof2026",
+    "date": "2026-12-19",
+    "type": "video",
+    "habitat": "ocean",
+    "titleEn": "The best of the deep sea in 2026: MBARI's favorite moments in 4K",
+    "titleKo": "2026년 MBARI가 만난 심해 — 4K 카메라에 담긴 한 해의 기록",
+    "desc": "몬터레이만 수족관연구소(MBARI)가 2026년 무인 잠수정 '닥 리케츠'와 '벤타나'로 촬영한 심해 장면을 2분 52초로 추린 연말 하이라이트. 수심 350m에서 만난 대형 오징어부터 3,277m의 큰지느러미오징어(Pacific bigfin squid)까지, 투명한 머리의 배럴아이·흡혈오징어·우산문어·해파리 등 30여 종이 잇달아 등장합니다.",
+    "meta": "영상 2분 52초 · MBARI 4K 심해 하이라이트 · 중상급",
+    "url": "https://www.youtube.com/watch?v=AK909MFFrY8",
+    "vocab": [
+      {
+        "w": "twilight zone",
+        "m": "박명층 (빛이 어스름하게 남은 수심 200~1,000m)"
+      },
+      {
+        "w": "seafloor",
+        "m": "해저, 바다 밑바닥"
+      },
+      {
+        "w": "submersible",
+        "m": "잠수정 (물속으로 내려가는 탐사 장비)"
+      },
+      {
+        "w": "vampire squid",
+        "m": "흡혈오징어 (심해의 검붉은 오징어)"
+      },
+      {
+        "w": "flapjack octopus",
+        "m": "우산문어 (납작한 우산 모양의 심해 문어)"
+      }
+    ],
+    "enRead": "Every year MBARI sends its robot submarines into the deep ocean, and this short film gathers the best moments from twenty twenty-six. The cameras travel from the twilight zone, where a little sunlight still reaches, down to the deep seafloor. A giant clubhook squid glides past at three hundred and fifty metres, and a barreleye fish with a see-through head appears almost six hundred metres down. Farther down still, a vampire squid drifts in water with almost no oxygen, and a flapjack octopus with ear-like fins hovers above the bottom. Each dive adds one more piece to our picture of the largest living space on Earth."
+  },
+  {
+    "id": "20261219-animalogic-sharks-lakes",
+    "date": "2026-12-19",
+    "type": "video",
+    "habitat": "fresh",
+    "titleEn": "How Do Sharks Jump Into Lakes (Animalogic)",
+    "titleKo": "상어가 골프장 호수에 산다? — 민물로 들어온 바닷물고기들",
+    "desc": "호주 브리즈번 골프장 연못에서 17년을 버틴 황소상어 무리에서 출발해, 바닷물고기가 어떻게 민물에 적응하는지(직장샘의 염분 조절), 홍수와 가뭄으로 고립된 호수의 물고기들, 미국 네바다의 작은 동굴에만 사는 데블스홀 송사리를 17분 동안 살펴봅니다.",
+    "meta": "영상 17분 · Animalogic · 중상급",
+    "url": "https://www.youtube.com/watch?v=umZ8NbGDhG8",
+    "vocab": [
+      {
+        "w": "bull shark",
+        "m": "황소상어 (강과 바다를 오가는 상어)"
+      },
+      {
+        "w": "rectal gland",
+        "m": "직장샘 (염분을 내보내거나 닫아 체내 염도를 맞추는 기관)"
+      },
+      {
+        "w": "freshwater",
+        "m": "민물, 담수"
+      },
+      {
+        "w": "osmotic shock",
+        "m": "삼투 충격 (바닷물고기가 민물에서 세포에 물이 너무 많이 차는 현상)"
+      },
+      {
+        "w": "pupfish",
+        "m": "송사리류 (사막 호수에 사는 작은 물고기)"
+      }
+    ],
+    "enRead": "Most sharks can only live in salty ocean water, but the bull shark is different. In the late nineteen nineties, a flood carried a few of them into a lake on a golf course near Brisbane, Australia, and they stayed for seventeen years. The secret is a small organ called the rectal gland, which removes extra salt in the ocean and shuts down in fresh water so the shark does not swell up. Other fish end up in lakes because rivers change course or floods carry them away. In Nevada, a tiny pupfish still lives in a single water-filled cave called Devils Hole, one of the smallest homes of any fish in the world."
+  },
+  {
+    "id": "20261219-article-snexplores-beaverdams",
+    "date": "2026-12-19",
+    "type": "article",
+    "habitat": "fresh",
+    "titleEn": "Human-built 'beaver' dams help save struggling streams (Science News Explores)",
+    "titleKo": "사람이 지은 '비버 댐'이 마른 개울을 살린다 — 스틸헤드 송어가 돌아온 이유",
+    "desc": "비버 댐을 본떠 말뚝과 버드나무 가지로 만든 '비버 댐 아날로그(BDA)'. 오리건 브리지크릭에서 비버가 돌아와 댐을 완성하고 어린 스틸헤드 송어가 넓어진 얕은 물에 돌아온 이야기, 수질 정화·탄소 저장 효과까지 20년 연구를 정리한 기사입니다.",
+    "meta": "기사 · Science News Explores · 2026-04-09",
+    "url": "https://www.snexplores.org/article/human-beaver-dams-healthy-streams",
+    "vocab": [
+      {
+        "w": "beaver",
+        "m": "비버 (나무를 갉아 댐을 짓는 설치류)"
+      },
+      {
+        "w": "dam",
+        "m": "댐, 보 (물을 막아 고인 물을 만드는 구조물)"
+      },
+      {
+        "w": "steelhead trout",
+        "m": "스틸헤드 송어 (바다와 강을 오가는 송어)"
+      },
+      {
+        "w": "sediment",
+        "m": "퇴적물 (물에 실려 내려와 바닥에 쌓이는 모래와 흙)"
+      },
+      {
+        "w": "erosion",
+        "m": "침식 (흙이나 바위가 물·바람에 깎여 나가는 것)"
+      }
+    ],
+    "enRead": "Beavers are nature's engineers: they build dams that slow streams and turn narrow, fast water into wide, cool pools. By nineteen hundred, fur trapping had left only about one hundred thousand beavers in North America, and many streams cut deep channels and dried out. Scientists now build fake dams called beaver dam analogs by hammering wooden posts into a stream and weaving willow branches between them. The goal is to slow the water enough for beavers to move back in and finish the job. On Bridge Creek in Oregon, the first barrier worked so well that young steelhead trout came back to feed in the flooded shallows. New research also shows beaver ponds can store carbon and filter out germs that make people sick."
+  },
+  {
+    "id": "20261219-article-snexplores-antarcticnests",
+    "date": "2026-12-19",
+    "type": "article",
+    "habitat": "ocean",
+    "titleEn": "Some Antarctic fish arrange their nests into odd shapes (Science News Explores)",
+    "titleKo": "남극 바다 밑 둥지 미술관 — 알을 지키려고 원과 U자로 배치한 물고기들",
+    "desc": "남극 웨들해 해저 350m에서 발견된 노랑지느러미암치(yellowfin rockcod) 둥지 1,000여 개. 클러스터·초승달·U자·직선·타원 다섯 가지 모양으로 둥지를 배치해 알을 포식자에게서 지키는 방식과, 이 바다를 지켜야 하는 이유를 다룹니다.",
+    "meta": "기사 · Science News Explores · 2026-01-13",
+    "url": "https://www.snexplores.org/article/antarctic-fish-arrange-nests",
+    "vocab": [
+      {
+        "w": "Antarctic",
+        "m": "남극의"
+      },
+      {
+        "w": "nest",
+        "m": "둥지 (알을 낳고 지키는 자리)"
+      },
+      {
+        "w": "cluster",
+        "m": "무리, 다발 (여러 개가 뭉쳐 있는 모양)"
+      },
+      {
+        "w": "crescent",
+        "m": "초승달 모양"
+      },
+      {
+        "w": "decoy",
+        "m": "미끼, 유인물 (포식자를 속이려고 만든 가짜 둥지)"
+      }
+    ],
+    "enRead": "Scientists dropped an underwater robot into the Weddell Sea near Antarctica to film the seafloor more than three hundred and fifty metres down. The videos showed neat bowl-shaped nests dug into the soft mud by yellowfin rockcod, a small fish that lives in icy water. More than one thousand nests were arranged in five repeating patterns: clusters, crescents, U shapes, lines and ovals, with only a few alone. The fish may group their nests to protect eggs from predators, or a single pair may build extra nests as decoys. Almost four years ago, researchers found a colony of icefish nesting across ninety-two square miles of this same seafloor. Scientists say the research gives one more reason to protect this cold ocean before mining or fishing reaches it."
+  },
+  {
     "id": "20261217-deeplook-seahorse",
     "date": "2026-12-17",
     "type": "video",

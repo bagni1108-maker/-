@@ -844,7 +844,7 @@
 
   <nav class="viewtabs" id="viewTabs" aria-label="보기 전환">
     <button class="vt active" type="button" data-view="archive">📚 아카이브 <span class="vt-n" id="tabArchiveN">22</span></button>
-    <button class="vt" type="button" data-view="guide">🐟 어종 도감 <span class="vt-n" id="tabGuideN">26</span></button>
+    <button class="vt" type="button" data-view="guide">🐟 어종 도감 <span class="vt-n" id="tabGuideN">30</span></button>
   </nav>
 
   <div id="archiveView">
@@ -874,16 +874,16 @@
   <section id="guideView" class="hidden" aria-label="어종 도감">
     <div class="guide-head">
       <h2 class="guide-title">🐟 어종 도감 · 이름과 특징 한눈에</h2>
-      <span class="guide-count" id="guideCount">26 / 26종</span>
+      <span class="guide-count" id="guideCount">30 / 30종</span>
     </div>
     <div class="guide-bar">
       <input class="guide-search" id="guideSearch" type="search" placeholder="🔍 어종 이름·영문명·학명 검색" autocomplete="off" enterkeyhint="search">
       <div class="chip-row" id="guideHabRow">
-        <button class="chip active" type="button" data-ghab="all">전체 26</button>
-        <button class="chip" type="button" data-ghab="ocean">🌊 해양 10</button>
+        <button class="chip active" type="button" data-ghab="all">전체 30</button>
+        <button class="chip" type="button" data-ghab="ocean">🌊 해양 11</button>
         <button class="chip" type="button" data-ghab="deep">🌑 심해 6</button>
-        <button class="chip" type="button" data-ghab="fresh">🏞️ 민물 8</button>
-        <button class="chip" type="button" data-ghab="brackish">🌊🏞️ 기수 2</button>
+        <button class="chip" type="button" data-ghab="fresh">🏞️ 민물 10</button>
+        <button class="chip" type="button" data-ghab="brackish">🌊🏞️ 기수 3</button>
       </div>
     </div>
     <div class="guide-list" id="guideList"></div>
@@ -1338,8 +1338,8 @@ async function loadItems() {
     document.getElementById("statText").textContent = "0 / 0 완료";
   }
 }
-const MB_WORDS = {"CT scan":[0.0,2.064],"abyssal":[2.514,4.386],"activate":[4.836,6.708],"adaptation":[7.158,9.126],"amphibious":[9.576,11.448],"anglerfish":[11.898,13.77],"aquarium":[14.22,16.092],"archerfish":[16.542,18.414],"biodiversity":[18.864,20.952],"bioluminescence":[21.402,23.514],"bony fish":[23.964,25.884],"brackish":[26.334,28.206],"brackish water":[28.656,30.648],"brood pouch":[31.098,32.97],"buoyancy":[33.42,35.292],"bycatch":[35.742,37.614],"camouflage":[38.064,40.008],"category":[40.458,42.33],"circuit":[42.78,44.652],"cladistics":[45.102,46.974],"cleaner fish":[47.424,49.32],"coelacanth":[49.77,51.642],"cold-water fish":[52.092,54.204],"conservation":[54.654,56.622],"countershading":[57.072,59.04],"creature":[59.49,61.362],"critically endangered":[61.812,63.996],"decline":[64.446,66.318],"discharge":[66.768,68.64],"ecosystem":[69.09,70.986],"electrocyte":[71.436,73.404],"electroreception":[73.854,76.062],"evolution":[76.512,78.384],"expedition":[78.834,80.754],"fearless":[81.204,83.076],"fin":[83.526,85.398],"flying fish":[85.848,87.888],"food chain":[88.338,90.234],"forage":[90.684,92.556],"freshwater":[93.006,94.878],"frigatebird":[95.328,97.2],"giant catfish":[97.65,99.762],"gill":[100.212,102.084],"glide":[102.534,104.406],"gorgonian":[104.856,106.728],"habitat":[107.178,109.05],"hagfish":[109.5,111.372],"hydrothermal vent":[111.822,113.886],"ichthyologist":[114.336,116.424],"inland fishery":[116.874,118.938],"interlock":[119.388,121.26],"jawless":[121.71,123.582],"jet":[124.032,125.904],"juvenile":[126.354,128.226],"limb":[128.676,130.548],"living fossil":[130.998,132.966],"lobe-finned fish":[133.416,135.576],"marine biologist":[136.026,138.33],"melanosome":[138.78,140.676],"micro-CT":[141.126,143.238],"midnight zone":[143.688,145.68],"migrate":[146.13,148.002],"mudflat":[148.452,150.324],"mudskipper":[150.774,152.766],"nutrient":[153.216,155.088],"ocean sunfish":[155.538,157.65],"oxygen":[158.1,159.972],"pacu":[160.422,162.294],"papilla":[162.744,164.616],"parasite":[165.066,166.938],"pectoral fin":[167.388,169.284],"piranha":[169.734,171.606],"polyp":[172.056,173.928],"predator":[174.378,176.25],"prey":[176.7,178.572],"protein fiber":[179.022,181.062],"reflectance":[181.512,183.456],"refraction":[183.906,185.778],"remotely operated vehicle":[186.228,188.94],"replace":[189.39,191.262],"rescue":[191.712,193.584],"roe":[194.034,195.906],"scavenger":[196.356,198.276],"school of fish":[198.726,200.766],"scuba diving":[201.216,203.232],"sea robin":[203.682,205.554],"seahorse":[206.004,207.876],"slime":[208.326,210.198],"snailfish":[210.648,212.616],"spawn":[213.066,214.938],"species description":[215.388,217.668],"species richness":[218.118,220.398],"specimen":[220.848,222.72],"stratification":[223.17,225.282],"surface":[225.732,227.604],"swim bladder":[228.054,229.95],"tag and release":[230.4,232.44],"taste bud":[232.89,234.762],"taxonomy":[235.212,237.084],"tetrapod":[237.534,239.406],"trajectory":[239.856,241.728],"transform":[242.178,244.05],"transparent":[244.5,246.444],"twilight zone":[246.894,248.838],"voltage":[249.288,251.16],"watershed":[251.61,253.482],"yellowfin tuna":[253.932,256.068]};
-const MB_SPECIES = {"Yellowfin tuna":[0.0,2.136],"Ocean sunfish":[2.586,4.698],"Flying fish":[5.148,7.188],"Giant manta ray":[7.638,9.822],"Sea robin":[10.272,12.144],"Clownfish":[12.594,14.466],"Great white shark":[14.916,17.076],"Giant oarfish":[17.526,19.614],"Pygmy seahorse":[20.064,22.176],"Seahorse":[22.626,24.498],"Deep-sea anglerfish":[24.948,27.228],"Barreleye":[27.678,29.55],"Hagfish":[30.0,31.872],"Coelacanth":[32.322,34.194],"Snailfish":[34.644,36.612],"Gulper eel":[37.062,38.958],"Alligator gar":[39.408,41.448],"Upside-down catfish":[41.898,44.346],"Electric eel":[44.796,46.74],"Piranha":[47.19,49.062],"Arapaima":[49.512,51.384],"Sturgeon":[51.834,53.706],"Pacific salmon":[54.156,56.196],"Mekong giant catfish":[56.646,59.238],"Mudskipper":[59.688,61.68],"Archerfish":[62.13,64.002]};
+const MB_WORDS = {"Antarctic":[0.0,1.896],"CT scan":[2.346,4.41],"abyssal":[4.86,6.732],"activate":[7.182,9.054],"adaptation":[9.504,11.472],"amphibious":[11.922,13.794],"anglerfish":[14.244,16.116],"aquarium":[16.566,18.438],"archerfish":[18.888,20.76],"beaver":[21.21,23.082],"biodiversity":[23.532,25.62],"bioluminescence":[26.07,28.182],"bony fish":[28.632,30.552],"brackish":[31.002,32.874],"brackish water":[33.324,35.316],"brood pouch":[35.766,37.638],"bull shark":[38.088,39.96],"buoyancy":[40.41,42.282],"bycatch":[42.732,44.604],"camouflage":[45.054,46.998],"category":[47.448,49.32],"circuit":[49.77,51.642],"cladistics":[52.092,53.964],"cleaner fish":[54.414,56.31],"cluster":[56.76,58.632],"coelacanth":[59.082,60.954],"cold-water fish":[61.404,63.516],"conservation":[63.966,65.934],"countershading":[66.384,68.352],"creature":[68.802,70.674],"crescent":[71.124,72.996],"critically endangered":[73.446,75.63],"dam":[76.08,77.952],"decline":[78.402,80.274],"decoy":[80.724,82.596],"discharge":[83.046,84.918],"ecosystem":[85.368,87.264],"electrocyte":[87.714,89.682],"electroreception":[90.132,92.34],"erosion":[92.79,94.662],"evolution":[95.112,96.984],"expedition":[97.434,99.354],"fearless":[99.804,101.676],"fin":[102.126,103.998],"flapjack octopus":[104.448,106.872],"flying fish":[107.322,109.362],"food chain":[109.812,111.708],"forage":[112.158,114.03],"freshwater":[114.48,116.352],"frigatebird":[116.802,118.674],"giant catfish":[119.124,121.236],"gill":[121.686,123.558],"glide":[124.008,125.88],"gorgonian":[126.33,128.202],"habitat":[128.652,130.524],"hagfish":[130.974,132.846],"hydrothermal vent":[133.296,135.36],"ichthyologist":[135.81,137.898],"inland fishery":[138.348,140.412],"interlock":[140.862,142.734],"jawless":[143.184,145.056],"jet":[145.506,147.378],"juvenile":[147.828,149.7],"limb":[150.15,152.022],"living fossil":[152.472,154.44],"lobe-finned fish":[154.89,157.05],"marine biologist":[157.5,159.804],"melanosome":[160.254,162.15],"micro-CT":[162.6,164.712],"midnight zone":[165.162,167.154],"migrate":[167.604,169.476],"mudflat":[169.926,171.798],"mudskipper":[172.248,174.24],"nest":[174.69,176.562],"nutrient":[177.012,178.884],"ocean sunfish":[179.334,181.446],"osmotic shock":[181.896,183.984],"oxygen":[184.434,186.306],"pacu":[186.756,188.628],"papilla":[189.078,190.95],"parasite":[191.4,193.272],"pectoral fin":[193.722,195.618],"piranha":[196.068,197.94],"polyp":[198.39,200.262],"predator":[200.712,202.584],"prey":[203.034,204.906],"protein fiber":[205.356,207.396],"pupfish":[207.846,209.718],"rectal gland":[210.168,212.16],"reflectance":[212.61,214.554],"refraction":[215.004,216.876],"remotely operated vehicle":[217.326,220.038],"replace":[220.488,222.36],"rescue":[222.81,224.682],"roe":[225.132,227.004],"scavenger":[227.454,229.374],"school of fish":[229.824,231.864],"scuba diving":[232.314,234.33],"sea robin":[234.78,236.652],"seafloor":[237.102,238.974],"seahorse":[239.424,241.296],"sediment":[241.746,243.618],"slime":[244.068,245.94],"snailfish":[246.39,248.358],"spawn":[248.808,250.68],"species description":[251.13,253.41],"species richness":[253.86,256.14],"specimen":[256.59,258.462],"steelhead trout":[258.912,261.048],"stratification":[261.498,263.61],"submersible":[264.06,265.956],"surface":[266.406,268.278],"swim bladder":[268.728,270.624],"tag and release":[271.074,273.114],"taste bud":[273.564,275.436],"taxonomy":[275.886,277.758],"tetrapod":[278.208,280.08],"trajectory":[280.53,282.402],"transform":[282.852,284.724],"transparent":[285.174,287.118],"twilight zone":[287.568,289.512],"vampire squid":[289.962,292.098],"voltage":[292.548,294.42],"watershed":[294.87,296.742],"yellowfin tuna":[297.192,299.328]};
+const MB_SPECIES = {"Yellowfin tuna":[0.0,2.136],"Ocean sunfish":[2.586,4.698],"Flying fish":[5.148,7.188],"Giant manta ray":[7.638,9.822],"Sea robin":[10.272,12.144],"Clownfish":[12.594,14.466],"Great white shark":[14.916,17.076],"Giant oarfish":[17.526,19.614],"Pygmy seahorse":[20.064,22.176],"Seahorse":[22.626,24.498],"Yellowfin rockcod":[24.948,27.228],"Deep-sea anglerfish":[27.678,29.958],"Barreleye":[30.408,32.28],"Hagfish":[32.73,34.602],"Coelacanth":[35.052,36.924],"Snailfish":[37.374,39.342],"Gulper eel":[39.792,41.688],"Alligator gar":[42.138,44.178],"Upside-down catfish":[44.628,47.076],"Electric eel":[47.526,49.47],"Piranha":[49.92,51.792],"Arapaima":[52.242,54.114],"Sturgeon":[54.564,56.436],"Pacific salmon":[56.886,58.926],"Mekong giant catfish":[59.376,61.968],"Steelhead trout":[62.418,64.554],"Devil's Hole pupfish":[65.004,67.356],"Mudskipper":[67.806,69.798],"Archerfish":[70.248,72.12],"Bull shark":[72.57,74.442]};
 /* ---------------- 🔊 음성: mp3 스프라이트 우선, 없으면 브라우저 내장 음성(TTS) ---------------- */
 const MB_NOTICE = "이 화면에서는 음성이 재생되지 않아요. 태블릿 웹판(공부방 화면)에서 바로 들을 수 있어요.";
 const mbAudio = document.createElement("audio");
@@ -1588,6 +1588,16 @@ const GUIDE = [
     "link": "20261217-wildkratts-ocean"
   },
   {
+    "ko": "노랑지느러미암치",
+    "en": "Yellowfin rockcod",
+    "latin": "Lindbergichthys nudifrons",
+    "hab": "ocean",
+    "size": "약 19cm",
+    "feat": "남극 웨들해 바다 밑에 접시처럼 오목한 둥지를 파는 냉수성 암치과 물고기",
+    "strat": "둥지를 클러스터·초승달·U자·타원으로 배치해 알을 지키고, 가짜 둥지로 포식자를 속임",
+    "link": "20261219-article-snexplores-antarcticnests"
+  },
+  {
     "ko": "심해 아귀",
     "en": "Deep-sea anglerfish",
     "latin": "Melanocetidae (과)",
@@ -1728,6 +1738,26 @@ const GUIDE = [
     "link": "20261217-article-natgeo-megafish"
   },
   {
+    "ko": "스틸헤드 송어",
+    "en": "Steelhead trout",
+    "latin": "Oncorhynchus mykiss",
+    "hab": "fresh",
+    "size": "60~90cm",
+    "feat": "무지개송어 가운데 바다까지 내려갔다 고향 개울로 돌아오는 무리",
+    "strat": "민물 개울에서 태어나 바다에서 자란 뒤, 비버 댐이 만든 차고 넓은 못에서 새끼 시절을 보냄",
+    "link": "20261219-article-snexplores-beaverdams"
+  },
+  {
+    "ko": "데블스홀 송사리",
+    "en": "Devil's Hole pupfish",
+    "latin": "Cyprinodon diabolis",
+    "hab": "fresh",
+    "size": "약 2.5cm",
+    "feat": "미국 네바다 사막의 물웅덩이 '데블스홀'에만 사는 작은 송사리류",
+    "strat": "빛이 드는 얕은 암반 선반에 알을 낳아, 지구에서 가장 좁은 서식지에서 살아남음",
+    "link": "20261219-animalogic-sharks-lakes"
+  },
+  {
     "ko": "말뚝망둥어",
     "en": "Mudskipper",
     "latin": "Periophthalmus (속)",
@@ -1746,6 +1776,16 @@ const GUIDE = [
     "feat": "입천장 홈으로 물줄기를 모아 발사",
     "strat": "물과 공기의 굴절을 학습으로 보정해 물 밖 곤충을 맞히고, 먹이 크기에 맞춰 물줄기 힘을 조절",
     "link": "20261217-deeplook-archerfish"
+  },
+  {
+    "ko": "황소상어",
+    "en": "Bull shark",
+    "latin": "Carcharhinus leucas",
+    "hab": "brackish",
+    "size": "최대 3.5m",
+    "feat": "바다와 민물을 오가는 상어, 직장샘으로 염분을 조절",
+    "strat": "새끼 때 민물 강에서 큰 상어를 피해 자라고, 직장샘으로 체내 염도를 바꿔 담수와 바닷물을 모두 견딤",
+    "link": "20261219-animalogic-sharks-lakes"
   }
 ];
 
