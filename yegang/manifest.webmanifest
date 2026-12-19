@@ -1,0 +1,20 @@
+{
+  "name": "예강 공부방",
+  "short_name": "예강 공부방",
+  "description": "예비중1 예강의 공부방 — 중등 혼공 진도·공부량 체크와 중등 수학 문제은행·오답노트",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/-/yegang/",
+  "scope": "/-/yegang/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F7F5EF",
+  "theme_color": "#F7F5EF",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

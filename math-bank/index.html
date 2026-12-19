@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수학 문제·오답장">
+<title>중등 수학 문제은행 · 오답노트</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --sub: #eef0f4;
+    --ink: #1a1f29;
+    --muted: #646d7a;
+    --line: #dfe3ea;
+    --accent: #2b4c7e;
+    --accent-soft: #e8eef7;
+    --ok: #1f7a4c;
+    --ok-soft: #e6f4ec;
+    --rev: #b45309;
+    --rev-soft: #fef3c7;
+    --wrong: #c0392b;
+    --wrong-soft: #fdecea;
+    --shadow: 0 2px 10px rgba(26, 31, 41, 0.05);
+    /* 판 깨기 게임 모드 토큰 */
+    --g-ink: #17143a;
+    --g-sub: #6a6690;
+    --g-card: #ffffff;
+    --g-card-2: #f3f1ff;
+    --g-line: #d9d4f5;
+    --g-violet: #5b46f5;
+    --g-violet-deep: #3b24b0;
+    --g-violet-soft: #ece8ff;
+    --g-gold: #f5a300;
+    --g-gold-soft: #fff4d6;
+    --g-cyan: #22b8d9;
+    --g-green: #16a34a;
+    --g-green-soft: #e3f6ea;
+    --g-red: #e11d48;
+    --g-red-soft: #ffe4ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151a;
+      --card: #1b2028;
+      --sub: #252c37;
+      --ink: #edf0f5;
+      --muted: #98a2b3;
+      --line: #2e3644;
+      --accent: #6b9be0;
+      --accent-soft: #1d2b40;
+      --ok: #48bb78;
+      --ok-soft: #1a3326;
+      --rev: #f59e0b;
+      --rev-soft: #362812;
+      --wrong: #f07167;
+      --wrong-soft: #381e1c;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --g-ink: #ece9ff;
+      --g-sub: #a8a4d4;
+      --g-card: #1c1a3a;
+      --g-card-2: #272450;
+      --g-line: #3d3875;
+      --g-violet: #8b7bff;
+      --g-violet-deep: #5d4bd6;
+      --g-violet-soft: #2b2758;
+      --g-gold: #ffc53d;
+      --g-gold-soft: #3d3113;
+      --g-cyan: #67e8f9;
+      --g-green: #4ade80;
+      --g-green-soft: #173a2a;
+      --g-red: #fb7185;
+      --g-red-soft: #43202b;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 820px; margin: 0 auto;
+    padding: 16px 16px calc(44px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+    margin-bottom: 12px; flex-wrap: wrap;
+  }
+  header h1 { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.3px; }
+  header p { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+  /* 예강 공부방 허브로 돌아가기 (GitHub Pages 배포본 전용) */
+  .hub-back {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 700; line-height: 1;
+    padding: 8px 12px; min-height: 34px;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card); color: var(--muted);
+    text-decoration: none; white-space: nowrap;
+    box-shadow: var(--shadow);
+  }
+  .hub-back:active { transform: translateY(1px); }
+  .hub-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 15px; margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sec-title { font-size: 15px; font-weight: 700; margin: 0; }
+
+  /* Tabs & strips */
+  .strip {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none; min-width: 0;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+  .chip {
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line);
+    background: var(--card); color: var(--muted); cursor: pointer; white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+
+  /* Concept box */
+  details.concept {
+    background: var(--accent-soft); border: 1px solid var(--line);
+    border-radius: 12px; padding: 11px 13px; margin-top: 10px;
+  }
+  details.concept summary {
+    font-size: 13px; font-weight: 700; color: var(--accent); cursor: pointer;
+  }
+  .concept-body { margin-top: 9px; font-size: 13px; }
+  .concept-item { margin-bottom: 7px; }
+  .concept-item:last-child { margin-bottom: 0; }
+  .concept-item strong { color: var(--ink); }
+
+  /* Status filter bar */
+  .stat-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .stat-btn {
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--sub); color: var(--ink); cursor: pointer;
+  }
+  .stat-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* Problem card */
+  .p-card {
+    border: 1px solid var(--line); border-radius: 13px; padding: 14px;
+    margin-bottom: 11px; background: var(--card);
+  }
+  .p-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .p-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .p-check-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .p-check-wrap input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    background: var(--sub); color: var(--muted);
+  }
+  .tag.lvl { background: var(--accent-soft); color: var(--accent); }
+  .p-lvl { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 8px; letter-spacing: .2px; }
+  .p-q {
+    margin: 10px 0; font-size: 15px; font-weight: 600; white-space: pre-wrap;
+    word-break: keep-all;
+  }
+  .p-ans {
+    background: var(--sub); border-radius: 10px; padding: 10px 12px;
+    font-size: 13px; margin-top: 8px; white-space: pre-wrap;
+  }
+  .p-memo {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: var(--wrong-soft); color: var(--ink); font-size: 12px;
+  }
+  .status-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+  .s-pill {
+    font-family: inherit; font-size: 11px; font-weight: 700;
+    padding: 4px 9px; border-radius: 99px; border: 1px solid var(--line);
+    background: var(--card); color: var(--muted); cursor: pointer;
+  }
+  .s-pill.on-done { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+  .s-pill.on-review { background: var(--rev-soft); color: var(--rev); border-color: var(--rev); }
+  .s-pill.on-wrong { background: var(--wrong-soft); color: var(--wrong); border-color: var(--wrong); }
+  .s-pill.on-todo { background: var(--sub); color: var(--ink); border-color: var(--muted); }
+
+  .p-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  button, .btn-link {
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 7px 11px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--sub); color: var(--ink); cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  button.primary, .btn-link.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  button.danger { color: var(--wrong); }
+
+  /* Form / Modal */
+  .box-form {
+    margin-top: 12px; padding: 13px; border-radius: 12px;
+    border: 1px dashed var(--accent); background: var(--accent-soft);
+  }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+  input[type="text"], select, textarea {
+    width: 100%; font-family: inherit; font-size: 14px;
+    padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* Export / SMS Bar */
+  .share-bar {
+    position: sticky; bottom: calc(8px + env(safe-area-inset-bottom));
+    background: var(--card); border: 1px solid var(--accent);
+    border-radius: 14px; padding: 11px 13px; box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .copy-preview {
+    margin-top: 10px; background: var(--sub); border-radius: 10px; padding: 10px;
+  }
+  .copy-preview textarea { font-size: 12px; min-height: 120px; }
+  .toast {
+    font-size: 12px; color: var(--ok); font-weight: 700; margin-left: 6px;
+  }
+
+  /* ===== 🎮 판 깨기 게임 모드 ===== */
+  .view-tabs {
+    position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 60;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--sub); border: 1px solid var(--line);
+    border-radius: 14px; padding: 5px; margin-bottom: 14px; min-width: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .10);
+  }
+  .view-tab {
+    display: flex; justify-content: center; align-items: center; gap: 4px;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; font-weight: 800;
+    padding: 10px 6px; min-height: 44px; border-radius: 10px; border: none; background: transparent;
+    color: var(--muted); cursor: pointer; white-space: nowrap; width: 100%;
+  }
+  .view-tab.active { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+
+  #gameView { min-width: 0; }
+
+  .hud {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #2a1b6b 0%, #5135e8 55%, #7b3bf0 100%);
+    color: #fff; border-radius: 20px; padding: 15px 15px 13px; margin-bottom: 14px;
+    box-shadow: 0 10px 26px rgba(76, 47, 214, .32); min-width: 0;
+  }
+  .hud::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 88% 12%, rgba(255, 255, 255, .24), transparent 46%);
+  }
+  .hud > * { position: relative; z-index: 1; }
+  .hud-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lv-badge { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .lv-label {
+    font-family: 'Press Start 2P', 'Barlow Condensed', monospace; font-size: 11px; letter-spacing: 1px;
+    color: #ffe066; background: rgba(0, 0, 0, .28); padding: 5px 8px; border-radius: 8px;
+    border: 1px solid rgba(255, 224, 102, .35); white-space: nowrap;
+  }
+  .lv-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 23px; line-height: 1.1; letter-spacing: -.2px; }
+  .hud-right { display: flex; align-items: center; gap: 6px; }
+  .combo-pill {
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; padding: 5px 10px;
+    border-radius: 99px; background: rgba(0, 0, 0, .24); border: 1px solid rgba(255, 255, 255, .22);
+    white-space: nowrap;
+  }
+  .combo-pill.hot {
+    background: linear-gradient(90deg, #ff8a00, #ff4d6d); border-color: transparent;
+    box-shadow: 0 0 14px rgba(255, 138, 0, .65);
+  }
+  .sound-btn {
+    background: rgba(0, 0, 0, .24); border: 1px solid rgba(255, 255, 255, .25); color: #fff;
+    font-size: 14px; padding: 5px 8px; border-radius: 9px; line-height: 1.2;
+  }
+  .xp-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; min-width: 0; }
+  .xp-bar {
+    flex: 1; min-width: 0; height: 14px; border-radius: 99px; overflow: hidden;
+    background: rgba(0, 0, 0, .32); border: 1px solid rgba(255, 255, 255, .18);
+  }
+  .xp-fill {
+    height: 100%; width: 0%; border-radius: 99px; transition: width .45s ease;
+    background: linear-gradient(90deg, #22d3ee, #a3e635, #ffe066);
+  }
+  .xp-text { font-size: 11px; font-weight: 700; color: #e8e2ff; white-space: nowrap; }
+  .hud-stats { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; font-weight: 800; color: #ece7ff; flex-wrap: wrap; }
+
+  .game-sec-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; font-weight: 400; margin: 0; color: var(--g-ink); letter-spacing: -.2px; }
+  .map-sub { font-size: 11.5px; color: var(--g-sub); font-weight: 700; }
+  .stage-section { margin-bottom: 16px; min-width: 0; }
+  .map-section { min-width: 0; }
+  .stage-strip {
+    display: flex; gap: 10px; overflow-x: auto; padding: 10px 2px 8px; margin-top: 2px;
+    min-width: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .stage-strip::-webkit-scrollbar { display: none; }
+  .stage-card {
+    flex: 0 0 44%; min-width: 142px; max-width: 210px; display: block; position: relative;
+    text-align: left; background: var(--g-card); border: 2px solid var(--g-line);
+    border-radius: 16px; padding: 11px 12px; cursor: pointer; color: var(--g-ink);
+    font-family: inherit; box-shadow: 0 3px 0 var(--g-line); min-width: 0;
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  .stage-card:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--g-line); }
+  .stage-card.active { border-color: var(--g-violet); box-shadow: 0 0 0 3px var(--g-violet-soft), 0 3px 0 var(--g-violet); }
+  .stage-card.conquered {
+    border-color: var(--g-gold); box-shadow: 0 0 0 3px var(--g-gold-soft), 0 3px 0 var(--g-gold);
+    background: linear-gradient(160deg, var(--g-gold-soft), var(--g-card) 72%);
+  }
+  .stage-card .sc-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .stage-card .sc-icon { font-size: 18px; line-height: 1; }
+  .stage-card .sc-count { font-size: 12px; font-weight: 800; color: var(--g-violet); }
+  .stage-card.conquered .sc-count { color: var(--g-gold); }
+  .stage-card .sc-name { font-size: 13px; font-weight: 800; margin: 3px 0 7px; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+  .sc-bar { height: 7px; background: var(--g-card-2); border-radius: 99px; overflow: hidden; }
+  .sc-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--g-violet), var(--g-cyan)); }
+  .stage-card.conquered .sc-fill { background: linear-gradient(90deg, #f5a300, #ffe066); }
+  .sc-badge {
+    position: absolute; top: -9px; right: 8px; z-index: 1;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #3b2400;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 11px; font-weight: 800;
+    padding: 2px 8px; border-radius: 99px; box-shadow: 0 2px 6px rgba(245, 158, 11, .45);
+    white-space: nowrap;
+  }
+
+  .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 10px; }
+  .tile {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 3px;
+    text-align: left; padding: 12px 10px 10px; min-height: 110px; min-width: 0;
+    border-radius: 17px; border: 2px dashed var(--g-line); background: var(--g-card);
+    color: var(--g-ink); cursor: pointer; font-family: inherit; box-shadow: none; overflow: hidden;
+    transition: transform .12s ease;
+  }
+  .tile:active { transform: scale(.97); }
+  .tile-num { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 21px; line-height: 1.05; font-weight: 400; color: var(--g-ink); white-space: nowrap; }
+  .tile-type {
+    font-size: 10.5px; line-height: 1.3; color: var(--g-sub); font-weight: 600;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .tile-status {
+    margin-top: auto; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+    background: var(--g-card-2); color: var(--g-sub); white-space: nowrap;
+  }
+  .tile.done {
+    border-style: solid; border-color: var(--g-green);
+    background: linear-gradient(160deg, var(--g-green-soft), var(--g-card) 78%);
+    box-shadow: 0 0 16px rgba(34, 197, 94, .32), 0 3px 0 rgba(22, 163, 74, .35);
+  }
+  .tile.done .tile-status { background: var(--g-green); color: #fff; }
+  .tile.done .tile-num { color: var(--g-green); }
+  .tile.review { border-style: solid; border-color: var(--g-gold); background: linear-gradient(160deg, var(--g-gold-soft), var(--g-card) 85%); }
+  .tile.review .tile-status { background: var(--g-gold); color: #3b2400; }
+  .tile.wrong { border-style: solid; border-color: var(--g-red); background: linear-gradient(160deg, var(--g-red-soft), var(--g-card) 85%); }
+  .tile.wrong .tile-status { background: var(--g-red); color: #fff; }
+  .tile.next { border-style: solid; border-color: var(--g-violet); animation: tilePulse 1.6s ease-out infinite; }
+  .tile .next-tag {
+    align-self: flex-start; font-size: 10px; font-weight: 800; line-height: 1.3;
+    background: var(--g-violet); color: #fff; padding: 1px 6px; border-radius: 99px; white-space: nowrap;
+  }
+  .tile.boss.next .next-tag { background: #ffe066; color: #3b2400; }
+  @keyframes tilePulse {
+    0% { box-shadow: 0 0 0 0 rgba(91, 70, 245, .55); }
+    70% { box-shadow: 0 0 0 8px rgba(91, 70, 245, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(91, 70, 245, 0); }
+  }
+  .tile.boss {
+    background: linear-gradient(160deg, #2a1b63 0%, #4c2fd6 100%); border-color: #7c5cff; border-style: solid;
+    color: #fff; box-shadow: 0 4px 14px rgba(76, 47, 214, .35);
+  }
+  .tile.boss .tile-num { color: #ffe066; }
+  .tile.boss .tile-type { color: #c9c2ff; }
+  .tile.boss .tile-status { background: rgba(255, 255, 255, .18); color: #fff; }
+  .tile.boss.done { border-color: var(--g-gold); box-shadow: 0 0 18px rgba(245, 163, 0, .55), 0 4px 14px rgba(76, 47, 214, .35); }
+  .tile.boss.done .tile-status { background: var(--g-gold); color: #3b2400; }
+  .tile.boss.review .tile-status { background: var(--g-gold); color: #3b2400; }
+  .tile.boss.wrong .tile-status { background: var(--g-red); color: #fff; }
+
+  .game-empty {
+    width: 100%; text-align: center; color: var(--g-sub); font-size: 13px;
+    padding: 18px 12px; border: 1.5px dashed var(--g-line); border-radius: 14px; background: var(--g-card);
+  }
+
+  .arena-top {
+    position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); z-index: 55;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 0 -16px 10px; padding: 7px 16px; background: var(--bg);
+  }
+  #btnArenaBack {
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px; font-weight: 800;
+    min-height: 44px; padding: 9px 14px; border-radius: 12px;
+    border: 2px solid var(--g-violet); background: var(--g-card); color: var(--g-violet);
+    box-shadow: 0 2px 0 var(--g-line);
+  }
+  #btnArenaBack:active { transform: translateY(2px); box-shadow: none; }
+  .arena-bottom { display: flex; justify-content: center; margin: 12px 0 4px; }
+  #btnArenaBackBottom {
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; font-weight: 800;
+    min-height: 44px; padding: 10px 18px; border-radius: 99px;
+    border: 1.5px solid var(--g-line); background: var(--g-card); color: var(--g-sub);
+  }
+  #btnArenaBackBottom:active { transform: translateY(2px); }
+  .arena-stage-chip {
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13px; background: var(--g-violet-soft);
+    color: var(--g-violet); padding: 4px 10px; border-radius: 99px; font-weight: 800; white-space: nowrap;
+  }
+  .arena-card {
+    background: var(--g-card); border: 2px solid var(--g-line); border-radius: 20px;
+    padding: 15px; box-shadow: 0 8px 22px rgba(23, 20, 58, .08); min-width: 0;
+  }
+  .arena-card.shake { animation: shake .42s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(4px); }
+  }
+  .arena-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .arena-meta .tag { background: var(--g-card-2); color: var(--g-sub); }
+  .arena-meta .tag.lvl { background: var(--g-violet-soft); color: var(--g-violet); }
+  .arena-card .p-lvl { color: var(--g-sub); }
+  .arena-meta .tag.boss { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #3b2400; }
+  .arena-meta .tag.done-tag { background: var(--g-green-soft); color: var(--g-green); }
+  .arena-q {
+    font-size: 16.5px; font-weight: 700; line-height: 1.62; white-space: pre-wrap;
+    word-break: keep-all; overflow-wrap: anywhere; color: var(--g-ink); margin: 0 0 14px;
+  }
+  .num-row { display: flex; gap: 8px; min-width: 0; }
+  input.arena-input {
+    flex: 1; min-width: 0; width: auto; font-size: 18px; font-weight: 800; padding: 11px 12px;
+    border-radius: 12px; border: 2px solid var(--g-line); background: var(--g-card-2);
+    color: var(--g-ink); font-family: 'Barlow Condensed', 'Pretendard', sans-serif; letter-spacing: .5px;
+  }
+  input.arena-input:focus { outline: none; border-color: var(--g-violet); background: var(--g-card); }
+  .btn-shout {
+    background: linear-gradient(180deg, #6d5bff, #4c2fd6); color: #fff; border: none;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; font-weight: 800;
+    padding: 11px 12px; border-radius: 12px; box-shadow: 0 4px 0 var(--g-violet-deep);
+    white-space: nowrap; flex: 0 0 auto;
+  }
+  .btn-shout:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--g-violet-deep); }
+  .choice-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .choice-grid.short { grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); }
+  .choice-card {
+    display: flex; justify-content: flex-start; align-items: center; gap: 10px; width: 100%; min-width: 0;
+    text-align: left; padding: 11px 12px; border-radius: 13px; border: 2px solid var(--g-line);
+    background: var(--g-card-2); color: var(--g-ink); font-size: 14px; font-weight: 700;
+    line-height: 1.45; cursor: pointer; white-space: normal; overflow-wrap: anywhere;
+  }
+  .choice-card .ck {
+    flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; background: var(--g-violet);
+    color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
+  }
+  .choice-card:active { transform: scale(.99); }
+  .choice-card.short { justify-content: center; padding: 12px 8px; font-size: 20px; }
+  .choice-card.short .ck { flex-basis: 22px; width: 22px; height: 22px; font-size: 12px; }
+  .choice-card.wrong-pick {
+    border-color: var(--g-red); background: var(--g-red-soft); opacity: .6;
+    text-decoration: line-through; cursor: not-allowed;
+  }
+  .choice-card.wrong-pick .ck { background: var(--g-red); }
+  .arena-solved {
+    text-align: center; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 15px;
+    color: var(--g-green); background: var(--g-green-soft); border-radius: 12px; padding: 10px;
+  }
+  .custom-note { font-size: 12px; color: var(--g-sub); margin-top: 8px; line-height: 1.5; }
+
+  .fb { margin-top: 14px; min-width: 0; }
+  .clear-banner {
+    font-family: 'Press Start 2P', 'Jua', monospace; font-size: clamp(15px, 5.2vw, 22px);
+    line-height: 1.35; text-align: center; padding: 16px 6px 13px; border-radius: 16px;
+    background: linear-gradient(180deg, #ffe066, #ffb020); color: #3b2400;
+    box-shadow: 0 6px 0 #c97d00, 0 10px 24px rgba(245, 158, 11, .4);
+    letter-spacing: 1px; animation: popIn .35s ease; overflow-wrap: anywhere;
+  }
+  @keyframes popIn {
+    0% { transform: scale(.6); opacity: 0; }
+    70% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .fb-msg { margin-top: 10px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; text-align: center; color: var(--g-ink); }
+  .fb-msg.wrong-msg { color: var(--g-red); }
+  .fb-msg.ok-msg { color: var(--g-green); }
+  .xp-gain { text-align: center; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16px; color: var(--g-violet); font-weight: 800; margin-top: 4px; }
+  .xp-gain small { display: block; font-family: 'Pretendard', sans-serif; font-size: 12px; color: var(--g-sub); font-weight: 700; margin-top: 2px; }
+  .conquest-badge {
+    margin-top: 10px; text-align: center; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16px;
+    padding: 9px 10px; border-radius: 12px; background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #3b2400;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, .4);
+  }
+  .fb-actions { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+  .fb-actions button {
+    font-size: 13px; font-weight: 800; padding: 9px 12px; border-radius: 11px;
+    border: 2px solid var(--g-line); background: var(--g-card-2); color: var(--g-ink);
+  }
+  .fb-actions button.primary {
+    background: linear-gradient(180deg, #6d5bff, #4c2fd6); border-color: #3b24b0; color: #fff;
+    box-shadow: 0 4px 0 var(--g-violet-deep);
+  }
+  .fb-actions button.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--g-violet-deep); }
+  .fb-actions button.danger { color: var(--g-red); border-color: var(--g-red); background: var(--g-red-soft); }
+  .hint-box {
+    margin-top: 12px; background: var(--g-violet-soft); border: 1.5px solid var(--g-violet);
+    border-radius: 13px; padding: 11px 12px; font-size: 13px; color: var(--g-ink); line-height: 1.55;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .hint-box strong { display: block; font-family: 'Jua', 'Pretendard', sans-serif; color: var(--g-violet); font-size: 14px; margin-bottom: 5px; }
+  .hint-item { margin-bottom: 4px; }
+  .hint-item:last-child { margin-bottom: 0; }
+  .arena-card .p-ans-wrap { margin-top: 12px; }
+  .arena-card .p-ans { background: var(--g-card-2); color: var(--g-ink); }
+  .arena-reveal { margin-top: 12px; }
+
+  .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 99; overflow: hidden; }
+  .confetti {
+    position: absolute; top: 22%; width: 10px; height: 14px; border-radius: 2px; opacity: 0;
+    animation: confettiFall 1.2s ease-out forwards;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(var(--tx, 0px), 75vh) rotate(var(--rot, 540deg)) scale(.7); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tile.next, .clear-banner, .arena-card.shake, .confetti { animation: none !important; }
+  }
+
+  /* Print mode */
+  @media print {
+    body { background: #fff; color: #000; }
+    .no-print { display: none !important; }
+    #gameView, .view-tabs, .fx-layer { display: none !important; }
+    #listView { display: block !important; }
+    .card, .p-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    .p-q { font-size: 13pt; margin-bottom: 36pt; }
+    .print-hide-ans .p-ans, .print-hide-ans .p-memo, .print-hide-ans .p-lvl { display: none !important; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header class="no-print">
+    <div>
+      <h1>📐 중등 수학 문제은행 · 오답노트</h1>
+      <p>판을 깨고 정복하는 수학 문제은행 · 개념 정리 · 오답노트 · 문자·인쇄</p>
+    </div>
+    <a class="hub-back" href="../yegang/">← 예강 공부방</a>
+  </header>
+
+  <nav class="view-tabs no-print" id="viewTabs" aria-label="화면 전환">
+    <button type="button" class="view-tab active" id="tabGame" data-view="game">🎮 판 깨기</button>
+    <button type="button" class="view-tab" id="tabList" data-view="list">📋 목록·인쇄·문자</button>
+  </nav>
+
+  <!-- ===== 🎮 판 깨기 게임 모드 ===== -->
+  <main id="gameView">
+    <section class="hud" id="gameHud">
+      <div class="hud-top">
+        <div class="lv-badge">
+          <span class="lv-label" id="hudLvLabel">LV.1</span>
+          <span class="lv-name" id="hudLvName">수련생</span>
+        </div>
+        <div class="hud-right">
+          <span class="combo-pill" id="hudCombo">🔥 0연속</span>
+          <button type="button" class="sound-btn" id="btnMute" title="음소거">🔊</button>
+        </div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-bar"><div class="xp-fill" id="hudXpFill"></div></div>
+        <span class="xp-text" id="hudXpText">XP 0 / 200</span>
+      </div>
+      <div class="hud-stats">
+        <span id="hudCleared">0/31 판 클리어</span>
+        <span id="hudBest">최고 🔥 0연속</span>
+      </div>
+    </section>
+
+    <div id="mapScreen">
+      <section class="stage-section">
+        <h2 class="game-sec-title">🗺️ 스테이지 선택</h2>
+        <div class="stage-strip" id="stageSelect"></div>
+      </section>
+      <section class="map-section">
+        <div class="row-between" style="margin-bottom:2px;">
+          <h2 class="game-sec-title" id="mapTitle">스테이지</h2>
+          <span class="map-sub" id="mapSub"></span>
+        </div>
+        <div class="map-grid" id="stageMap"></div>
+      </section>
+    </div>
+
+    <section id="arenaScreen" style="display:none;">
+      <div class="arena-top">
+        <button type="button" id="btnArenaBack">🏠 메인으로</button>
+        <span class="arena-stage-chip" id="arenaChip">1판</span>
+      </div>
+      <div class="arena-card" id="arenaCard">
+        <div class="arena-meta" id="arenaMeta"></div>
+        <div class="arena-q" id="arenaQ"></div>
+        <div id="arenaAnswerArea"></div>
+        <div id="arenaFeedback"></div>
+      </div>
+      <div class="arena-bottom no-print">
+        <button type="button" id="btnArenaBackBottom">🏠 메인으로 돌아가기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 📋 목록·인쇄·문자 ===== -->
+  <main id="listView" style="display:none;">
+    <div class="list-toolbar no-print" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+      <button id="btnListMain" class="primary" type="button">🏠 판 깨기 메인으로</button>
+      <button id="btnPrintTest" type="button">🖨️ 시험지 인쇄</button>
+      <a id="btnDownloadPrint" class="btn-link" download="수학_프린트_시험지.html" href="#">📄 프린트파일 저장</a>
+    </div>
+
+    <!-- 1. 단원 & 개념 정리 -->
+    <section class="card">
+      <div class="row-between no-print">
+        <h2 class="sec-title">1. 단원 선택 & 개념 정리</h2>
+        <button id="btnToggleConceptEdit" type="button">개념 추가/편집</button>
+      </div>
+      <div class="strip no-print" id="unitStrip" style="margin-top:10px;"></div>
+
+      <details class="concept" open>
+        <summary id="conceptTitle">📖 소인수분해 핵심 개념 · 성질</summary>
+        <div class="concept-body" id="conceptBody"></div>
+      </details>
+
+      <div id="conceptEditor" class="box-form no-print" style="display:none;">
+        <label>이 단원의 개념·성질 메모 (줄바꿈으로 구분)</label>
+        <textarea id="inputConcept" rows="4"></textarea>
+        <div class="p-actions">
+          <button class="primary" id="saveConcept" type="button">저장</button>
+          <button id="cancelConcept" type="button">닫기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 유형별 필터 & 문제 추가 -->
+    <section class="card no-print">
+      <div class="row-between">
+        <h2 class="sec-title">2. 유형별 문제 모음</h2>
+        <button class="primary" id="btnNewProblem" type="button">+ 문제 추가</button>
+      </div>
+
+      <div class="strip" id="typeStrip" style="margin-top:10px;"></div>
+
+      <div class="stat-bar" id="statusBar">
+        <button class="stat-btn active" data-st="all" type="button">전체</button>
+        <button class="stat-btn" data-st="todo" type="button">안 푼 문제</button>
+        <button class="stat-btn" data-st="review" type="button">🔁 복습 필요</button>
+        <button class="stat-btn" data-st="wrong" type="button">❌ 오답노트</button>
+        <button class="stat-btn" data-st="done" type="button">✅ 완료</button>
+      </div>
+
+      <div id="problemEditor" class="box-form" style="display:none;">
+        <strong id="pEditorTitle" style="font-size:13px;">새 문제 넣기</strong>
+        <div class="grid2">
+          <div>
+            <label>단원</label>
+            <select id="fUnit"></select>
+          </div>
+          <div>
+            <label>유형 카테고리</label>
+            <input type="text" id="fType" list="typeSuggestions" placeholder="예: 약수의 개수">
+            <datalist id="typeSuggestions"></datalist>
+          </div>
+          <div>
+            <label>출처 · 난이도</label>
+            <input type="text" id="fLevel" placeholder="예: 블랙라벨 / 최상">
+          </div>
+          <div>
+            <label>정답</label>
+            <input type="text" id="fAns" placeholder="예: 3개 (9, 36, 81)">
+          </div>
+        </div>
+        <label>문제 내용 (여기에 문제 텍스트를 붙여넣으세요)</label>
+        <textarea id="fQuestion" rows="3" placeholder="문제를 입력하거나 붙여넣으세요"></textarea>
+        <label>해설 (선택)</label>
+        <textarea id="fSolution" rows="3" placeholder="풀이 과정을 적어 두면 복습할 때 좋아요"></textarea>
+        <label>오답 메모 / 주의할 점 (선택)</label>
+        <input type="text" id="fMemo" placeholder="예: 제곱수 조건 빠뜨리지 않기">
+        <div class="p-actions">
+          <button class="primary" id="saveProblem" type="button">저장</button>
+          <button id="cancelProblem" type="button">취소</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 문제 리스트 -->
+    <section id="problemList"></section>
+
+    <!-- 4. 선택 문제 복사 & 문자 전송 바 -->
+    <div class="share-bar no-print">
+      <div style="font-size:13px;">
+        <strong id="selCount">0문제 선택됨</strong>
+        <label style="display:inline-flex; align-items:center; gap:4px; margin:0 0 0 8px; font-size:12px;">
+          <input type="checkbox" id="chkIncludeAns" style="width:15px;height:15px;"> 정답 포함
+        </label>
+        <span id="copyToast" class="toast"></span>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="btnSelectAll" type="button">전체 선택</button>
+        <button id="btnCopyText" class="primary" type="button">📋 문자용 보기</button>
+      </div>
+    </div>
+
+    <div id="copyPreviewBox" class="copy-preview no-print" style="display:none;">
+      <div class="row-between" style="margin-bottom:6px;">
+        <strong style="font-size:12px;">010-8079-1702 전송용 (길게 눌러 전체 선택 → 복사)</strong>
+        <button id="btnClosePreview" type="button">닫기</button>
+      </div>
+      <textarea id="copyTextarea" readonly></textarea>
+    </div>
+  </main>
+</div>
+<div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+<script>
+(function() {
+  const TARGET_PHONE = '01080791702';
+
+  const DEFAULT_UNITS = [
+    { id: 'u1', name: '1-1 소인수분해' },
+    { id: 'u1_gcd', name: '1-1 최대공약수·최소공배수' },
+    { id: 'u2', name: '1-1 정수와 유리수' },
+    { id: 'u3', name: '1-1 문자와 식·일차방정식' },
+    { id: 'u4', name: '1-2 기본도형·작도' },
+    { id: 'u5', name: '2-1 식의 계산·연립방정식' },
+    { id: 'u6', name: '중2·중3 기타 단원' }
+  ];
+
+  const DEFAULT_CONCEPTS = {
+    "u1": "• 소수: 1과 자기 자신만을 약수로 갖는 1보다 큰 자연수 (2는 유일한 짝수 소수)\n• 합성수: 약수가 3개 이상인 자연수 (1은 소수도 합성수도 아님)\n• 소인수분해: 자연수를 소인수들만의 곱으로 나타내는 것 (결과는 순서를 제외하면 유일)\n• 약수의 개수: N = aᵐ × bⁿ 일 때 (m+1)(n+1)개\n• 제곱수 성질: 어떤 수의 제곱이 되려면 모든 소인수의 지수가 짝수여야 함 (약수의 개수가 홀수인 수는 제곱수뿐!)\n• 최대공약수(GCD): 공통 소인수의 지수 중 작은 쪽 선택 / 최소공배수(LCM): 모든 소인수의 지수 중 큰 쪽 선택",
+    "u1_gcd": "• 공약수·최대공약수(GCD): 두 수의 공통인 약수 중 가장 큰 수 — 소인수분해에서 공통인 소인수만 골라 지수가 작은 쪽을 택한다\n• 서로소: 최대공약수가 1인 두 자연수 — 겹치는 소인수가 하나도 없을 때 (1은 모든 수와 서로소)\n• 최소공배수(LCM): 두 수의 공통인 배수 중 가장 작은 수 — 소인수분해에서 모든 소인수를 골라 지수가 가장 큰 쪽을 택한다\n• 최대공약수와 최소공배수의 관계: (두 수의 곱) = 최대공약수 × 최소공배수; A = Ga, B = Gb(서로소)라 하면 L = Gab (세 수 이상에서는 성립하지 않음)\n• 최대공약수의 활용: 똑같이 남김없이 최대한 많이 나누기(봉지·묶음·케이크 자르기), 나머지가 같을 때는 (원래 수 − 나머지)의 공약수 → 가장 큰 수는 최대공약수\n• 최소공배수의 활용: 다시 함께 만나는 때(버스·신호등), 부족한 수가 같으면 (원래 수 + 부족한 수)의 최소공배수에서 부족한 수를 뺀다\n• 무엇을 구하는지는 문장으로 판단: '똑같이·나누어떨어지게·가장 큰' → 최대공약수 / '함께 다시·가장 빠른·가장 작은' → 최소공배수, 구하는 수는 나머지보다 커야 한다",
+    "u2": "• 정수와 유리수: 정수는 양의 정수, 0, 음의 정수로 이루어지고, 유리수는 (정수)/(0이 아닌 정수) 꼴로 나타낼 수 있는 수\n• 절댓값: 수직선 위에서 원점까지의 거리, |a| ≥ 0; a > 0이면 |a| = a, a < 0이면 |a| = -a\n• 부호 판정: 곱·몫의 부호는 음의 인수 개수가 홀수면 음, 짝수면 양; 덧셈은 절댓값이 큰 수의 부호를 따른다\n• 거듭제곱의 부호: (-a)²ⁿ = a²ⁿ(양), (-a)²ⁿ⁺¹ = -a²ⁿ⁺¹(음); -a²은 a²의 부호를 바꾼 것\n• 수직선 위의 두 점 A(a), B(b) 사이의 거리: |a - b| = |b - a|; AB = k·BC 꼴은 거리 식 |a - b| = k|b - c|로 세운다\n• 역수: 0이 아닌 수 a의 역수는 1/a; 0 < a < 1이면 a² < a < 1/a이고 -a < 0 < a\n• 수의 대소: 수직선에서 오른쪽에 있을수록 크고, 음수는 절댓값이 클수록 작다\n• 사칙연산 순서: 괄호 → 거듭제곱 → 곱셈·나눗셈 → 덧셈·뺄셈",
+    "u3": "• 단항식·다항식의 계산: 동류항끼리 모아 정리, 괄호는 분배법칙으로 푼다\n• 등식의 성질: 양변에 같은 수를 더하거나 빼고, 0이 아닌 같은 수를 곱하거나 나누어도 등식은 성립\n• 일차방정식: ax + b = 0 꼴로 정리한 뒤 x = -b/a (a ≠ 0); 이항하면 부호가 바뀐다\n• 해의 개수 조건: Ax = B 꼴에서 A ≠ 0이면 해 1개, A = 0, B ≠ 0이면 해 없음, A = 0, B = 0이면 해 무수히 많음\n• 정수 해 조건: x = (정수)/(분모) 꼴이면 분모가 분자를 나누어떨어지게 해야 함 (음수 약수도 포함)\n• 비 · 비례식: a : b = c : d ⇔ ad = bc; x : y = m : n이면 x = mk, y = nk (k ≠ 0)로 놓는다\n• 농도: 소금의 양 = 소금물의 양 × 농도/100, 섞어도 소금의 양의 합은 변하지 않는다\n• 일률: 전체 일을 1이라 하면 1일 일률 = 1/(걸리는 날수), 함께 한 일 = (A 일률 + B 일률) × 함께 한 날수\n• 속력과 거리: 거리 = 속력 × 시간; 기차가 다리·터널을 완전히 통과한 거리 = 다리(터널) 길이 + 기차 길이",
+    "u4": "• 각: 맞꼭지각의 크기는 서로 같고, 두 직선이 평행할 때 동위각·엇각의 크기는 같다\n• 삼각형의 합동 조건: SSS, SAS, ASA; 두 변과 끼인각이 아닌 한 각(SSA)만 주어지면 합동이 아닐 수 있다\n• 삼각형의 결정 조건: 세 변 a, b, c로 삼각형이 만들어지려면 |a - b| < c < a + b (가장 긴 변 < 나머지 두 변의 합)\n• 다각형의 대각선: n각형의 한 꼭짓점에서 n - 3개, 총 n(n - 3)/2개\n• 다각형의 내각·외각: n각형의 내각의 합 = (n - 2) × 180°, 외각의 합 = 360°, 한 꼭짓점의 내각 + 외각 = 180°\n• 정다각형: 한 외각 = 360°/n, 한 내각 = 180° - 한 외각 = (n - 2) × 180°/n\n• 시계 바늘의 각: 분침은 1분에 6°, 시침은 1분에 0.5° 움직이고, 1시간에 시침은 30° 움직인다\n• 작도: 자와 컴퍼스로 선분의 수직이등분선, 각의 이등분선, 60°·90°·45° 등은 작도할 수 있다",
+    "u5": "• 지수법칙: aᵐ × aⁿ = aᵐ⁺ⁿ, (aᵐ)ⁿ = aᵐⁿ, (ab)ⁿ = aⁿbⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ (a ≠ 0), a⁰ = 1, a⁻ⁿ = 1/aⁿ\n• 자릿수 만들기: 2ⁿ × 5ⁿ = 10ⁿ을 이용해 10의 거듭제곱 꼴로 정리; 10ⁿ ≤ N < 10ⁿ⁺¹이면 N은 (n + 1)자리 자연수\n• 단항식의 곱셈·나눗셈: 계수는 계수끼리, 문자는 지수법칙으로 계산하고 나눗셈은 곱셈으로 바꾼다\n• 다항식의 곱셈·나눗셈: (단항식) × (다항식)은 분배법칙, (다항식) ÷ (단항식)은 각 항을 단항식으로 나눈다\n• 연립일차방정식: 대입법·가감법으로 한 문자를 소거해 풀고, 해는 두 일차방정식을 동시에 만족해야 한다\n• 해의 개수 조건: A/A′ = B/B′ = C/C′이면 해가 무수히 많고, A/A′ = B/B′ ≠ C/C′이면 해가 없다\n• 잘못 본 계수 문제: 잘못 본 계수가 들어 있는 식은 버리고, 잘못 보지 않은 다른 식에 그 해를 대입한다\n• 일차부등식: 양변에 음수를 곱하거나 나누면 부등호 방향이 바뀐다; ax ≤ b에서 a > 0이면 x ≤ b/a, a < 0이면 x ≥ b/a\n• 정수 해의 개수: 경계가 되는 수를 포함하느냐(≤, <)에 주의하며 수직선에 범위를 표시해 센다",
+    "u6": "• 필요한 단원 개념을 위 \"개념 추가/편집\" 버튼으로 자유롭게 채워 넣으세요."
+  };
+
+  const DEFAULT_PROBLEMS = [
+    {
+      "id": "p3",
+      "unit": "u1",
+      "type": "제곱수 성질",
+      "level": "블랙라벨 · 최상",
+      "question": "100 이하의 자연수 중에서 약수의 개수가 홀수이고, 동시에 3의 배수인 수는 모두 몇 개인가?",
+      "answer": "3개 (9, 36, 81)",
+      "solution": "1) 약수의 개수가 홀수인 수는 제곱수뿐입니다.\n2) 제곱수가 3의 배수이면 제곱하기 전의 수도 3의 배수입니다.\n3) 100 이하에서 3의 배수의 제곱은 3²=9, 6²=36, 9²=81로 모두 3개입니다.",
+      "memo": "약수 개수 홀수 = 제곱수!",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "3개 (9, 36, 81)",
+          "2개 (9, 36)",
+          "4개 (9, 36, 81, 99)",
+          "3개 (9, 27, 81)"
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "unit": "u1",
+      "type": "거듭제곱·경시형",
+      "level": "에이급 수학 · 최상+",
+      "question": "1부터 50까지의 자연수를 모두 곱한 수(1 × 2 × 3 × ... × 50)를 소인수분해할 때, 소인수 3은 모두 몇 번 곱해지는가?",
+      "answer": "22번",
+      "solution": "1차(3의 배수): 50 ÷ 3 = 16개 (일단 3을 1개씩 꺼냄)\n2차(9=3²의 배수): 50 ÷ 9 = 5개 (3이 2개 들었으니 남은 1개 더 꺼냄)\n3차(27=3³의 배수): 50 ÷ 27 = 1개 (3이 3개 들었으니 마지막 1개 마저 꺼냄)\n합계: 16 + 5 + 1 = 22번",
+      "memo": "중복 세기가 아니라 주머니에 남은 3을 층층이 마저 꺼내는 것",
+      "quiz": {
+        "mode": "num",
+        "value": 22,
+        "unit": "번"
+      }
+    },
+    {
+      "id": "p5",
+      "unit": "u1",
+      "type": "약수의 합·역추적",
+      "level": "블랙라벨 · 최상",
+      "question": "자연수 a, b에 대하여 N = 2ᵃ × 3ᵇ 의 약수의 개수가 8개이고, 모든 약수의 합이 60일 때, 자연수 N을 구하시오.",
+      "answer": "24",
+      "solution": "1) 약수 개수 (a+1)(b+1) = 8이고 a, b는 자연수이므로 (a, b)는 (1, 3) 또는 (3, 1)입니다.\n2) (a, b) = (1, 3)이면 약수의 합 = (1+2)(1+3+9+27) = 3 × 40 = 120 (×)\n3) (a, b) = (3, 1)이면 약수의 합 = (1+2+4+8)(1+3) = 15 × 4 = 60 (○)\n따라서 N = 2³ × 3 = 24입니다.",
+      "memo": "약수의 합 공식: (1+2+...+2ᵃ)(1+3+...+3ᵇ)",
+      "quiz": {
+        "mode": "num",
+        "value": 24,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p11",
+      "unit": "u1",
+      "type": "끝자리 0의 개수",
+      "level": "블랙라벨 · 최상",
+      "question": "1부터 100까지의 자연수를 모두 곱한 수 100! = 1 × 2 × 3 × ... × 100을 계산했을 때, 일의 자리부터 연속으로 나타나는 0의 개수를 구하시오.",
+      "answer": "24개",
+      "solution": "1) 끝자리에 0이 생기려면 10 = 2 × 5가 한 묶음씩 필요합니다.\n2) 1부터 100까지의 수에는 2의 인수가 5보다 훨씬 많으므로, 5의 인수가 몇 개인지만 세면 됩니다.\n3) 5의 배수: 100 ÷ 5 = 20개 (5를 1개씩 꺼냄)\n   25 = 5²의 배수: 100 ÷ 25 = 4개 (5를 1개 더 꺼냄)\n4) 합계: 20 + 4 = 24개",
+      "memo": "10 = 2 × 5, 2는 넉넉하니 5의 개수만 층층이 세기 (25, 125의 배수 주의)",
+      "quiz": {
+        "mode": "num",
+        "value": 24,
+        "unit": "개"
+      }
+    },
+    {
+      "id": "p12",
+      "unit": "u1",
+      "type": "거듭제곱의 일의 자리",
+      "level": "블랙라벨 · 최상",
+      "question": "2¹⁰ + 3²⁰²⁶의 일의 자리 숫자를 구하시오.",
+      "answer": "3",
+      "solution": "1) 2¹⁰ = 1024이므로 2¹⁰의 일의 자리 숫자는 4입니다.\n2) 3의 거듭제곱의 일의 자리 숫자는 3, 9, 7, 1이 4개씩 반복됩니다.\n   2026 = 4 × 506 + 2이므로 3²⁰²⁶의 일의 자리 숫자는 2번째인 9입니다.\n3) 일의 자리 숫자만 더하면 4 + 9 = 13이므로 구하는 수의 일의 자리 숫자는 3입니다.",
+      "memo": "거듭제곱의 일의 자리는 4개(또는 그 이하) 주기로 반복 — 지수를 주기로 나눈 나머지 확인",
+      "quiz": {
+        "mode": "num",
+        "value": 3,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p13",
+      "unit": "u1",
+      "type": "약수의 개수 분류",
+      "level": "에이급 수학 · 최상+",
+      "question": "100 이하의 자연수 중에서 약수의 개수가 정확히 6개인 자연수는 모두 몇 개인가?",
+      "answer": "16개",
+      "solution": "1) 약수가 6개인 수의 소인수분해 꼴은 (5+1) → p⁵ 또는 (2+1)(1+1) → p² × q (p, q는 서로 다른 소수) 두 가지뿐입니다.\n2) p⁵ 꼴: 2⁵ = 32 하나입니다. (3⁵ = 243 > 100)\n3) p² × q 꼴:\n   • p = 2: 4×3=12, 4×5=20, 4×7=28, 4×11=44, 4×13=52, 4×17=68, 4×19=76, 4×23=92 → 8개\n   • p = 3: 9×2=18, 9×5=45, 9×7=63, 9×11=99 → 4개\n   • p = 5: 25×2=50, 25×3=75 → 2개\n   • p = 7: 49×2=98 → 1개\n   • p ≥ 11: p² × 2 ≥ 242 > 100 → 0개\n4) 모두 1 + 8 + 4 + 2 + 1 = 16개입니다.",
+      "memo": "약수 6개 = p⁵ 또는 p²×q, 두 꼴로 나눠 빠짐없이 세기",
+      "quiz": {
+        "mode": "num",
+        "value": 16,
+        "unit": "개"
+      }
+    },
+    {
+      "id": "p34",
+      "unit": "u1_gcd",
+      "type": "최대공약수 구하기",
+      "level": "교과서 · 기본",
+      "question": "두 자연수 84와 120의 최대공약수를 소인수분해를 이용하여 구하시오.",
+      "answer": "12",
+      "solution": "1) 84 = 2² × 3 × 7, 120 = 2³ × 3 × 5입니다.\n2) 공통인 소인수 2, 3만 골라 지수가 작은 쪽을 택합니다.\n   2는 2²(작은 쪽), 3은 3¹이므로 최대공약수 = 2² × 3 = 12입니다.\n3) 확인: 84 ÷ 12 = 7, 120 ÷ 12 = 10이고 7과 10은 서로소입니다.",
+      "memo": "공통 소인수만 골라 지수는 작은 쪽! (2는 2², 3은 3¹)",
+      "quiz": {
+        "mode": "num",
+        "value": 12,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p35",
+      "unit": "u1_gcd",
+      "type": "최소공배수 구하기",
+      "level": "교과서 · 기본",
+      "question": "세 자연수 12, 18, 30의 최소공배수를 구하시오.",
+      "answer": "180",
+      "solution": "1) 12 = 2² × 3, 18 = 2 × 3², 30 = 2 × 3 × 5입니다.\n2) 모든 소인수 2, 3, 5를 골라 지수가 가장 큰 쪽을 택합니다.\n   2², 3², 5이므로 최소공배수 = 2² × 3² × 5 = 4 × 9 × 5 = 180입니다.\n3) 확인: 180 ÷ 12 = 15, 180 ÷ 18 = 10, 180 ÷ 30 = 6으로 모두 나누어떨어집니다.",
+      "memo": "모든 소인수를 다 모으고 지수는 가장 큰 쪽! (2², 3², 5)",
+      "quiz": {
+        "mode": "num",
+        "value": 180,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p36",
+      "unit": "u1_gcd",
+      "type": "서로소",
+      "level": "교과서 · 기본",
+      "question": "다음 두 수 중 서로소인 것은?",
+      "answer": "12와 25",
+      "solution": "1) 서로소는 최대공약수가 1인 두 자연수입니다.\n2) 9와 15의 최대공약수는 3, 14와 21의 최대공약수는 7, 20과 36의 최대공약수는 4입니다.\n3) 12 = 2² × 3, 25 = 5²로 공통인 소인수가 없으므로 최대공약수가 1입니다.\n   따라서 12와 25가 서로소입니다.",
+      "memo": "소인수분해했을 때 겹치는 소인수가 하나도 없으면 서로소",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "12와 25",
+          "9와 15",
+          "14와 21",
+          "20과 36"
+        ]
+      }
+    },
+    {
+      "id": "p37",
+      "unit": "u1_gcd",
+      "type": "최대공약수·최소공배수의 관계",
+      "level": "교과서 · 응용",
+      "question": "두 자연수 A, B의 최대공약수가 6이고 최소공배수가 72일 때, A × B의 값을 구하시오.",
+      "answer": "432",
+      "solution": "1) 두 자연수의 최대공약수를 G, 최소공배수를 L이라 하면 (두 수의 곱) = G × L이 성립합니다.\n2) A × B = 6 × 72 = 432입니다.\n3) 확인: A = 6a, B = 6b (a, b는 서로소)라 하면 ab = 72 ÷ 6 = 12이므로\n   A × B = 36ab = 36 × 12 = 432입니다.",
+      "memo": "(두 수의 곱) = 최대공약수 × 최소공배수",
+      "quiz": {
+        "mode": "num",
+        "value": 432,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p38",
+      "unit": "u1_gcd",
+      "type": "최대공약수의 활용",
+      "level": "교과서 · 응용",
+      "question": "사탕 48개와 초콜릿 36개를 남김없이 똑같이 나누어 여러 봉지에 담으려고 한다. 봉지의 수를 최대한 많게 하려면 봉지 수와 한 봉지에 담기는 사탕·초콜릿의 개수는?",
+      "answer": "12봉지 (사탕 4개, 초콜릿 3개)",
+      "solution": "1) 봉지 수는 48과 36의 공약수이고, 최대한 많게 하려면 최대공약수를 구합니다.\n2) 48 = 2⁴ × 3, 36 = 2² × 3²이므로 최대공약수 = 2² × 3 = 12입니다.\n   → 봉지는 최대 12봉지입니다.\n3) 한 봉지에 사탕은 48 ÷ 12 = 4개, 초콜릿은 36 ÷ 12 = 3개씩 담깁니다.",
+      "memo": "똑같이 남김없이 최대한 많이 나누기 = 최대공약수",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "12봉지 (사탕 4개, 초콜릿 3개)",
+          "6봉지 (사탕 8개, 초콜릿 6개)",
+          "12봉지 (사탕 3개, 초콜릿 4개)",
+          "24봉지 (사탕 2개, 초콜릿 1개)"
+        ]
+      }
+    },
+    {
+      "id": "p39",
+      "unit": "u1_gcd",
+      "type": "최소공배수의 활용",
+      "level": "교과서 · 응용",
+      "question": "어느 정류장에서 A 버스는 12분마다, B 버스는 18분마다 출발한다. 오전 8시에 두 버스가 동시에 출발했을 때, 다음에 두 버스가 동시에 출발하는 시각은?",
+      "answer": "오전 8시 36분",
+      "solution": "1) 두 버스가 다시 동시에 출발할 때까지 걸리는 시간은 12와 18의 공배수이고, 가장 빨리 만나는 때는 최소공배수입니다.\n2) 12 = 2² × 3, 18 = 2 × 3²이므로 최소공배수 = 2² × 3² = 36입니다.\n3) 8시에서 36분 뒤이므로 오전 8시 36분입니다.",
+      "memo": "다시 함께 만나는 때 = 최소공배수만큼 지난 뒤 (12와 18의 최소공배수 36분)",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "오전 8시 36분",
+          "오전 8시 30분",
+          "오전 8시 54분",
+          "오전 9시 6분"
+        ]
+      }
+    },
+    {
+      "id": "p40",
+      "unit": "u1_gcd",
+      "type": "최대공약수·최소공배수 성질",
+      "level": "블랙라벨 · 심화",
+      "question": "두 자연수 A, B의 최대공약수가 8이고 최소공배수가 48이다. A < B일 때, A + B의 값이 될 수 있는 것을 모두 고르면?",
+      "answer": "40 또는 56",
+      "solution": "1) A = 8a, B = 8b (a, b는 서로소, a < b)라 하면\n   최대공약수 8, 최소공배수 8ab = 48 → ab = 6입니다.\n2) ab = 6이고 서로소인 쌍 (a, b)는 (1, 6), (2, 3)입니다.\n3) (a, b) = (1, 6)이면 (A, B) = (8, 48) → A + B = 56\n   (a, b) = (2, 3)이면 (A, B) = (16, 24) → A + B = 40\n4) 따라서 A + B는 40 또는 56입니다.",
+      "memo": "A = 8a, B = 8b로 놓고 ab = 최소공배수 ÷ 최대공약수, a와 b는 서로소!",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "40 또는 56",
+          "40만 가능",
+          "56만 가능",
+          "48 또는 64"
+        ]
+      }
+    },
+    {
+      "id": "p41",
+      "unit": "u1_gcd",
+      "type": "최대공약수의 활용 (나머지)",
+      "level": "블랙라벨 · 심화",
+      "question": "어떤 자연수로 50을 나누면 2가 남고, 80을 나누면 2가 남는다. 이런 자연수 중 가장 큰 수를 구하시오.",
+      "answer": "6",
+      "solution": "1) 나머지가 2이므로 50 - 2 = 48, 80 - 2 = 78은 구하는 자연수로 나누어떨어집니다.\n2) 구하는 수는 48과 78의 공약수이고, 가장 큰 수는 최대공약수입니다.\n3) 48 = 2⁴ × 3, 78 = 2 × 3 × 13이므로 최대공약수 = 2 × 3 = 6입니다.\n4) 확인: 50 ÷ 6 = 8 나머지 2, 80 ÷ 6 = 13 나머지 2입니다. (나누는 수는 나머지 2보다 커야 합니다)",
+      "memo": "나머지가 같으면 (원래 수 − 나머지)의 공약수 → 가장 큰 수는 최대공약수",
+      "quiz": {
+        "mode": "num",
+        "value": 6,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p8",
+      "unit": "u1_gcd",
+      "type": "나머지·배수 응용",
+      "level": "블랙라벨 · 최상",
+      "question": "4로 나누면 3이 남고, 5로 나누면 4가 남고, 6으로 나누면 5가 남는 세 자리 자연수 중 가장 작은 수를 구하시오.",
+      "answer": "119",
+      "solution": "세 경우 모두 나누는 수보다 1이 부족합니다.\n즉, 구하는 수를 N이라 하면 N + 1은 4, 5, 6의 공배수입니다.\n4, 5, 6의 최소공배수는 60이므로 N = 60k - 1 형태입니다.\nk = 1일 때 59(두 자리), k = 2일 때 119(가장 작은 세 자리)입니다.",
+      "memo": "나머지가 다를 때는 \"부족한 수\"가 같은지 먼저 보기",
+      "quiz": {
+        "mode": "num",
+        "value": 119,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p6",
+      "unit": "u1_gcd",
+      "type": "서로소·포함배제",
+      "level": "에이급 수학 · 최상+",
+      "question": "1부터 100까지의 자연수 중에서 30과 서로소인 자연수는 모두 몇 개인가?",
+      "answer": "26개",
+      "solution": "30 = 2 × 3 × 5이므로 2, 3, 5의 배수를 모두 빼야 합니다.\n• 2의 배수: 50개, 3의 배수: 33개, 5의 배수: 20개\n• 6의 배수: 16개, 10의 배수: 10개, 15의 배수: 6개\n• 30의 배수: 3개\n2, 3, 5 중 적어도 하나의 배수 = (50+33+20) - (16+10+6) + 3 = 74개\n따라서 30과 서로소인 수는 100 - 74 = 26개입니다.",
+      "memo": "겹쳐 뺀 공배수(6, 10, 15)를 다시 더하고, 30의 배수는 빼고 더하다 마지막에 +3",
+      "quiz": {
+        "mode": "num",
+        "value": 26,
+        "unit": "개"
+      }
+    },
+    {
+      "id": "p7",
+      "unit": "u1_gcd",
+      "type": "최대공약수·최소공배수",
+      "level": "에이급 수학 · 최상+",
+      "question": "두 자연수 A, B의 최대공약수가 12이고 최소공배수가 360이다. A + B의 값이 될 수 있는 것 중 가장 작은 값을 구하시오.",
+      "answer": "132",
+      "solution": "A = 12a, B = 12b (a, b는 서로소)라 하면 최소공배수 12ab = 360 → ab = 30입니다.\nab = 30인 서로소 쌍 (a, b)는 (1, 30), (2, 15), (3, 10), (5, 6)입니다.\n합이 가장 작으려면 a+b가 최소인 (5, 6)일 때이므로\nA + B = 12 × (5 + 6) = 132입니다. (두 수는 60과 72)",
+      "memo": "ab = 30에서 a, b가 서로소인지 확인 + 합이 최소가 되려면 두 수의 차가 작아야 함",
+      "quiz": {
+        "mode": "num",
+        "value": 132,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p9",
+      "unit": "u2",
+      "type": "절댓값·수직선",
+      "level": "블랙라벨 · 최상",
+      "question": "수직선 위에서 두 수 a, b를 나타내는 점 사이의 거리가 14이고, |a| = |b| + 4 일 때, a < 0 < b를 만족하는 두 수의 곱 a × b를 구하시오.",
+      "answer": "-45",
+      "solution": "a < 0 < b이므로 |a| = -a, |b| = b이고 두 점 사이 거리는 b - a = 14입니다.\n조건 |a| = |b| + 4에서 -a = b + 4이므로\nb - a = b + (b + 4) = 2b + 4 = 14 → b = 5, a = -9입니다.\n따라서 a × b = (-9) × 5 = -45입니다.",
+      "memo": "부호가 다르면 거리는 b - a, 절댓값은 부호 떼고 식 세우기",
+      "quiz": {
+        "mode": "num",
+        "value": -45,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p14",
+      "unit": "u2",
+      "type": "수직선 위의 거리",
+      "level": "블랙라벨 · 최상",
+      "question": "수직선 위의 세 점 A, B, C가 나타내는 수가 각각 -4, x, 6이다. 선분 AB의 길이가 선분 BC의 길이의 2배일 때, x의 값을 모두 구하시오.",
+      "answer": "x = 16 또는 x = 8/3",
+      "solution": "1) 수직선 위의 두 점 사이의 거리는 |(나중 수) - (처음 수)|입니다.\n   AB = |x - (-4)| = |x + 4|, BC = |x - 6|입니다.\n2) AB = 2BC이므로 |x + 4| = 2|x - 6|입니다.\n3) 절댓값 안의 부호가 바뀌는 경우로 나눕니다.\n   • x + 4 = 2(x - 6) → x + 4 = 2x - 12 → x = 16\n   • x + 4 = -2(x - 6) → x + 4 = -2x + 12 → 3x = 8 → x = 8/3\n4) 두 값 모두 |x + 4| = 2|x - 6|를 만족하므로 답은 x = 16 또는 x = 8/3입니다.",
+      "memo": "거리 조건은 절댓값 식으로 → |x+4| = 2|x-6|, 두 경우(같은 부호/반대 부호) 모두 확인!",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "x = 16 또는 x = 8/3",
+          "x = 16",
+          "x = 8/3",
+          "x = 16 또는 x = 4"
+        ]
+      }
+    },
+    {
+      "id": "p15",
+      "unit": "u2",
+      "type": "절댓값과 부호 추론",
+      "level": "에이급 수학 · 최상+",
+      "question": "두 수 a, b에 대하여 |a| = 4, |b| = 7이고 ab < 0, a + b > 0일 때, a - b의 값을 구하시오.",
+      "answer": "-11",
+      "solution": "1) |a| = 4이므로 a = 4 또는 -4, |b| = 7이므로 b = 7 또는 -7입니다.\n2) ab < 0이므로 a와 b는 부호가 서로 다릅니다.\n3) a + b > 0이므로 절댓값이 큰 쪽이 양수여야 합니다. |b| = 7 > |a| = 4이므로 b = 7, a = -4입니다.\n   (a = 4, b = -7이면 a + b = -3 < 0이므로 조건에 맞지 않음)\n4) 따라서 a - b = -4 - 7 = -11입니다.",
+      "memo": "곱이 음수 → 부호 반대, 합이 양수 → 절댓값 큰 쪽이 양수",
+      "quiz": {
+        "mode": "num",
+        "value": -11,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p16",
+      "unit": "u2",
+      "type": "유리수 혼합 계산",
+      "level": "블랙라벨 · 최상",
+      "question": "다음 식의 값을 구하시오.\n(-2)³ × {(-1/2)² - 3} - (-3)² ÷ (-1)²⁰²⁶ × (1/3 - 1)",
+      "answer": "28",
+      "solution": "1) 괄호와 거듭제곱부터 계산합니다.\n   (-2)³ = -8, (-1/2)² - 3 = 1/4 - 3 = -11/4\n   (-3)² = 9, (-1)²⁰²⁶ = 1, 1/3 - 1 = -2/3\n2) 앞부분: (-8) × (-11/4) = 22\n3) 뒷부분: 9 ÷ 1 × (-2/3) = 9 × (-2/3) = -6\n4) 따라서 22 - (-6) = 28입니다.",
+      "memo": "(-1)의 짝수제곱 = +1, 홀수제곱 = -1 / 음수 ÷ 음수는 양수, 뺄셈은 부호를 바꿔 더하기",
+      "quiz": {
+        "mode": "num",
+        "value": 28,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p17",
+      "unit": "u2",
+      "type": "조건부 대소 관계",
+      "level": "에이급 수학 · 최상+",
+      "question": "0 < a < 1을 만족하는 유리수 a에 대하여 네 수 -a, a², a, 1/a을 작은 것부터 차례대로 나열하시오.",
+      "answer": "-a < a² < a < 1/a",
+      "solution": "1) 0 < a < 1이므로 -a < 0이고, a² > 0, a > 0, 1/a > 0입니다.\n2) 0 < a < 1이므로 a² = a × a < a × 1 = a입니다. (a² < a)\n3) 1/a > 1이고 0 < a < 1이므로 a < 1 < 1/a입니다.\n4) 따라서 -a < 0 < a² < a < 1/a 순서입니다.",
+      "memo": "0<a<1이면 a² < a < 1/a, 음수 -a는 항상 맨 앞 — a=1/2 같은 수를 넣어 확인해도 좋아요",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "-a < a² < a < 1/a",
+          "a² < a < -a < 1/a",
+          "1/a < a < a² < -a",
+          "-a < a < a² < 1/a"
+        ]
+      }
+    },
+    {
+      "id": "p18",
+      "unit": "u2",
+      "type": "부호 추론",
+      "level": "블랙라벨 · 최상",
+      "question": "세 유리수 a, b, c에 대하여 ab > 0, b ÷ c < 0, a > c일 때, a, b, c의 부호를 각각 구하시오.",
+      "answer": "a > 0, b > 0, c < 0",
+      "solution": "1) ab > 0이므로 a와 b는 같은 부호입니다.\n2) b ÷ c < 0이므로 b와 c는 서로 반대 부호입니다.\n   따라서 a와 c도 서로 반대 부호입니다.\n3) a > c이고 a와 c의 부호가 반대이므로 a > 0, c < 0입니다.\n4) a와 b는 같은 부호이므로 b > 0입니다.\n   따라서 a > 0, b > 0, c < 0입니다.",
+      "memo": "곱·몫의 부호 → 부호 관계 정리, 마지막에 a>c(반대 부호)로 어느 쪽이 양수인지 확정",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "a > 0, b > 0, c < 0",
+          "a > 0, b < 0, c < 0",
+          "a < 0, b < 0, c > 0",
+          "a > 0, b > 0, c > 0"
+        ]
+      }
+    },
+    {
+      "id": "p10",
+      "unit": "u3",
+      "type": "일차방정식·정가원가",
+      "level": "에이급 수학 · 최상+",
+      "question": "원가의 40% 이익을 붙여 정가를 정한 상품이 있다. 정가에서 x%를 할인하여 팔았더니 원가의 12% 이익이 남았다. x의 값을 구하시오.",
+      "answer": "20",
+      "solution": "원가를 a라 하면 정가는 1.4a입니다.\n정가에서 x% 할인한 판매가는 1.4a × (1 - x/100)이고, 이것이 1.12a와 같습니다.\n양변을 a로 나누면 1.4 × (1 - x/100) = 1.12 → 1 - x/100 = 0.8 → x = 20입니다.",
+      "memo": "원가 a는 양변에서 약분되므로 100원으로 두고 풀어도 됨",
+      "quiz": {
+        "mode": "num",
+        "value": 20,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p29",
+      "unit": "u4",
+      "type": "다각형의 대각선과 내각의 합",
+      "level": "블랙라벨 · 최상",
+      "question": "한 다각형의 대각선의 총 개수가 35개일 때, 이 다각형의 내각의 크기의 합을 구하시오.",
+      "answer": "1440°",
+      "solution": "1) n각형의 대각선의 총 개수는 n(n - 3)/2개입니다.\n2) n(n - 3)/2 = 35 → n(n - 3) = 70 → n² - 3n - 70 = 0 → (n - 10)(n + 7) = 0\n   n은 3 이상의 자연수이므로 n = 10입니다.\n3) 십각형의 내각의 합은 (10 - 2) × 180° = 8 × 180° = 1440°입니다.",
+      "memo": "대각선 총 개수 n(n-3)/2 → n 찾기, 내각의 합 (n-2)×180°",
+      "quiz": {
+        "mode": "num",
+        "value": 1440,
+        "unit": "°"
+      }
+    },
+    {
+      "id": "p30",
+      "unit": "u4",
+      "type": "정다각형의 내각·외각",
+      "level": "블랙라벨 · 최상",
+      "question": "한 내각의 크기와 한 외각의 크기의 비가 7 : 2인 정다각형이 있다. 이 정다각형의 한 꼭짓점에서 그을 수 있는 대각선의 개수를 구하시오.",
+      "answer": "6개",
+      "solution": "1) 한 꼭짓점에서의 내각과 외각의 크기의 합은 180°입니다.\n2) 비가 7 : 2이므로 180°를 7 + 2 = 9등분하면 한 칸은 20°입니다.\n   한 외각 = 2 × 20° = 40°, 한 내각 = 7 × 20° = 140°입니다.\n3) 정n각형의 한 외각의 크기는 360°/n이므로 360/n = 40 → n = 9입니다.\n4) 정구각형의 한 꼭짓점에서 그을 수 있는 대각선의 개수는 n - 3 = 9 - 3 = 6개입니다.",
+      "memo": "내각 + 외각 = 180°, 정n각형 한 외각 = 360°/n, 한 꼭짓점에서 대각선 n-3개",
+      "quiz": {
+        "mode": "num",
+        "value": 6,
+        "unit": "개"
+      }
+    },
+    {
+      "id": "p31",
+      "unit": "u4",
+      "type": "시계 바늘의 각도",
+      "level": "에이급 수학 · 최상+",
+      "question": "5시와 6시 사이에서 시침과 분침이 이루는 각이 90°가 되는 가장 빠른 시각을 구하시오. (분은 분수로 나타내시오.)",
+      "answer": "5시 120/11분 (5시 10 10/11분)",
+      "solution": "1) 5시 정각에 시침은 5 × 30° = 150° 위치에 있고, 분침은 0° 위치에 있습니다.\n2) 5시에서 t분이 지날 때 분침은 1분에 6°씩 움직이므로 6t°, 시침은 1분에 0.5°씩 움직이므로 150 + 0.5t° 위치에 있습니다.\n3) 가장 먼저 90°가 될 때는 시침이 분침보다 앞서다가 차이가 90°로 줄어드는 순간입니다.\n   (150 + 0.5t) - 6t = 90 → 150 - 5.5t = 90 → 5.5t = 60 → t = 60 ÷ 5.5 = 120/11\n4) 따라서 가장 빠른 시각은 5시 120/11분(5시 10 10/11분)입니다.",
+      "memo": "분침 1분에 6°, 시침 1분에 0.5° → 차이가 1분에 5.5°씩 줄어듦; t분 후 시침 = 150 + 0.5t°",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "5시 120/11분 (5시 10 10/11분)",
+          "5시 60/11분 (5시 5 5/11분)",
+          "5시 12분",
+          "5시 480/13분 (5시 36 12/13분)"
+        ]
+      }
+    },
+    {
+      "id": "p32",
+      "unit": "u4",
+      "type": "삼각형의 결정 조건·합동",
+      "level": "블랙라벨 · 최상",
+      "question": "다음 중 주어진 조건만으로 삼각형의 모양과 크기가 하나로 정해지지 않을 수 있는 것은?\n① 세 변의 길이가 주어질 때\n② 두 변의 길이와 그 끼인각의 크기가 주어질 때\n③ 한 변의 길이와 그 양 끝각의 크기가 주어질 때\n④ 두 변의 길이와 그 끼인각이 아닌 한 각의 크기가 주어질 때\n⑤ 한 변의 길이와 두 내각의 크기가 주어질 때",
+      "answer": "④",
+      "solution": "1) ① SSS, ② SAS, ③ ASA, ⑤는 한 변과 두 각이 주어지면 나머지 한 각도 정해지므로 ASA 모양으로 삼각형이 하나로 정해집니다.\n2) ④는 두 변과 그 끼인각이 아닌 한 각(SSA)이 주어진 경우로, 삼각형이 두 가지로 만들어지거나 하나로 정해지지 않을 수 있습니다.\n   예: 두 변의 길이가 6, 4이고 길이가 4인 변의 대각이 30°이면 삼각형이 두 가지로 만들어집니다.\n3) 따라서 답은 ④입니다.",
+      "memo": "SSS·SAS·ASA는 삼각형 결정, SSA(끼인각이 아닌 각)는 삼각형이 하나로 정해지지 않을 수 있음",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "④",
+          "②",
+          "③",
+          "⑤",
+          "①"
+        ]
+      }
+    },
+    {
+      "id": "p33",
+      "unit": "u4",
+      "type": "삼각형이 만들어지는 조건",
+      "level": "블랙라벨 · 최상",
+      "question": "길이가 각각 4cm, 7cm, x cm인 세 선분으로 삼각형을 만들려고 한다. x가 자연수일 때, 삼각형을 만들 수 있는 x의 값은 모두 몇 개인가?",
+      "answer": "7개 (x = 4, 5, 6, 7, 8, 9, 10)",
+      "solution": "1) 세 선분으로 삼각형이 만들어지려면 가장 긴 변의 길이가 나머지 두 변의 길이의 합보다 작아야 합니다.\n2) x가 가장 긴 변일 때: x < 4 + 7 = 11\n   x가 가장 짧은 변일 때: 7 < 4 + x → x > 3\n   따라서 3 < x < 11입니다.\n3) 이 범위의 자연수는 x = 4, 5, 6, 7, 8, 9, 10으로 모두 7개입니다.",
+      "memo": "삼각형 조건 |7-4| < x < 7+4, 등호(≤, ≥)는 삼각형이 만들어지지 않음",
+      "quiz": {
+        "mode": "num",
+        "value": 7,
+        "unit": "개"
+      }
+    },
+    {
+      "id": "p19",
+      "unit": "u3",
+      "type": "일차방정식 해가 무수히 많을 조건",
+      "level": "에이급 수학 · 최상+",
+      "question": "x에 대한 일차방정식 2(x - a) = bx + 6의 해가 무수히 많을 때, a, b의 값을 각각 구하시오.",
+      "answer": "a = -3, b = 2",
+      "solution": "1) 좌변을 전개하여 정리합니다.\n   2x - 2a = bx + 6 → (2 - b)x = 6 + 2a\n2) 해가 무수히 많으려면 x의 계수도 0이고, 우변의 상수도 0이어야 합니다.\n   2 - b = 0 → b = 2\n   6 + 2a = 0 → a = -3\n3) 확인: a = -3, b = 2이면 2(x + 3) = 2x + 6은 항등식이므로 모든 x가 해입니다.",
+      "memo": "Ax = B에서 해 무수히 많음 ⇔ A = 0 그리고 B = 0 (둘 다!)",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "a = -3, b = 2",
+          "a = 3, b = 2",
+          "a = -3, b = -2",
+          "a = 3, b = -2"
+        ]
+      }
+    },
+    {
+      "id": "p20",
+      "unit": "u3",
+      "type": "일차방정식 정수 해 조건",
+      "level": "에이급 수학 · 최상+",
+      "question": "x에 대한 일차방정식 ax + 4 = 3x - 6의 해가 정수일 때, a의 값이 될 수 있는 자연수의 합을 구하시오.",
+      "answer": "33",
+      "solution": "1) 이항하여 정리합니다.\n   ax - 3x = -6 - 4 → (a - 3)x = -10\n2) 일차방정식이므로 a ≠ 3이고, 해는 x = -10/(a - 3)입니다.\n3) x가 정수가 되려면 a - 3이 -10의 약수여야 합니다.\n   a - 3 = 1 → a = 4 (x = -10)\n   a - 3 = 2 → a = 5 (x = -5)\n   a - 3 = 5 → a = 8 (x = -2)\n   a - 3 = 10 → a = 13 (x = -1)\n   a - 3 = -1 → a = 2 (x = 10)\n   a - 3 = -2 → a = 1 (x = 5)\n   (a - 3 = -5, -10이면 a = -2, -7로 자연수가 아님)\n4) 자연수 a는 1, 2, 4, 5, 8, 13이고 그 합은 1 + 2 + 4 + 5 + 8 + 13 = 33입니다.",
+      "memo": "분모가 분자를 나누어떨어지게 해야 x가 정수 — 음수 약수(분모가 음수)인 경우도 꼭 넣기, a=3은 일차방정식이 아님",
+      "quiz": {
+        "mode": "num",
+        "value": 33,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p21",
+      "unit": "u3",
+      "type": "농도 혼합",
+      "level": "블랙라벨 · 최상",
+      "question": "5% 소금물 200g에 20% 소금물 x g을 섞어 12% 소금물을 만들려고 한다. 이때 x의 값을 구하시오.",
+      "answer": "175",
+      "solution": "1) 5% 소금물 200g에 들어 있는 소금의 양은 200 × 5/100 = 10g입니다.\n2) 20% 소금물 x g에 들어 있는 소금의 양은 x × 20/100 = 0.2x g입니다.\n3) 섞은 후 소금물의 양은 (200 + x)g이고, 농도가 12%이므로 소금의 양은 0.12(200 + x)g입니다.\n4) 소금의 양의 합은 변하지 않으므로\n   10 + 0.2x = 0.12(200 + x)\n   10 + 0.2x = 24 + 0.12x\n   0.08x = 14 → x = 175\n5) 따라서 x = 175입니다.",
+      "memo": "섞기 전 소금 양의 합 = 섞은 후 소금 양 (소금물 전체 양은 200 + x)",
+      "quiz": {
+        "mode": "num",
+        "value": 175,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p22",
+      "unit": "u3",
+      "type": "일률",
+      "level": "에이급 수학 · 최상+",
+      "question": "어떤 일을 A가 혼자 하면 10일, B가 혼자 하면 15일 걸린다. 두 사람이 함께 4일 동안 일한 뒤 A가 빠지고 B가 나머지를 마저 마쳤다. 일을 시작한 날부터 모두 끝낼 때까지 며칠이 걸리는지 구하시오.",
+      "answer": "9일",
+      "solution": "1) 전체 일을 1이라 하면 A의 1일 일률은 1/10, B의 1일 일률은 1/15입니다.\n2) 두 사람이 함께 하면 하루에 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6만큼 합니다.\n3) 4일 동안 함께 한 일은 4 × 1/6 = 2/3입니다.\n4) 남은 일은 1 - 2/3 = 1/3이고, B가 혼자 하면 1/3 ÷ 1/15 = 5일이 더 걸립니다.\n5) 따라서 모두 4 + 5 = 9일이 걸립니다.",
+      "memo": "전체 일 = 1, 일률 = 1/(걸리는 날수), 함께 한 일 + 남은 일 = 1",
+      "quiz": {
+        "mode": "num",
+        "value": 9,
+        "unit": "일"
+      }
+    },
+    {
+      "id": "p23",
+      "unit": "u3",
+      "type": "속력·기차 통과",
+      "level": "블랙라벨 · 최상",
+      "question": "어떤 기차가 길이 400m인 다리를 완전히 통과하는 데 30초, 길이 700m인 터널을 완전히 통과하는 데 45초가 걸렸다. 이 기차의 길이와 속력을 구하시오.",
+      "answer": "기차의 길이 200m, 속력 초속 20m",
+      "solution": "1) 기차의 길이를 x m, 속력을 초속 v m라 하면, 기차가 다리나 터널을 완전히 통과할 때 움직인 거리는 (기차 길이 + 다리·터널 길이)입니다.\n2) 조건에서\n   (x + 400) ÷ v = 30 → x + 400 = 30v\n   (x + 700) ÷ v = 45 → x + 700 = 45v\n3) 두 식의 속력 v가 같으므로\n   (x + 400)/30 = (x + 700)/45\n   45(x + 400) = 30(x + 700)\n   45x + 18000 = 30x + 21000 → 15x = 3000 → x = 200\n4) v = (200 + 400)/30 = 20입니다.\n   따라서 기차의 길이는 200m, 속력은 초속 20m입니다.",
+      "memo": "완전히 통과한 거리 = 기차 길이 + 다리(터널) 길이, 같은 속력을 두 식으로 세워 연결",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "기차의 길이 200m, 속력 초속 20m",
+          "기차의 길이 200m, 속력 초속 25m",
+          "기차의 길이 300m, 속력 초속 20m",
+          "기차의 길이 100m, 속력 초속 15m"
+        ]
+      }
+    },
+    {
+      "id": "p24",
+      "unit": "u5",
+      "type": "지수법칙과 자릿수",
+      "level": "에이급 수학 · 최상+",
+      "question": "2¹⁰ × 5⁸ × 8²을 계산하면 몇 자리 자연수인가?",
+      "answer": "11자리",
+      "solution": "1) 8 = 2³이므로 8² = (2³)² = 2⁶입니다.\n2) 2¹⁰ × 5⁸ × 8² = 2¹⁰ × 5⁸ × 2⁶ = 2¹⁶ × 5⁸\n   = 2⁸ × (2⁸ × 5⁸) = 2⁸ × 10⁸ = 256 × 10⁸ = 25,600,000,000\n3) 256 × 10⁸ = 2.56 × 10¹⁰이므로 10¹⁰ ≤ 수 < 10¹¹, 즉 11자리 자연수입니다.",
+      "memo": "2ⁿ×5ⁿ = 10ⁿ으로 묶기! 2의 지수가 남으면 그 수(2⁸=256)를 앞에 붙여 자릿수 세기",
+      "quiz": {
+        "mode": "num",
+        "value": 11,
+        "unit": "자리"
+      }
+    },
+    {
+      "id": "p25",
+      "unit": "u5",
+      "type": "계수를 잘못 본 연립방정식",
+      "level": "에이급 수학 · 최상+",
+      "question": "연립방정식 x + ay = 7, bx + 2y = 6을 푸는데, 민서는 a만 잘못 보고 해 (2, 1)을 얻었고, 지훈은 b만 잘못 보고 해 (4, 1)을 얻었다. 이때 a, b의 값과 올바른 해를 구하시오.",
+      "answer": "a = 3, b = 2, 올바른 해 x = 1, y = 2",
+      "solution": "1) 민서는 첫 번째 식의 a만 잘못 보았으므로, 민서가 구한 해 (2, 1)은 잘못 보지 않은 두 번째 식 bx + 2y = 6을 만족합니다.\n   2b + 2 = 6 → 2b = 4 → b = 2\n2) 지훈은 두 번째 식의 b만 잘못 보았으므로, 지훈이 구한 해 (4, 1)은 첫 번째 식 x + ay = 7을 만족합니다.\n   4 + a = 7 → a = 3\n3) 따라서 바른 연립방정식은 x + 3y = 7, 2x + 2y = 6입니다.\n   두 번째 식을 2로 나누면 x + y = 3이고, 첫 번째 식에서 x + y = 3을 빼면 2y = 4 → y = 2, x = 1입니다.\n4) 올바른 해는 x = 1, y = 2입니다.",
+      "memo": "잘못 본 계수가 들어 있는 식은 버리고, 잘못 보지 않은 다른 식에 그 해를 대입!",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "a = 3, b = 2, 올바른 해 x = 1, y = 2",
+          "a = 2, b = 3, 올바른 해 x = 1, y = 2",
+          "a = 3, b = 2, 올바른 해 x = 2, y = 1",
+          "a = 3, b = 2, 올바른 해 x = 4, y = 1"
+        ]
+      }
+    },
+    {
+      "id": "p26",
+      "unit": "u5",
+      "type": "해의 비가 주어진 연립방정식",
+      "level": "블랙라벨 · 최상",
+      "question": "연립방정식 2x + 3y = 12, x - 2y = a의 해가 x : y = 3 : 2를 만족할 때, a의 값을 구하시오.",
+      "answer": "-1",
+      "solution": "1) x : y = 3 : 2이므로 x = 3k, y = 2k (k ≠ 0)로 놓습니다.\n2) 2x + 3y = 12에 대입하면 2(3k) + 3(2k) = 6k + 6k = 12 → 12k = 12 → k = 1입니다.\n3) 따라서 x = 3, y = 2입니다.\n4) x - 2y = a에 대입하면 a = 3 - 2 × 2 = 3 - 4 = -1입니다.",
+      "memo": "x : y = m : n → x = mk, y = nk로 놓고 식에 대입",
+      "quiz": {
+        "mode": "num",
+        "value": -1,
+        "unit": ""
+      }
+    },
+    {
+      "id": "p27",
+      "unit": "u5",
+      "type": "일차부등식과 정수 해의 개수",
+      "level": "에이급 수학 · 최상+",
+      "question": "x에 대한 부등식 3x - a < 5를 만족하는 자연수 x가 정확히 3개일 때, 자연수 a의 값을 모두 구하시오.",
+      "answer": "5, 6, 7",
+      "solution": "1) 이항하여 정리하면 3x < a + 5 → x < (a + 5)/3입니다.\n2) 이를 만족하는 자연수 x가 정확히 3개이려면 그 3개는 1, 2, 3이고, 4는 포함되지 않아야 합니다.\n   3 < (a + 5)/3 ≤ 4\n3) 각 변에 3을 곱하면 9 < a + 5 ≤ 12 → 4 < a ≤ 7입니다.\n4) a는 자연수이므로 a = 5, 6, 7입니다.\n   확인: a = 5이면 x < 10/3 → 1, 2, 3 / a = 7이면 x < 4 → 1, 2, 3",
+      "memo": "자연수 x가 3개 = 1, 2, 3까지만 포함 → 경계 3은 포함(< 4), 4는 제외되도록 3 < (a+5)/3 ≤ 4",
+      "quiz": {
+        "mode": "choice",
+        "correct": 0,
+        "choices": [
+          "5, 6, 7",
+          "4, 5, 6",
+          "5, 6",
+          "6, 7, 8"
+        ]
+      }
+    },
+    {
+      "id": "p28",
+      "unit": "u5",
+      "type": "연립방정식 해가 무수히 많을 조건",
+      "level": "에이급 수학 · 최상+",
+      "question": "x, y에 대한 연립방정식 ax + 2y = 4, 3x + by = 6이 해를 무수히 많이 가질 때, a + b의 값을 구하시오.",
+      "answer": "5",
+      "solution": "1) 두 일차방정식이 같아야 해가 무수히 많습니다 (두 직선이 일치).\n2) x의 계수, y의 계수, 상수의 비가 모두 같아야 하므로\n   a : 2 : 4 = 3 : b : 6\n3) 4 : 6 = 2 : 3이므로\n   a : 3 = 2 : 3 → a = 2\n   2 : b = 2 : 3 → b = 3\n4) 확인: a = 2, b = 3이면 2x + 2y = 4 → x + y = 2, 3x + 3y = 6 → x + y = 2로 같은 직선입니다.\n   따라서 a + b = 2 + 3 = 5입니다.",
+      "memo": "해 무수히 많음 ⇔ 두 식이 같아짐: a/3 = 2/b = 4/6",
+      "quiz": {
+        "mode": "num",
+        "value": 5,
+        "unit": ""
+      }
+    }
+  ];
+
+  const OLD_DEFAULT_CONCEPTS = {
+    "u2": "• 양수와 음수의 사칙연산, 절댓값(원점으로부터의 거리), 역수와 나눗셈을 곱셈으로 바꾸기",
+    "u3": "• 동류항 정리, 등식의 성질, 이항 후 ax = b 꼴 정리",
+    "u4": "• 맞꼭지각, 동위각·엇각, 삼각형의 합동 조건 (SSS, SAS, ASA)",
+    "u5": "• 지수법칙, 일차부등식 해, 연립일차방정식 가감법·대입법"
+  };
+
+  let curView = 'game';
+  let curUnit = (function () { try { return sessionStorage.getItem('mb_unit'); } catch (e) { return null; } })() || 'u1';
+  let curType = '전체';
+  let curStatus = 'all';
+  let selectedIds = new Set();
+  let editingId = null;
+  let arena = null;
+  let audioCtx = null;
+
+  const LEVELS = [
+    { min: 0, name: '수련생' },
+    { min: 200, name: '도전자' },
+    { min: 500, name: '문제 해결사' },
+    { min: 900, name: '판 깨는 고수' },
+    { min: 1400, name: '수학 달인' },
+    { min: 2000, name: '스테이지 마스터' },
+    { min: 3000, name: '판깨기 전설' },
+    { min: 4500, name: '전설의 정복자' }
+  ];
+  const UNIT_ICONS = { u1: '🔢', u1_gcd: '🧮', u2: '➕', u3: '✏️', u4: '📐', u5: '⚡', u6: '🧩' };
+  const DEFAULT_BY_ID = {};
+  const DEFAULT_QUIZ_BY_ID = {};
+  DEFAULT_PROBLEMS.forEach((p) => {
+    DEFAULT_BY_ID[p.id] = p;
+    if (p.quiz) DEFAULT_QUIZ_BY_ID[p.id] = p.quiz;
+  });
+
+  function loadJSON(key, fallback) {
+    const raw = localStorage.getItem(key);
+    if (!raw) return JSON.parse(JSON.stringify(fallback));
+    try { return JSON.parse(raw); } catch (e) { return JSON.parse(JSON.stringify(fallback)); }
+  }
+  function getStatuses() { return loadJSON('mb_statuses', {}); }
+
+  // 예전 버전에서 저장된 기본 문제(quiz 메타데이터 없음)에 한해, 문제·정답이 그대로일 때 기본 quiz를 붙여 준다.
+  function attachDefaultQuiz(p) {
+    if (!p || p.quiz || !DEFAULT_QUIZ_BY_ID[p.id]) return p;
+    const def = DEFAULT_BY_ID[p.id];
+    if (def && p.answer === def.answer && p.question === def.question) {
+      const copy = Object.assign({}, p);
+      copy.quiz = DEFAULT_QUIZ_BY_ID[p.id];
+      return copy;
+    }
+    return p;
+  }
+  function getProblems() {
+    const arr = loadJSON('mb_problems', DEFAULT_PROBLEMS);
+    if (!Array.isArray(arr)) return JSON.parse(JSON.stringify(DEFAULT_PROBLEMS));
+    return arr.map(attachDefaultQuiz);
+  }
+  function getConcepts() {
+    const stored = loadJSON('mb_concepts', DEFAULT_CONCEPTS);
+    const out = {};
+    Object.keys(DEFAULT_CONCEPTS).forEach((k) => { out[k] = (stored && stored[k] !== undefined) ? stored[k] : DEFAULT_CONCEPTS[k]; });
+    Object.keys(stored || {}).forEach((k) => { if (out[k] === undefined) out[k] = stored[k]; });
+    return out;
+  }
+  function getGame() {
+    const g = loadJSON('mb_game', {});
+    if (!g || typeof g !== 'object' || Array.isArray(g)) return { xp: 0, combo: 0, bestCombo: 0, muted: false };
+    return {
+      xp: (typeof g.xp === 'number' && isFinite(g.xp)) ? g.xp : 0,
+      combo: (typeof g.combo === 'number' && isFinite(g.combo)) ? g.combo : 0,
+      bestCombo: (typeof g.bestCombo === 'number' && isFinite(g.bestCombo)) ? g.bestCombo : 0,
+      muted: !!g.muted
+    };
+  }
+  function saveGame(g) { localStorage.setItem('mb_game', JSON.stringify(g)); }
+
+  const MERGE_VER = '2026-12-19-gcd-v1';
+  const NEW_DEFAULT_IDS = ['p11','p12','p13','p14','p15','p16','p17','p18','p19','p20','p21','p22','p23','p24','p25','p26','p27','p28','p29','p30','p31','p32','p33','p34','p35','p36','p37','p38','p39','p40','p41'];
+  // 최대공약수·최소공배수 전용 단원(u1_gcd)으로 옮긴 기존 기본 문제 ID (풀이 기록은 ID로 묶여 있어 그대로 유지된다)
+  const MOVED_TO_GCD_IDS = ['p6', 'p7', 'p8'];
+
+  // 새 기본 문제를 기존 사용자 목록에 한 번만 안전하게 병합 (사용자가 삭제한 문제·수정한 내용은 보존)
+  function mergeUpdatedDefaults() {
+    if (localStorage.getItem('mb_problems_ver') === MERGE_VER) return;
+    const raw = localStorage.getItem('mb_problems');
+    if (raw) {
+      try {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          const deleted = loadJSON('mb_deleted_ids', []);
+          const delSet = new Set(Array.isArray(deleted) ? deleted : []);
+          let moved = false;
+          arr.forEach((p) => {
+            if (p && MOVED_TO_GCD_IDS.indexOf(p.id) >= 0 && p.unit === 'u1') {
+              p.unit = 'u1_gcd';
+              moved = true;
+            }
+          });
+          const have = new Set(arr.map((p) => p && p.id));
+          const missing = DEFAULT_PROBLEMS.filter((p) => NEW_DEFAULT_IDS.indexOf(p.id) >= 0 && !have.has(p.id) && !delSet.has(p.id));
+          if (missing.length || moved) localStorage.setItem('mb_problems', JSON.stringify(arr.concat(missing)));
+        }
+      } catch (e) {}
+    }
+    const rawC = localStorage.getItem('mb_concepts');
+    if (rawC) {
+      try {
+        const c = JSON.parse(rawC);
+        if (c && typeof c === 'object') {
+          let changed = false;
+          ['u1_gcd', 'u2', 'u3', 'u4', 'u5'].forEach((u) => {
+            if (c[u] === undefined || c[u] === '' || c[u] === OLD_DEFAULT_CONCEPTS[u]) {
+              c[u] = DEFAULT_CONCEPTS[u];
+              changed = true;
+            }
+          });
+          if (changed) localStorage.setItem('mb_concepts', JSON.stringify(c));
+        }
+      } catch (e) {}
+    }
+    localStorage.setItem('mb_problems_ver', MERGE_VER);
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  // ===== 답안 정규화·채점 =====
+  function normalizeText(s) {
+    return String(s == null ? '' : s)
+      .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+      .replace(/[−–—]/g, '-')
+      .replace(/,/g, '')
+      .replace(/\s+/g, '')
+      .trim();
+  }
+  function parseNumberLike(raw) {
+    if (raw == null) return null;
+    let s = normalizeText(raw);
+    if (!s) return null;
+    s = s.replace(/^(정답|답)[:：]?/, '');
+    // 단위 접미사 제거 (개, 번, 일, 명, 자리, 도, °, m, cm 등)
+    const units = ['개수', '가지', '자리', '개', '번', '일', '명', '°', '도', 'cm', 'km', 'm', '초', '분', '회'];
+    let changed = true;
+    let guard = 0;
+    while (changed && guard < 4) {
+      changed = false;
+      guard++;
+      for (let i = 0; i < units.length; i++) {
+        const u = units[i];
+        if (s.length > u.length && s.slice(-u.length).toLowerCase() === u.toLowerCase()) {
+          s = s.slice(0, -u.length);
+          changed = true;
+          break;
+        }
+      }
+    }
+    let m = s.match(/^([+-]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+    if (m) {
+      const den = parseFloat(m[2]);
+      if (!den) return null;
+      return parseFloat(m[1]) / den;
+    }
+    m = s.match(/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/);
+    if (m) {
+      const v = parseFloat(s);
+      return isNaN(v) ? null : v;
+    }
+    return null;
+  }
+  function isNumCorrect(raw, target) {
+    const v = parseNumberLike(raw);
+    if (v === null) return false;
+    return Math.abs(v - target) <= 1e-6 * Math.max(1, Math.abs(target));
+  }
+  function isTextCorrect(raw, answer) {
+    const a = parseNumberLike(raw);
+    const b = parseNumberLike(answer);
+    if (a !== null && b !== null) return Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+    const ni = normalizeText(raw).toLowerCase();
+    const na = normalizeText(answer).toLowerCase();
+    if (!ni) return false;
+    if (ni === na) return true;
+    return ni.length >= 2 && na.indexOf(ni) >= 0;
+  }
+
+  // ===== 레벨·XP 계산 =====
+  function levelInfo(xp) {
+    let idx = 0;
+    for (let i = 0; i < LEVELS.length; i++) if (xp >= LEVELS[i].min) idx = i;
+    const cur = LEVELS[idx];
+    const next = LEVELS[idx + 1] || null;
+    let pct = 100, text = 'MAX · XP ' + xp;
+    if (next) {
+      const span = next.min - cur.min;
+      pct = Math.max(0, Math.min(100, ((xp - cur.min) / span) * 100));
+      text = 'XP ' + xp + ' / ' + next.min;
+    }
+    return { idx: idx, level: idx + 1, name: cur.name, cur: cur, next: next, pct: pct, text: text };
+  }
+  function countDone(problems, statuses) {
+    let n = 0;
+    problems.forEach((p) => { if (statuses[p.id] === 'done') n++; });
+    return n;
+  }
+
+  // ===== 목록·인쇄·문자 탭 (기존 기능) =====
+  function renderUnits() {
+    const strip = document.getElementById('unitStrip');
+    const sel = document.getElementById('fUnit');
+    strip.innerHTML = '';
+    sel.innerHTML = '';
+    DEFAULT_UNITS.forEach((u) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (u.id === curUnit ? ' active' : '');
+      b.textContent = u.name;
+      b.addEventListener('click', () => {
+        curUnit = u.id;
+        curType = '전체';
+        try { sessionStorage.setItem('mb_unit', curUnit); } catch (e) {}
+        renderAll();
+      });
+      strip.appendChild(b);
+
+      const opt = document.createElement('option');
+      opt.value = u.id;
+      opt.textContent = u.name;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderConcept() {
+    const unitObj = DEFAULT_UNITS.find((u) => u.id === curUnit) || DEFAULT_UNITS[0];
+    document.getElementById('conceptTitle').textContent = `📖 ${unitObj.name} 핵심 개념 · 성질`;
+    const concepts = getConcepts();
+    const txt = concepts[curUnit] || '아직 등록된 개념이 없습니다.';
+    const body = document.getElementById('conceptBody');
+    body.innerHTML = '';
+    txt.split('\n').forEach((line) => {
+      if (!line.trim()) return;
+      const div = document.createElement('div');
+      div.className = 'concept-item';
+      div.textContent = line;
+      body.appendChild(div);
+    });
+  }
+
+  function renderTypes(unitProblems) {
+    const types = ['전체', ...Array.from(new Set(unitProblems.map((p) => p.type).filter(Boolean)))];
+    const strip = document.getElementById('typeStrip');
+    strip.innerHTML = '';
+    types.forEach((t) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (t === curType ? ' active' : '');
+      b.textContent = t;
+      b.addEventListener('click', () => { curType = t; renderProblems(); });
+      strip.appendChild(b);
+    });
+
+    const dl = document.getElementById('typeSuggestions');
+    dl.innerHTML = '';
+    types.filter((t) => t !== '전체').forEach((t) => {
+      const o = document.createElement('option');
+      o.value = t;
+      dl.appendChild(o);
+    });
+  }
+
+  function renderProblems() {
+    const all = getProblems();
+    const statuses = getStatuses();
+    const unitProblems = all.filter((p) => p.unit === curUnit);
+    renderTypes(unitProblems);
+
+    const filtered = unitProblems.filter((p) => {
+      const st = statuses[p.id] || 'todo';
+      if (curType !== '전체' && p.type !== curType) return false;
+      if (curStatus !== 'all' && st !== curStatus) return false;
+      return true;
+    });
+
+    const listEl = document.getElementById('problemList');
+    listEl.innerHTML = '';
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">해당 조건의 문제가 없습니다. 위 <strong>+ 문제 추가</strong>로 넣어 보세요!</div>';
+      updateShareBar(filtered);
+      return;
+    }
+
+    filtered.forEach((p, idx) => {
+      const st = statuses[p.id] || 'todo';
+      const isSel = selectedIds.has(p.id);
+
+      const card = document.createElement('div');
+      card.className = 'p-card' + (isSel ? ' selected' : '');
+      card.innerHTML = `
+        <div class="p-top">
+          <div class="p-check-wrap">
+            <input type="checkbox" class="no-print" data-sel="${esc(p.id)}" ${isSel ? 'checked' : ''}>
+            <strong style="font-size:13px;">문제 ${idx + 1}</strong>
+            ${p.type ? `<span class="tag">${esc(p.type)}</span>` : ''}
+          </div>
+          <button type="button" class="no-print" data-toggle-ans="${esc(p.id)}">정답/해설 보기</button>
+        </div>
+        <div class="p-q">${esc(p.question)}</div>
+        <div class="p-ans-wrap" id="ans_${esc(p.id)}" style="display:none;">
+          ${p.level ? `<div class="p-lvl">🏷️ 출처 · 난이도: ${esc(p.level)}</div>` : ''}
+          <div class="p-ans"><strong>정답:</strong> ${esc(p.answer || '-')}${p.solution ? `\n\n${esc(p.solution)}` : ''}</div>
+          ${p.memo ? `<div class="p-memo">📝 오답 메모: ${esc(p.memo)}</div>` : ''}
+        </div>
+        <div class="status-pills no-print">
+          <button type="button" class="s-pill ${st === 'todo' ? 'on-todo' : ''}" data-st-set="${esc(p.id)}:todo">안 푼 문제</button>
+          <button type="button" class="s-pill ${st === 'done' ? 'on-done' : ''}" data-st-set="${esc(p.id)}:done">✅ 완료</button>
+          <button type="button" class="s-pill ${st === 'review' ? 'on-review' : ''}" data-st-set="${esc(p.id)}:review">🔁 복습 필요</button>
+          <button type="button" class="s-pill ${st === 'wrong' ? 'on-wrong' : ''}" data-st-set="${esc(p.id)}:wrong">❌ 오답노트</button>
+        </div>
+        <div class="p-actions no-print">
+          <button type="button" data-edit="${esc(p.id)}">수정·메모</button>
+          <button type="button" class="danger" data-del="${esc(p.id)}">삭제</button>
+        </div>
+      `;
+      listEl.appendChild(card);
+    });
+
+    listEl.querySelectorAll('[data-sel]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) selectedIds.add(cb.dataset.sel);
+        else selectedIds.delete(cb.dataset.sel);
+        renderProblems();
+      });
+    });
+
+    listEl.querySelectorAll('[data-toggle-ans]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById('ans_' + btn.dataset.toggleAns);
+        const open = box.style.display === 'none';
+        box.style.display = open ? 'block' : 'none';
+        btn.textContent = open ? '정답/해설 숨기기' : '정답/해설 보기';
+      });
+    });
+
+    listEl.querySelectorAll('[data-st-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const parts = btn.dataset.stSet.split(':');
+        const id = parts[0], nextSt = parts[1];
+        const map = getStatuses();
+        map[id] = nextSt;
+        localStorage.setItem('mb_statuses', JSON.stringify(map));
+        renderProblems();
+        renderGame();
+      });
+    });
+
+    listEl.querySelectorAll('[data-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => openProblemEditor(btn.dataset.edit));
+    });
+
+    listEl.querySelectorAll('[data-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delId = btn.dataset.del;
+        const next = getProblems().filter((x) => x.id !== delId);
+        localStorage.setItem('mb_problems', JSON.stringify(next));
+        const deleted = loadJSON('mb_deleted_ids', []);
+        const delArr = Array.isArray(deleted) ? deleted : [];
+        if (delArr.indexOf(delId) < 0) delArr.push(delId);
+        localStorage.setItem('mb_deleted_ids', JSON.stringify(delArr));
+        selectedIds.delete(delId);
+        renderProblems();
+        renderGame();
+      });
+    });
+
+    updateShareBar(filtered);
+  }
+
+  function buildMessageText() {
+    const all = getProblems();
+    const chosen = all.filter((p) => selectedIds.has(p.id));
+    const includeAns = document.getElementById('chkIncludeAns').checked;
+    if (chosen.length === 0) return '';
+    return chosen.map((p, i) => {
+      let block = `[문제 ${i + 1}] (${p.type || '수학'})\n${p.question}`;
+      if (includeAns) {
+        block += `\n→ 정답: ${p.answer || '-'}`;
+        if (p.solution) block += `\n풀이: ${p.solution}`;
+        if (p.level) block += `\n→ 출처 · 난이도: ${p.level}`;
+      }
+      return block;
+    }).join('\n\n');
+  }
+
+  function updateShareBar(filtered) {
+    document.getElementById('selCount').textContent = `${selectedIds.size}문제 선택됨`;
+    // Update printable download file
+    const unitObj = DEFAULT_UNITS.find((u) => u.id === curUnit) || DEFAULT_UNITS[0];
+    const targetList = selectedIds.size > 0
+      ? getProblems().filter((p) => selectedIds.has(p.id))
+      : filtered;
+    const printHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(unitObj.name)} 시험지</title><style>body{font-family:sans-serif;max-width:720px;margin:24px auto;padding:0 16px;line-height:1.6;}h1{font-size:18px;border-bottom:2px solid #222;padding-bottom:8px;}.q{margin:22px 0 38px;page-break-inside:avoid;}.meta{font-size:12px;color:#555;margin-bottom:4px;}.ans-page{page-break-before:always;border-top:1px dashed #999;padding-top:16px;}.lvl{font-size:11px;color:#666;font-weight:400;}@media print{.no-print{display:none;}}</style></head><body><button class="no-print" onclick="window.print()">🖨️ 인쇄하기</button><h1>${esc(unitObj.name)} 연습 문제</h1>${targetList.map((p, i) => `<div class="q"><div class="meta">${i + 1}번 · ${esc(p.type)}</div><div>${esc(p.question).replace(/\n/g, '<br>')}</div></div>`).join('')}<div class="ans-page"><h2>정답 및 해설</h2>${targetList.map((p, i) => `<p><strong>${i + 1}번. 정답: ${esc(p.answer)}</strong>${p.level ? ` <span class="lvl">(${esc(p.level)})</span>` : ''}<br>${esc(p.solution).replace(/\n/g, '<br>')}</p>`).join('')}</div></body></html>`;
+    const blob = new Blob([printHtml], { type: 'text/html;charset=utf-8' });
+    const dlBtn = document.getElementById('btnDownloadPrint');
+    if (dlBtn.dataset.url && typeof URL !== 'undefined' && URL.revokeObjectURL) URL.revokeObjectURL(dlBtn.dataset.url);
+    const url = URL.createObjectURL(blob);
+    dlBtn.dataset.url = url;
+    dlBtn.href = url;
+  }
+
+  function openProblemEditor(id) {
+    const all = getProblems();
+    const target = id ? all.find((x) => x.id === id) : null;
+    editingId = id || null;
+    document.getElementById('pEditorTitle').textContent = target ? '문제 수정 · 오답 메모' : '새 문제 넣기';
+    document.getElementById('fUnit').value = target ? target.unit : curUnit;
+    document.getElementById('fType').value = target ? target.type : (curType !== '전체' ? curType : '');
+    document.getElementById('fLevel').value = target ? target.level : '';
+    document.getElementById('fAns').value = target ? target.answer : '';
+    document.getElementById('fQuestion').value = target ? target.question : '';
+    document.getElementById('fSolution').value = target ? target.solution : '';
+    document.getElementById('fMemo').value = target ? target.memo : '';
+    document.getElementById('problemEditor').style.display = 'block';
+    const editor = document.getElementById('problemEditor');
+    if (editor.scrollIntoView) editor.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  document.getElementById('btnNewProblem').addEventListener('click', () => openProblemEditor(null));
+  document.getElementById('cancelProblem').addEventListener('click', () => {
+    document.getElementById('problemEditor').style.display = 'none';
+  });
+  document.getElementById('saveProblem').addEventListener('click', () => {
+    const q = document.getElementById('fQuestion').value.trim();
+    if (!q) return;
+    const item = {
+      id: editingId || ('p_' + Date.now()),
+      unit: document.getElementById('fUnit').value,
+      type: document.getElementById('fType').value.trim() || '기타 유형',
+      level: document.getElementById('fLevel').value.trim(),
+      answer: document.getElementById('fAns').value.trim(),
+      question: q,
+      solution: document.getElementById('fSolution').value.trim(),
+      memo: document.getElementById('fMemo').value.trim()
+    };
+    const all = getProblems();
+    const old = editingId ? all.find((x) => x.id === editingId) : null;
+    if (old && old.quiz && old.answer === item.answer && old.question === item.question) item.quiz = old.quiz;
+    const idx = all.findIndex((x) => x.id === item.id);
+    if (idx >= 0) all[idx] = item;
+    else all.unshift(item);
+    localStorage.setItem('mb_problems', JSON.stringify(all));
+    curUnit = item.unit;
+    document.getElementById('problemEditor').style.display = 'none';
+    renderAll();
+  });
+
+  document.getElementById('btnToggleConceptEdit').addEventListener('click', () => {
+    const concepts = getConcepts();
+    document.getElementById('inputConcept').value = concepts[curUnit] || '';
+    const box = document.getElementById('conceptEditor');
+    box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  });
+  document.getElementById('cancelConcept').addEventListener('click', () => {
+    document.getElementById('conceptEditor').style.display = 'none';
+  });
+  document.getElementById('saveConcept').addEventListener('click', () => {
+    const concepts = getConcepts();
+    concepts[curUnit] = document.getElementById('inputConcept').value;
+    localStorage.setItem('mb_concepts', JSON.stringify(concepts));
+    document.getElementById('conceptEditor').style.display = 'none';
+    renderConcept();
+  });
+
+  document.getElementById('statusBar').querySelectorAll('.stat-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curStatus = btn.dataset.st;
+      document.getElementById('statusBar').querySelectorAll('.stat-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProblems();
+    });
+  });
+
+  document.getElementById('btnSelectAll').addEventListener('click', () => {
+    const unitProblems = getProblems().filter((p) => p.unit === curUnit);
+    if (selectedIds.size >= unitProblems.length) selectedIds.clear();
+    else unitProblems.forEach((p) => selectedIds.add(p.id));
+    renderProblems();
+  });
+
+  document.getElementById('chkIncludeAns').addEventListener('change', () => renderProblems());
+
+  document.getElementById('btnCopyText').addEventListener('click', () => {
+    const txt = buildMessageText();
+    if (!txt) {
+      document.getElementById('copyToast').textContent = '먼저 문제를 체크해 주세요';
+      setTimeout(() => { document.getElementById('copyToast').textContent = ''; }, 2000);
+      return;
+    }
+    const ta = document.getElementById('copyTextarea');
+    ta.value = txt;
+    document.getElementById('copyPreviewBox').style.display = 'block';
+    if (ta.focus) ta.focus();
+    if (ta.select) ta.select();
+    document.getElementById('copyToast').textContent = '아래 창을 길게 눌러 복사하세요';
+    setTimeout(() => { document.getElementById('copyToast').textContent = ''; }, 3000);
+  });
+
+  document.getElementById('btnClosePreview').addEventListener('click', () => {
+    document.getElementById('copyPreviewBox').style.display = 'none';
+  });
+
+  document.getElementById('btnPrintTest').addEventListener('click', () => {
+    document.body.classList.add('print-hide-ans');
+    if (typeof window !== 'undefined' && window.print) window.print();
+    setTimeout(() => document.body.classList.remove('print-hide-ans'), 500);
+  });
+
+  // ===== 🎮 판 깨기 게임 모드 =====
+  function showMapScreen() {
+    arena = null;
+    const ms = document.getElementById('mapScreen');
+    const as = document.getElementById('arenaScreen');
+    if (ms) ms.style.display = 'block';
+    if (as) as.style.display = 'none';
+  }
+
+  function setView(view) {
+    curView = view === 'list' ? 'list' : 'game';
+    const gv = document.getElementById('gameView');
+    const lv = document.getElementById('listView');
+    if (gv) gv.style.display = curView === 'game' ? 'block' : 'none';
+    if (lv) lv.style.display = curView === 'list' ? 'block' : 'none';
+    const tg = document.getElementById('tabGame');
+    const tl = document.getElementById('tabList');
+    if (tg) { if (curView === 'game') tg.classList.add('active'); else tg.classList.remove('active'); }
+    if (tl) { if (curView === 'list') tl.classList.add('active'); else tl.classList.remove('active'); }
+    if (curView === 'list') {
+      renderUnits();
+      renderConcept();
+      renderProblems();
+    } else {
+      // 🎮 판 깨기 탭은 항상 메인 화면(스테이지 선택·판 맵)으로 돌아온다.
+      // 진행 중이던 아레나 화면이 남아 있어도 닫고 메인을 보여 준다.
+      showMapScreen();
+      renderGame();
+      try { if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0); } catch (e) {}
+    }
+  }
+
+  function renderGameHud() {
+    const game = getGame();
+    const statuses = getStatuses();
+    const all = getProblems();
+    const doneN = countDone(all, statuses);
+    const li = levelInfo(game.xp);
+    const setTxt = function(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setTxt('hudLvLabel', 'LV.' + li.level);
+    setTxt('hudLvName', li.name);
+    setTxt('hudXpText', li.text);
+    setTxt('hudCombo', '🔥 ' + (game.combo || 0) + '연속');
+    setTxt('hudBest', '최고 🔥 ' + (game.bestCombo || 0) + '연속');
+    setTxt('hudCleared', doneN + '/' + all.length + ' 판 클리어');
+    const cp = document.getElementById('hudCombo');
+    if (cp) { if (game.combo >= 2) cp.classList.add('hot'); else cp.classList.remove('hot'); }
+    const fill = document.getElementById('hudXpFill');
+    if (fill) fill.style.width = li.pct.toFixed(1) + '%';
+    const mb = document.getElementById('btnMute');
+    if (mb) {
+      mb.textContent = game.muted ? '🔇' : '🔊';
+      mb.title = game.muted ? '소리 켜기' : '음소거';
+    }
+  }
+
+  function availableUnits(all) {
+    return DEFAULT_UNITS.filter((u) => all.some((p) => p.unit === u.id));
+  }
+
+  function renderStageSelect() {
+    const all = getProblems();
+    const statuses = getStatuses();
+    const units = availableUnits(all);
+    if (units.length && !units.some((u) => u.id === curUnit)) {
+      curUnit = units[0].id;
+      try { sessionStorage.setItem('mb_unit', curUnit); } catch (e) {}
+    }
+    const strip = document.getElementById('stageSelect');
+    if (!strip) return;
+    let html = '';
+    if (!units.length) {
+      html = '<div class="game-empty">아직 문제가 없어요. 📋 목록·인쇄·문자 탭에서 문제를 추가해 보세요!</div>';
+      strip.innerHTML = html;
+      return;
+    }
+    units.forEach((u) => {
+      const probs = all.filter((p) => p.unit === u.id);
+      const doneN = countDone(probs, statuses);
+      const conquered = probs.length > 0 && doneN === probs.length;
+      const pct = probs.length ? Math.round((doneN / probs.length) * 100) : 0;
+      html += '<button type="button" class="stage-card' + (u.id === curUnit ? ' active' : '') + (conquered ? ' conquered' : '') + '" data-stage-unit="' + esc(u.id) + '">' +
+        (conquered ? '<span class="sc-badge">🏆 정복</span>' : '') +
+        '<div class="sc-top"><span class="sc-icon">' + (UNIT_ICONS[u.id] || '📘') + '</span><span class="sc-count">' + doneN + '/' + probs.length + '</span></div>' +
+        '<div class="sc-name">' + esc(u.name) + '</div>' +
+        '<div class="sc-bar"><div class="sc-fill" style="width:' + pct + '%"></div></div>' +
+        '</button>';
+    });
+    strip.innerHTML = html;
+    strip.querySelectorAll('[data-stage-unit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        curUnit = btn.dataset.stageUnit;
+        try { sessionStorage.setItem('mb_unit', curUnit); } catch (e) {}
+        renderStageSelect();
+        renderStageMap();
+      });
+    });
+  }
+
+  function renderStageMap() {
+    const map = document.getElementById('stageMap');
+    const title = document.getElementById('mapTitle');
+    const sub = document.getElementById('mapSub');
+    if (!map) return;
+    const all = getProblems();
+    const statuses = getStatuses();
+    const unitObj = DEFAULT_UNITS.find((u) => u.id === curUnit) || { id: curUnit, name: curUnit };
+    const probs = all.filter((p) => p.unit === curUnit);
+    if (title) title.textContent = (UNIT_ICONS[curUnit] || '🗺️') + ' ' + unitObj.name;
+    if (sub) sub.textContent = probs.length + '개의 판' + (probs.length ? ' · 마지막 판은 👑 BOSS' : '');
+    if (!probs.length) {
+      map.innerHTML = '<div class="game-empty">이 스테이지에는 문제가 없어요. 📋 목록·인쇄·문자 탭에서 문제를 추가해 보세요!</div>';
+      return;
+    }
+    let nextIdx = -1;
+    for (let i = 0; i < probs.length; i++) {
+      if (statuses[probs[i].id] !== 'done') { nextIdx = i; break; }
+    }
+    let html = '';
+    probs.forEach((p, i) => {
+      const st = statuses[p.id] || 'todo';
+      const isBoss = i === probs.length - 1;
+      const isNext = i === nextIdx;
+      const cls = 'tile' + (st === 'done' ? ' done' : '') + (st === 'review' ? ' review' : '') + (st === 'wrong' ? ' wrong' : '') + (isBoss ? ' boss' : '') + (isNext ? ' next' : '');
+      let statusTxt = '대기';
+      if (st === 'done') statusTxt = '✓ 클리어';
+      else if (st === 'review') statusTxt = '🔁 복습';
+      else if (st === 'wrong') statusTxt = '❌ 오답';
+      const numLabel = (isBoss ? '👑 ' : '') + (i + 1) + '판';
+      const typeLabel = isBoss ? ('BOSS · ' + (p.type || '')) : (p.type || '수학');
+      html += '<button type="button" class="' + cls + '" data-tile-id="' + esc(p.id) + '">' +
+        '<span class="tile-num">' + esc(numLabel) + '</span>' +
+        (isNext ? '<span class="next-tag">▶ 도전!</span>' : '') +
+        '<span class="tile-type">' + esc(typeLabel) + '</span>' +
+        '<span class="tile-status">' + statusTxt + '</span>' +
+        '</button>';
+    });
+    map.innerHTML = html;
+    map.querySelectorAll('[data-tile-id]').forEach((btn) => {
+      btn.addEventListener('click', () => openArena(btn.dataset.tileId));
+    });
+  }
+
+  function renderGame() {
+    renderGameHud();
+    renderStageSelect();
+    renderStageMap();
+  }
+
+  // ===== 도전 아레나 =====
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function openArena(id) {
+    const all = getProblems();
+    const p = all.find((x) => x.id === id);
+    if (!p) return;
+    curUnit = p.unit;
+    try { sessionStorage.setItem('mb_unit', curUnit); } catch (e) {}
+    let order = null;
+    if (p.quiz && p.quiz.mode === 'choice' && Array.isArray(p.quiz.choices)) {
+      order = shuffle(p.quiz.choices.map((_, i) => i));
+    }
+    arena = { id: p.id, order: order, draft: '', status: 'idle', revealed: false, hintOpen: false, disabled: {}, wrongSaved: false, gain: 0, bonus: 0, replay: false, conquered: false };
+    const ms = document.getElementById('mapScreen');
+    const as = document.getElementById('arenaScreen');
+    if (ms) ms.style.display = 'none';
+    if (as) as.style.display = 'block';
+    renderArena();
+    try { if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function closeArena() {
+    showMapScreen();
+    renderGame();
+    try { if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function captureDraft() {
+    if (!arena) return;
+    const inp = document.getElementById('arenaInput');
+    if (inp && typeof inp.value === 'string') arena.draft = inp.value;
+  }
+
+  function buildHintBox(unitObj) {
+    const concepts = getConcepts();
+    const txt = concepts[unitObj.id] || '아직 등록된 개념이 없습니다.';
+    let html = '<strong>💡 ' + esc(unitObj.name) + ' 핵심 개념 힌트</strong>';
+    txt.split('\n').forEach((line) => {
+      if (!line.trim()) return;
+      html += '<div class="hint-item">' + esc(line) + '</div>';
+    });
+    return '<div class="hint-box" id="arenaHintBox">' + html + '</div>';
+  }
+
+  function renderArena() {
+    if (!arena) return;
+    const all = getProblems();
+    const p = all.find((x) => x.id === arena.id);
+    if (!p) { closeArena(); return; }
+    const statuses = getStatuses();
+    const probs = all.filter((x) => x.unit === p.unit);
+    const idx = probs.findIndex((x) => x.id === p.id);
+    const total = probs.length;
+    const isBoss = idx === total - 1;
+    const unitObj = DEFAULT_UNITS.find((u) => u.id === p.unit) || { id: p.unit, name: p.unit };
+
+    const chip = document.getElementById('arenaChip');
+    if (chip) chip.textContent = (idx + 1) + '판 / ' + total + '판' + (isBoss ? ' 👑 BOSS' : '');
+    const meta = document.getElementById('arenaMeta');
+    if (meta) {
+      meta.innerHTML =
+        (isBoss ? '<span class="tag boss">👑 BOSS</span>' : '') +
+        (p.type ? '<span class="tag">' + esc(p.type) + '</span>' : '') +
+        (statuses[p.id] === 'done' ? '<span class="tag done-tag">✓ 클리어한 판</span>' : '');
+    }
+    const qEl = document.getElementById('arenaQ');
+    if (qEl) qEl.textContent = p.question;
+
+    renderArenaAnswer(p);
+    renderArenaFeedback(p, unitObj);
+  }
+
+  function renderArenaAnswer(p) {
+    const area = document.getElementById('arenaAnswerArea');
+    if (!area) return;
+    if (arena.status === 'cleared') {
+      area.innerHTML = '<div class="arena-solved">✅ 정답 처리 완료 — 아래 해설을 확인해 보세요!</div>';
+      return;
+    }
+    const quiz = p.quiz;
+    if (quiz && quiz.mode === 'choice' && Array.isArray(quiz.choices)) {
+      const shortAll = quiz.choices.every((c) => String(c).length <= 3);
+      const keys = ['①', '②', '③', '④', '⑤', '⑥'];
+      let html = '<div class="choice-grid' + (shortAll ? ' short' : '') + '">';
+      arena.order.forEach((origIdx, pos) => {
+        const isDisabled = !!arena.disabled[origIdx];
+        html += '<button type="button" class="choice-card' + (shortAll ? ' short' : '') + (isDisabled ? ' wrong-pick' : '') + '" data-choice="' + origIdx + '"' + (isDisabled ? ' disabled' : '') + '>' +
+          '<span class="ck">' + (keys[pos] || (pos + 1)) + '</span><span class="ct">' + esc(quiz.choices[origIdx]) + '</span></button>';
+      });
+      html += '</div>';
+      area.innerHTML = html;
+      area.querySelectorAll('[data-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!arena || arena.status === 'cleared') return;
+          const origIdx = parseInt(btn.dataset.choice, 10);
+          if (arena.disabled[origIdx]) return;
+          const correctIdx = (typeof quiz.correct === 'number') ? quiz.correct : 0;
+          if (origIdx === correctIdx) handleCorrect(p);
+          else handleWrong(p, origIdx);
+        });
+      });
+      return;
+    }
+    if (quiz && quiz.mode === 'num') {
+      const ph = quiz.unit ? ('숫자로 답 입력 (' + quiz.unit + ' 붙여도 OK)') : '답 입력 (숫자·분수, 예: -45, 8/3)';
+      area.innerHTML = '<div class="num-row">' +
+        '<input type="text" id="arenaInput" class="arena-input" inputmode="decimal" autocomplete="off" placeholder="' + esc(ph) + '" value="' + esc(arena.draft || '') + '">' +
+        '<button type="button" id="arenaSubmit" class="btn-shout">⚔️ 정답 외치기!</button>' +
+        '</div>';
+      bindArenaInput();
+      return;
+    }
+    // 사용자 추가 문제 등 quiz 메타데이터 없음: 자유 입력 비교 + 풀었어요!(클리어)
+    area.innerHTML = '<div class="num-row">' +
+      '<input type="text" id="arenaInput" class="arena-input" autocomplete="off" placeholder="내 답 입력" value="' + esc(arena.draft || '') + '">' +
+      '<button type="button" id="arenaSubmit" class="btn-shout">⚔️ 정답 비교</button>' +
+      '</div>' +
+      '<div class="fb-actions"><button type="button" id="btnSelfClear" class="primary">풀었어요! (클리어)</button></div>' +
+      '<div class="custom-note">직접 추가한 문제예요. 답을 맞히면 자동 채점, 스스로 풀었다면 [풀었어요! (클리어)]를 누르세요.</div>';
+    bindArenaInput();
+    const self = document.getElementById('btnSelfClear');
+    if (self) self.addEventListener('click', () => { if (arena && arena.status !== 'cleared') handleCorrect(p); });
+  }
+
+  function bindArenaInput() {
+    const inp = document.getElementById('arenaInput');
+    if (inp) {
+      inp.addEventListener('input', () => { if (arena) arena.draft = inp.value; });
+      inp.addEventListener('keydown', (e) => { if (e && (e.key === 'Enter' || e.keyCode === 13)) submitArena(); });
+    }
+    const btn = document.getElementById('arenaSubmit');
+    if (btn) btn.addEventListener('click', () => submitArena());
+  }
+
+  function renderArenaFeedback(p, unitObj) {
+    const fb = document.getElementById('arenaFeedback');
+    if (!fb) return;
+    if (arena.status === 'cleared') {
+      const probs = getProblems().filter((x) => x.unit === p.unit);
+      const idx = probs.findIndex((x) => x.id === p.id);
+      const nextP = (idx >= 0 && idx + 1 < probs.length) ? probs[idx + 1] : null;
+      const game = getGame();
+      let bonusHtml = '';
+      if (arena.bonus > 0) bonusHtml = '<small>🔥 ' + game.combo + '연속 콤보 보너스 +' + arena.bonus + ' XP 포함!</small>';
+      else if (arena.replay) bonusHtml = '<small>이미 깬 판 복습 클리어 보너스</small>';
+      let conqHtml = '';
+      if (arena.conquered) conqHtml = '<div class="conquest-badge">🏆 ' + esc(unitObj.name) + ' 정복 달성!</div>';
+      fb.innerHTML = '<div class="fb clear">' +
+        '<div class="clear-banner">STAGE CLEAR!</div>' +
+        '<div class="fb-msg ok-msg">정답! 🎉</div>' +
+        '<div class="xp-gain">+' + arena.gain + ' XP' + bonusHtml + '</div>' +
+        conqHtml +
+        '<div class="fb-actions">' +
+          '<button type="button" id="btnToggleClearAns">📖 해설·오답 메모 보기</button>' +
+          (nextP
+            ? '<button type="button" class="primary" id="btnNextStage" data-next-id="' + esc(nextP.id) + '">다음 판 도전 →</button>'
+            : '') +
+          '<button type="button"' + (nextP ? '' : ' class="primary"') + ' id="btnBackToMap">🏠 메인으로</button>' +
+        '</div>' +
+        '<div class="p-ans-wrap" id="arenaAnsWrap" style="display:none;">' +
+          (p.level ? '<div class="p-lvl">🏷️ 출처 · 난이도: ' + esc(p.level) + '</div>' : '') +
+          '<div class="p-ans"><strong>정답:</strong> ' + esc(p.answer || '-') + (p.solution ? '\n\n' + esc(p.solution) : '') + '</div>' +
+          (p.memo ? '<div class="p-memo">📝 오답 메모: ' + esc(p.memo) + '</div>' : '') +
+        '</div>' +
+        '</div>';
+      const toggleBtn = document.getElementById('btnToggleClearAns');
+      if (toggleBtn) toggleBtn.addEventListener('click', () => {
+        const box = document.getElementById('arenaAnsWrap');
+        if (!box) return;
+        const open = box.style.display === 'none';
+        box.style.display = open ? 'block' : 'none';
+        toggleBtn.textContent = open ? '📖 해설·오답 메모 숨기기' : '📖 해설·오답 메모 보기';
+      });
+      const nextBtn = document.getElementById('btnNextStage');
+      if (nextBtn) nextBtn.addEventListener('click', () => openArena(nextBtn.dataset.nextId));
+      const mapBtn = document.getElementById('btnBackToMap');
+      if (mapBtn) mapBtn.addEventListener('click', () => closeArena());
+      return;
+    }
+    if (arena.status === 'wrong') {
+      let html = '<div class="fb wrong">' +
+        '<div class="fb-msg wrong-msg">틀렸어요! 다시 도전해 볼까요?</div>' +
+        '<div class="fb-actions">' +
+          '<button type="button" id="btnHint">💡 개념 힌트</button>' +
+          '<button type="button" id="btnWrongNote" class="danger">' + (arena.wrongSaved ? '✓ 오답노트에 담김' : '❌ 오답노트에 담기') + '</button>' +
+          '<button type="button" id="btnRevealAnswer">정답/해설 확인</button>' +
+          '<button type="button" id="btnWrongBackMap">🏠 메인으로</button>' +
+        '</div>';
+      if (arena.hintOpen) html += buildHintBox(unitObj);
+      if (arena.revealed) {
+        html += '<div class="p-ans-wrap arena-reveal" id="arenaReveal">' +
+          (p.level ? '<div class="p-lvl">🏷️ 출처 · 난이도: ' + esc(p.level) + '</div>' : '') +
+          '<div class="p-ans"><strong>정답:</strong> ' + esc(p.answer || '-') + (p.solution ? '\n\n' + esc(p.solution) : '') + '</div>' +
+          (p.memo ? '<div class="p-memo">📝 오답 메모: ' + esc(p.memo) + '</div>' : '') +
+          '</div>';
+      }
+      html += '</div>';
+      fb.innerHTML = html;
+      const hb = document.getElementById('btnHint');
+      if (hb) hb.addEventListener('click', () => { if (!arena) return; captureDraft(); arena.hintOpen = !arena.hintOpen; renderArena(); });
+      const wb = document.getElementById('btnWrongNote');
+      if (wb) wb.addEventListener('click', () => {
+        const st = getStatuses();
+        st[p.id] = 'wrong';
+        localStorage.setItem('mb_statuses', JSON.stringify(st));
+        if (arena) arena.wrongSaved = true;
+        renderArena();
+        renderGame();
+      });
+      const rb = document.getElementById('btnRevealAnswer');
+      if (rb) rb.addEventListener('click', () => { if (!arena) return; captureDraft(); arena.revealed = true; renderArena(); });
+      const wbBack = document.getElementById('btnWrongBackMap');
+      if (wbBack) wbBack.addEventListener('click', () => closeArena());
+      return;
+    }
+    fb.innerHTML = '';
+  }
+
+  function submitArena() {
+    if (!arena || arena.status === 'cleared') return;
+    const all = getProblems();
+    const p = all.find((x) => x.id === arena.id);
+    if (!p) return;
+    captureDraft();
+    const raw = arena.draft || '';
+    if (!String(raw).trim()) return;
+    const quiz = p.quiz;
+    if (quiz && quiz.mode === 'num') {
+      if (isNumCorrect(raw, quiz.value)) handleCorrect(p);
+      else handleWrong(p, null);
+    } else if (!quiz || !quiz.mode) {
+      if (isTextCorrect(raw, p.answer || '')) handleCorrect(p);
+      else handleWrong(p, null);
+    }
+  }
+
+  function handleCorrect(p) {
+    const statuses = getStatuses();
+    const wasDone = statuses[p.id] === 'done';
+    statuses[p.id] = 'done';
+    localStorage.setItem('mb_statuses', JSON.stringify(statuses));
+    const game = getGame();
+    game.combo = (game.combo || 0) + 1;
+    if (game.combo > game.bestCombo) game.bestCombo = game.combo;
+    let gain, bonus = 0;
+    if (wasDone) { gain = 30; }
+    else { bonus = Math.min(100, Math.max(0, (game.combo - 1) * 20)); gain = 100 + bonus; }
+    game.xp += gain;
+    saveGame(game);
+    if (arena) {
+      arena.status = 'cleared';
+      arena.revealed = false;
+      arena.hintOpen = false;
+      arena.gain = gain;
+      arena.bonus = bonus;
+      arena.replay = wasDone;
+      const probs = getProblems().filter((x) => x.unit === p.unit);
+      const st2 = getStatuses();
+      arena.conquered = !wasDone && probs.length > 0 && probs.every((x) => st2[x.id] === 'done');
+    }
+    playClearSound();
+    spawnConfetti();
+    renderArena();
+    renderGame();
+  }
+
+  function handleWrong(p, choiceIdx) {
+    const game = getGame();
+    game.combo = 0;
+    saveGame(game);
+    if (arena) {
+      arena.status = 'wrong';
+      arena.revealed = false;
+      if (typeof choiceIdx === 'number') arena.disabled[choiceIdx] = true;
+      arena.draft = '';
+    }
+    playFailSound();
+    renderArena();
+    renderGameHud();
+    const card = document.getElementById('arenaCard');
+    if (card && card.classList) {
+      card.classList.remove('shake');
+      if (typeof card.offsetWidth === 'number') { void card.offsetWidth; }
+      card.classList.add('shake');
+      setTimeout(() => { try { card.classList.remove('shake'); } catch (e) {} }, 650);
+    }
+    const inp = document.getElementById('arenaInput');
+    if (inp && typeof inp.focus === 'function') { try { inp.focus(); } catch (e) {} }
+  }
+
+  // ===== 효과음 (AudioContext가 있을 때만, 조용히 동작) =====
+  function getAudioCtx() {
+    if (getGame().muted) return null;
+    try {
+      const AC = (typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext)) ||
+        (typeof AudioContext !== 'undefined' ? AudioContext : null);
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function playTone(ctx, freq, startAt, dur, type, vol) {
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.06, startAt + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startAt);
+      osc.stop(startAt + dur + 0.03);
+    } catch (e) {}
+  }
+  function playClearSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const t = ctx.currentTime || 0;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(ctx, f, t + i * 0.08, 0.17, 'triangle', 0.07));
+    } catch (e) {}
+  }
+  function playFailSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const t = ctx.currentTime || 0;
+      playTone(ctx, 196, t, 0.16, 'sawtooth', 0.05);
+      playTone(ctx, 146.83, t + 0.1, 0.2, 'sawtooth', 0.05);
+    } catch (e) {}
+  }
+
+  function spawnConfetti() {
+    const layer = document.getElementById('fxLayer');
+    if (!layer) return;
+    const colors = ['#ffd23f', '#ff6b6b', '#4ecdc4', '#5b46f5', '#7cf29c', '#ff9f1c'];
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('span');
+      s.className = 'confetti';
+      const left = 50 + (Math.random() * 60 - 30);
+      const tx = Math.random() * 180 - 90;
+      const rot = Math.random() * 720 - 360;
+      const dur = 0.9 + Math.random() * 0.8;
+      s.style.left = left.toFixed(1) + '%';
+      s.style.background = colors[i % colors.length];
+      s.style.animationDuration = dur.toFixed(2) + 's';
+      if (typeof s.style.setProperty === 'function') {
+        s.style.setProperty('--tx', tx.toFixed(0) + 'px');
+        s.style.setProperty('--rot', rot.toFixed(0) + 'deg');
+      }
+      layer.appendChild(s);
+      setTimeout(() => {
+        try { if (s.parentNode && s.parentNode.removeChild) s.parentNode.removeChild(s); } catch (e) {}
+      }, 1700);
+    }
+  }
+
+  document.getElementById('tabGame').addEventListener('click', () => setView('game'));
+  document.getElementById('tabList').addEventListener('click', () => setView('list'));
+  document.getElementById('btnArenaBack').addEventListener('click', () => closeArena());
+  const btnArenaBackBottomEl = document.getElementById('btnArenaBackBottom');
+  if (btnArenaBackBottomEl) btnArenaBackBottomEl.addEventListener('click', () => closeArena());
+  const btnListMainEl = document.getElementById('btnListMain');
+  if (btnListMainEl) btnListMainEl.addEventListener('click', () => setView('game'));
+  document.getElementById('btnMute').addEventListener('click', () => {
+    const g = getGame();
+    g.muted = !g.muted;
+    saveGame(g);
+    renderGameHud();
+  });
+
+  function renderAll() {
+    renderUnits();
+    renderConcept();
+    renderProblems();
+    renderGame();
+  }
+  mergeUpdatedDefaults();
+  renderAll();
+  setView('game');
+})();
+</script>
+</body>
+</html>

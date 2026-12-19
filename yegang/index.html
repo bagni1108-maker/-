@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>📚 예강 공부방</title>
+<meta name="description" content="예비중1 예강의 공부방 — 중등 혼공 진도·공부량 체크와 중등 수학 문제은행·오답노트를 한 화면에서 여는 학습 허브">
+<meta name="theme-color" content="#F6F4EE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="예강 공부방">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --paper: #F7F5EF;
+    --paper-2: #F1EEE5;
+    --ink: #2C3733;
+    --ink-soft: #62706A;
+    --line: rgba(44, 55, 51, 0.09);
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background:
+      radial-gradient(120% 90% at 88% -10%, #DCEAE2 0%, rgba(220, 234, 226, 0) 62%),
+      radial-gradient(110% 80% at 0% 0%, #E7EEF6 0%, rgba(231, 238, 246, 0) 55%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 55%, #EEF3F0 100%);
+    background-attachment: fixed;
+    padding: calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 20px);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; width: 100%; margin: auto; }
+
+  header { text-align: center; margin: 10px 0 clamp(20px, 4vh, 34px); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FFFFFF;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 15px;
+    font-size: clamp(12px, 3.1vw, 14px);
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    box-shadow: 0 2px 10px rgba(44, 55, 51, 0.05);
+  }
+  h1 {
+    margin: 14px 0 0;
+    font-size: clamp(28px, 7.4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.18;
+  }
+  h1 .accent { color: #5C8A6B; }
+  .hint {
+    margin: 12px auto 0;
+    max-width: 34em;
+    font-size: clamp(13px, 3.5vw, 16px);
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 9px 15px;
+    display: inline-block;
+    word-break: keep-all;
+  }
+  .today {
+    margin: 12px 0 0;
+    font-size: clamp(12px, 3.1vw, 13.5px);
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: -0.1px;
+    opacity: 0.9;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(14px, 2.8vw, 22px);
+  }
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: clamp(190px, 32vh, 290px);
+    padding: clamp(20px, 3.6vw, 30px);
+    border-radius: clamp(22px, 4vw, 30px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 3px 0 rgba(44, 55, 51, 0.06), 0 14px 30px rgba(44, 55, 51, 0.08);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 8px;
+    background: var(--accent);
+    z-index: -1;
+  }
+  .card::after {
+    content: "";
+    position: absolute;
+    right: -46px;
+    top: -46px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--tint);
+    opacity: 0.75;
+    z-index: -1;
+  }
+
+  .icon {
+    width: clamp(58px, 14vw, 86px);
+    height: clamp(58px, 14vw, 86px);
+    border-radius: clamp(17px, 4vw, 24px);
+    display: grid;
+    place-items: center;
+    font-size: clamp(30px, 7.4vw, 44px);
+    line-height: 1;
+    background: var(--tint);
+  }
+  .kicker {
+    margin-top: 4px;
+    font-size: clamp(11.5px, 3vw, 13px);
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: var(--accent-deep);
+  }
+  .name {
+    font-size: clamp(19px, 4.6vw, 27px);
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    line-height: 1.26;
+    word-break: keep-all;
+  }
+  .desc {
+    font-size: clamp(13px, 3.2vw, 15.5px);
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+  .foot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .tag {
+    align-self: flex-start;
+    font-size: clamp(11px, 2.8vw, 12.5px);
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    color: var(--accent-deep);
+    background: var(--tint);
+    white-space: nowrap;
+  }
+  .go {
+    font-size: clamp(12.5px, 3.1vw, 14px);
+    font-weight: 800;
+    color: var(--accent-deep);
+    white-space: nowrap;
+  }
+
+  .card:active { transform: translateY(2px) scale(0.985); box-shadow: 0 1px 0 rgba(44, 55, 51, 0.07), 0 5px 12px rgba(44, 55, 51, 0.07); }
+  .card:focus-visible { outline: 3px solid #4C6FA3; outline-offset: 3px; }
+
+  .c1 { --accent: #5C8A6B; --tint: #E9F2EC; --accent-deep: #3C684C; }
+  .c2 { --accent: #4C6FA3; --tint: #E7EFF9; --accent-deep: #33517C; }
+
+  footer {
+    margin: clamp(20px, 4.2vh, 34px) 0 0;
+    text-align: center;
+    font-size: clamp(12px, 3.2vw, 14px);
+    font-weight: 600;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  footer .dot { opacity: 0.35; margin: 0 6px; }
+  footer strong { color: var(--ink); }
+
+  /* 아주 낮은 가로 화면(폰 가로)일 때 */
+  @media (max-height: 440px) and (orientation: landscape) {
+    header { margin-bottom: 12px; }
+    h1 { font-size: clamp(21px, 4.6vw, 27px); margin-top: 8px; }
+    .hint { font-size: 12px; padding: 6px 12px; }
+    .today { margin-top: 6px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { min-height: 140px; padding: 14px 16px; gap: 4px; }
+    .icon { width: 42px; height: 42px; font-size: 23px; border-radius: 13px; }
+    .kicker { margin-top: 0; }
+    .name { font-size: 16px; }
+    .desc { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">📚 예강 공부방</div>
+    <h1>오늘도 <span class="accent">한 칸</span>씩</h1>
+    <p class="hint">진도표로 오늘 할 양을 정하고, 문제은행으로 다져요.</p>
+    <p class="today" id="todayLine"></p>
+  </header>
+
+  <main class="grid">
+    <a class="card c1" href="../study.html">
+      <div class="icon" aria-hidden="true">🗓️</div>
+      <div class="kicker">진도 · 공부량</div>
+      <div class="name">중등 혼공 진도 · 공부량 체크</div>
+      <div class="desc">시기별 진도 체크, 공부 시간 기록, 프린트표 저장, 50분 타이머</div>
+      <div class="foot-row">
+        <span class="tag">진도 관리</span>
+        <span class="go">열기 →</span>
+      </div>
+    </a>
+
+    <a class="card c2" href="../math-bank/">
+      <div class="icon" aria-hidden="true">📐</div>
+      <div class="kicker">수학 · 오답노트</div>
+      <div class="name">중등 수학 문제은행 · 오답노트</div>
+      <div class="desc">판을 깨며 문제 풀기, 개념 정리, 오답노트, 시험지 인쇄</div>
+      <div class="foot-row">
+        <span class="tag">문제은행</span>
+        <span class="go">열기 →</span>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    각 앱에서 <strong>← 뒤로가기</strong>를 누르면 이 화면으로 돌아와요<span class="dot">·</span>홈 화면에 추가하면 앱처럼 열려요
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    var d = new Date();
+    var el = document.getElementById('todayLine');
+    if (el) {
+      el.textContent = d.getMonth() + 1 + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일 · 오늘도 한 칸씩';
+    }
+  })();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* 오프라인 캐시는 없어도 화면은 열림 */ });
+    });
+  }
+</script>
+</body>
+</html>

@@ -556,7 +556,7 @@
       <span class="timer-time" id="timerDisplay">50:00</span>
       <button class="timer-btn" id="timerToggle">시작</button>
       <button class="timer-btn secondary" id="timerReset">리셋</button>
-      <button class="print-btn" id="printSheetBtn" type="button">🖨️ 프린트표 저장</button>
+      <a class="print-btn" id="printSheetBtn" download="혼공_진도_체크표.html" href="#" style="text-decoration:none;display:inline-flex;align-items:center;">🖨️ 프린트표 저장</a>
     </div>
   </header>
 
@@ -911,7 +911,7 @@ document.getElementById('addLogBtn').onclick = () => {
   render();
 };
 
-document.getElementById('printSheetBtn').onclick = () => {
+function buildPrintHtml() {
   const period = PERIODS.find(p => p.id === activePeriod) || PERIODS[0];
   const mode = localStorage.getItem('study_mode') || 'break';
   const spec = STUDY_MODES[mode] || STUDY_MODES.break;
@@ -949,7 +949,9 @@ document.getElementById('printSheetBtn').onclick = () => {
     <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td style="font-size:11px;color:#666;">○ / △ / ×</td><td></td></tr>
   `).join('');
 
-  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+  return {
+    period,
+    html: `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
 <title>중등 혼공 진도·시간·메타인지 체크표</title>
 <style>
   @page { size: A4; margin: 12mm; }
@@ -981,18 +983,16 @@ document.getElementById('printSheetBtn').onclick = () => {
   <thead><tr><th style="width:48px;">날짜</th><th style="width:42px;">과목</th><th>교재 · 쪽수 (범위)</th><th style="width:74px;">걸린 시간</th><th style="width:64px;">점수</th><th style="width:78px;">완전학습</th><th>공부 평가 / 막힌 점</th></tr></thead>
   <tbody>${logRows}</tbody>
 </table>
-</body></html>`;
+</body></html>`
+  };
+}
 
-  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `혼공_진도_체크표_${period.id}.html`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-};
+function updatePrintLink() {
+  const { period, html } = buildPrintHtml();
+  const dl = document.getElementById('printSheetBtn');
+  dl.href = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+  dl.download = `혼공_진도_체크표_${period.id}.html`;
+}
 
 function render() {
   renderStudyTracker();
@@ -1112,6 +1112,9 @@ function render() {
     card.appendChild(list);
     ekGrid.appendChild(card);
   });
+
+  updatePrintLink();
+}
 
   const ekMemo = document.getElementById('ekMemo');
   ekMemo.value = localStorage.getItem('memo_ek') || '';
