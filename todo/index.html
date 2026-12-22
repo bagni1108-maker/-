@@ -73,6 +73,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .figure .unit { font-size: .56em; font-weight: 600; color: var(--quiet); margin-left: 6px; letter-spacing: -0.01em; }
 .track { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
 .fill { display: block; height: 100%; width: 100%; border-radius: 999px; background: var(--key); transform: scaleX(0); transform-origin: left center; transition: transform .2s ease-out; }
+.breakdown { margin: 0; font-size: 13px; font-weight: 600; color: var(--quiet); }
 .cheer { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--green); animation: cheerIn .2s ease-out both; }
 @keyframes cheerIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
@@ -110,6 +111,16 @@ button { cursor: pointer; touch-action: manipulation; }
 }
 .qchip:active { transform: scale(.97); }
 .qchip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.scope { display: flex; gap: 8px; }
+.scope-btn {
+  flex: 1 1 0; min-height: 44px; padding: 6px 8px;
+  border: none; border-radius: 12px;
+  background: var(--fill); color: var(--quiet);
+  font-size: 13.5px; font-weight: 700; line-height: 1.3;
+  transition: transform .12s ease-out;
+}
+.scope-btn:active { transform: scale(.97); }
+.scope-btn.on { background: var(--key); color: var(--on-key); }
 .form-err { margin: -2px 2px 0; font-size: 13px; font-weight: 600; color: var(--red); }
 .form-actions { display: flex; gap: 8px; }
 .btn {
@@ -125,6 +136,16 @@ button { cursor: pointer; touch-action: manipulation; }
 
 /* ---------- list ---------- */
 .list-card { padding: 6px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 4px 12px; }
+.sec-title { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.sec-add {
+  flex: none; min-height: 44px; padding: 0 14px;
+  border: none; border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 700;
+  transition: transform .12s ease-out;
+}
+.sec-add:active { transform: scale(.97); }
 .list { list-style: none; margin: 0; padding: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; border-radius: 14px; }
 .row-main {
@@ -188,6 +209,16 @@ button { cursor: pointer; touch-action: manipulation; }
 .menu-btn.danger { color: var(--red); }
 .confirm-q { flex: 1 1 auto; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
 .row-confirm .btn { flex: 0 0 auto; min-width: 66px; min-height: 44px; padding: 0 14px; font-size: 14px; }
+.row-links { flex-basis: 100%; display: flex; padding: 0 8px 10px 48px; }
+.link-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 999px;
+  background: var(--fill); color: var(--text);
+  font-size: 13.5px; font-weight: 700; text-decoration: none;
+  transition: transform .12s ease-out;
+}
+.link-btn:active { transform: scale(.97); }
 
 .empty { margin: 0; padding: 20px 16px 22px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--quiet); }
 
@@ -219,7 +250,8 @@ button { cursor: pointer; touch-action: manipulation; }
 .foot-confirm .acts { display: flex; gap: 8px; }
 .foot-confirm .btn { min-height: 44px; }
 
-.chip:focus-visible, .qchip:focus-visible, .btn:focus-visible, .more:focus-visible,
+.chip:focus-visible, .qchip:focus-visible, .scope-btn:focus-visible, .sec-add:focus-visible,
+.btn:focus-visible, .more:focus-visible, .link-btn:focus-visible,
 .menu-btn:focus-visible, .add-btn:focus-visible, .ghost-btn:focus-visible, .row-main:focus-visible {
   outline: 2px solid var(--key); outline-offset: 2px;
 }
@@ -238,10 +270,11 @@ button { cursor: pointer; touch-action: manipulation; }
       <p class="date" id="dateLine"></p>
     </div>
     <p class="figure" aria-live="polite" aria-atomic="true"><span id="doneCount">0</span><span class="sep">/</span><span id="totalCount">0</span><span class="unit">완료</span></p>
-    <div class="track" id="track" role="progressbar" aria-label="오늘 완료 진행률" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+    <div class="track" id="track" role="progressbar" aria-label="전체 완료 진행률" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
       <span class="fill" id="bar"></span>
     </div>
-    <p class="cheer" id="cheer" hidden>오늘 할 일을 모두 마쳤어요!</p>
+    <p class="breakdown" id="breakdown"></p>
+    <p class="cheer" id="cheer" hidden>오늘 할 일과 운동을 모두 마쳤어요!</p>
   </header>
 
   <nav class="filters" aria-label="보기 필터">
@@ -253,6 +286,10 @@ button { cursor: pointer; touch-action: manipulation; }
   <section class="form-card card" id="formCard" hidden>
     <form class="todo-form" id="todoForm" novalidate>
       <h2 class="form-heading" id="formHeading">할 일 추가</h2>
+      <div class="scope" role="group" aria-label="넣을 곳">
+        <button type="button" class="scope-btn on" data-scope="todo" aria-pressed="true">오늘 할 일로 넣기</button>
+        <button type="button" class="scope-btn" data-scope="daily" aria-pressed="false">매일 반복 운동으로 넣기</button>
+      </div>
       <label class="sr-only" for="fTitle">할 일</label>
       <input class="field" id="fTitle" name="title" type="text" maxlength="80" placeholder="할 일 (예: 서류 제출하기)" autocomplete="off" enterkeyhint="next">
       <label class="sr-only" for="fNote">메모 · 시간</label>
@@ -263,6 +300,9 @@ button { cursor: pointer; touch-action: manipulation; }
         <button type="button" class="qchip" data-note="업무" aria-pressed="false">업무</button>
         <button type="button" class="qchip" data-note="결재" aria-pressed="false">결재</button>
       </div>
+      <label class="sr-only" for="fUrl">참고 링크 (선택)</label>
+      <input class="field" id="fUrl" name="url" type="url" inputmode="url" maxlength="500" placeholder="참고 링크 (선택) · 유튜브 주소 붙여넣기" autocomplete="off" enterkeyhint="done">
+      <p class="form-err" id="urlErr" hidden>http:// 또는 https:// 로 시작하는 주소를 넣어 주세요.</p>
       <p class="form-err" id="formErr" hidden>제목을 입력해 주세요.</p>
       <div class="form-actions">
         <button type="button" class="btn" id="formCancel">취소</button>
@@ -271,7 +311,19 @@ button { cursor: pointer; touch-action: manipulation; }
     </form>
   </section>
 
+  <section class="list-card card" aria-label="매일 운동 목록">
+    <div class="sec-head">
+      <h2 class="sec-title">🏃 매일 운동</h2>
+      <button type="button" class="sec-add" id="dailyAddBtn">+ 추가</button>
+    </div>
+    <ul class="list" id="dailyList"></ul>
+    <p class="empty" id="dailyEmpty" hidden></p>
+  </section>
+
   <section class="list-card card" aria-label="오늘의 할 일 목록">
+    <div class="sec-head">
+      <h2 class="sec-title">✅ 오늘 할 일</h2>
+    </div>
     <ul class="list" id="list"></ul>
     <p class="empty" id="empty" hidden></p>
   </section>
@@ -300,12 +352,37 @@ function createTodoStore(storage, now) {
   'use strict';
   var ORDER_KEY = 'todo.order';
   var ITEM_PREFIX = 'todo.item.';
-  // 공개 웹페이지(GitHub Pages) 배포본: 개인 업무 시드는 넣지 않는다.
+  var DAILY_ORDER_KEY = 'todo.dailyOrder';
+  var DAILY_PREFIX = 'todo.daily.';
+  var DAILY_DATE_KEY = 'todo.dailyLastDate';
+  // 공개 웹페이지(GitHub Pages) 배포본: 개인 업무 할 일 시드는 넣지 않는다.
   var SEED = [];
+  var DAILY_SEED = [
+    { id: 'daily-1', title: '골반전방경사 교정 운동', note: '뱃살 교정 · 매일 루틴', url: 'https://youtube.com/shorts/8lGZNo4sj4A?si=Huk5ogyMy0W4sIaO' },
+    { id: 'daily-2', title: '거북목 교정 운동', note: '매일 루틴', url: 'https://youtube.com/shorts/CrQEUHJR33U?si=araaDLb_lnIuSW2K' },
+    { id: 'daily-3', title: '막대기 자세·굽은 어깨 교정 운동', note: 'One Stick, Perfect Posture · 매일 루틴', url: 'https://youtube.com/shorts/YUuKT76td-Y?si=6gIEiafzBT_fBXW2' }
+  ];
 
   var order = [];
   var items = {};
+  var dailyOrder = [];
+  var dailyItems = {};
 
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayStr() {
+    var d = now();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function text(v) {
+    return String(v === undefined || v === null ? '' : v).trim();
+  }
+  function cleanUrl(raw) {
+    var s = text(raw);
+    if (!s) return '';
+    if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s)) s = 'https://' + s.replace(/^\/+/, '');
+    if (!/^https?:\/\/\S+$/i.test(s)) return null;
+    return s;
+  }
   function readJSON(key) {
     try {
       var raw = storage.getItem(key);
@@ -316,18 +393,31 @@ function createTodoStore(storage, now) {
   function writeJSON(key, value) {
     try { storage.setItem(key, JSON.stringify(value)); } catch (e) {}
   }
-  function listItemKeys() {
+  function readText(key) {
+    try {
+      var v = storage.getItem(key);
+      return v === undefined ? null : v;
+    } catch (e) { return null; }
+  }
+  function writeText(key, value) {
+    try { storage.setItem(key, value); } catch (e) {}
+  }
+  function listKeys(prefix) {
     var keys = [];
     try {
       for (var i = 0; i < storage.length; i++) {
         var k = storage.key(i);
-        if (k && k.indexOf(ITEM_PREFIX) === 0) keys.push(k);
+        if (k && k.indexOf(prefix) === 0) keys.push(k);
       }
     } catch (e) {}
     return keys;
   }
+  function listItemKeys() { return listKeys(ITEM_PREFIX); }
+  function listDailyKeys() { return listKeys(DAILY_PREFIX); }
   function saveOrder() { writeJSON(ORDER_KEY, order); }
   function saveItem(item) { writeJSON(ITEM_PREFIX + item.id, item); }
+  function saveDailyOrder() { writeJSON(DAILY_ORDER_KEY, dailyOrder); }
+  function saveDailyItem(item) { writeJSON(DAILY_PREFIX + item.id, item); }
 
   function normalize(raw, id) {
     if (!raw || typeof raw !== 'object' || typeof raw.title !== 'string') return null;
@@ -335,10 +425,49 @@ function createTodoStore(storage, now) {
       id: id,
       title: raw.title,
       note: typeof raw.note === 'string' ? raw.note : '',
+      url: typeof raw.url === 'string' ? raw.url : '',
       done: !!raw.done,
       doneAt: raw.doneAt || null,
       createdAt: raw.createdAt || null
     };
+  }
+
+  function readList(orderKey, prefix) {
+    var rawOrder = readJSON(orderKey);
+    var outOrder = [];
+    var outItems = {};
+    var seen = {};
+    if (Array.isArray(rawOrder)) {
+      for (var i = 0; i < rawOrder.length; i++) {
+        var id = rawOrder[i];
+        if (typeof id !== 'string' || seen[id]) continue;
+        var it = normalize(readJSON(prefix + id), id);
+        if (!it) continue;
+        outItems[id] = it;
+        outOrder.push(id);
+        seen[id] = true;
+      }
+    } else {
+      // order key is missing or broken: adopt whatever item keys exist
+      var orphans = [];
+      var keys = listKeys(prefix);
+      for (var j = 0; j < keys.length; j++) {
+        var oid = keys[j].slice(prefix.length);
+        var oit = normalize(readJSON(keys[j]), oid);
+        if (oit) orphans.push(oit);
+      }
+      orphans.sort(function (a, b) {
+        return String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+      });
+      for (var k = 0; k < orphans.length; k++) {
+        if (!outItems[orphans[k].id]) {
+          outItems[orphans[k].id] = orphans[k];
+          outOrder.push(orphans[k].id);
+        }
+      }
+      if (orphans.length) writeJSON(orderKey, outOrder);
+    }
+    return { order: outOrder, items: outItems };
   }
 
   function seedIfEmpty() {
@@ -356,6 +485,7 @@ function createTodoStore(storage, now) {
         id: id,
         title: SEED[i].title,
         note: SEED[i].note,
+        url: '',
         done: false,
         doneAt: null,
         createdAt: stamp
@@ -368,42 +498,65 @@ function createTodoStore(storage, now) {
     return true;
   }
 
+  // 매일 운동 시드는 'todo.dailyOrder' 키가 아예 없고 남은 운동 항목 키도 없을 때만 채운다.
+  // 최초 방문자와 이전 빈 버전 사용자는 이 키가 없어 바로 3가지가 채워지고,
+  // 사용자가 운동을 모두 지워 dailyOrder가 []로 저장된 뒤에는 다시 채우지 않는다.
+  function seedDailyIfEmpty() {
+    var hasOrder = readText(DAILY_ORDER_KEY) !== null;
+    var keys = listDailyKeys();
+    if (hasOrder || keys.length > 0) return false;
+    var stamp = now().toISOString();
+    dailyOrder = [];
+    dailyItems = {};
+    for (var i = 0; i < DAILY_SEED.length; i++) {
+      var id = DAILY_SEED[i].id || ('daily-seed-' + (i + 1));
+      var item = {
+        id: id,
+        title: DAILY_SEED[i].title,
+        note: DAILY_SEED[i].note,
+        url: DAILY_SEED[i].url || '',
+        done: false,
+        doneAt: null,
+        createdAt: stamp
+      };
+      dailyItems[id] = item;
+      dailyOrder.push(id);
+      saveDailyItem(item);
+    }
+    saveDailyOrder();
+    writeText(DAILY_DATE_KEY, todayStr());
+    return true;
+  }
+
+  // When the calendar day changes, reset only the daily exercise ticks.
+  function applyDailyDate() {
+    var today = todayStr();
+    var last = readText(DAILY_DATE_KEY);
+    if (last === today) return false;
+    var changed = false;
+    for (var i = 0; i < dailyOrder.length; i++) {
+      var it = dailyItems[dailyOrder[i]];
+      if (it && (it.done || it.doneAt)) {
+        it.done = false;
+        it.doneAt = null;
+        saveDailyItem(it);
+        changed = true;
+      }
+    }
+    writeText(DAILY_DATE_KEY, today);
+    return changed;
+  }
+
   function load() {
     seedIfEmpty();
-    var rawOrder = readJSON(ORDER_KEY);
-    order = [];
-    items = {};
-    var seen = {};
-    if (Array.isArray(rawOrder)) {
-      for (var i = 0; i < rawOrder.length; i++) {
-        var id = rawOrder[i];
-        if (typeof id !== 'string' || seen[id]) continue;
-        var it = normalize(readJSON(ITEM_PREFIX + id), id);
-        if (!it) continue;
-        items[id] = it;
-        order.push(id);
-        seen[id] = true;
-      }
-    } else {
-      // order key is missing or broken: adopt whatever item keys exist
-      var orphans = [];
-      var keys = listItemKeys();
-      for (var j = 0; j < keys.length; j++) {
-        var oid = keys[j].slice(ITEM_PREFIX.length);
-        var oit = normalize(readJSON(keys[j]), oid);
-        if (oit) orphans.push(oit);
-      }
-      orphans.sort(function (a, b) {
-        return String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
-      });
-      for (var k = 0; k < orphans.length; k++) {
-        if (!items[orphans[k].id]) {
-          items[orphans[k].id] = orphans[k];
-          order.push(orphans[k].id);
-        }
-      }
-      if (orphans.length) saveOrder();
-    }
+    var todoData = readList(ORDER_KEY, ITEM_PREFIX);
+    order = todoData.order;
+    items = todoData.items;
+    seedDailyIfEmpty();
+    var dailyData = readList(DAILY_ORDER_KEY, DAILY_PREFIX);
+    dailyOrder = dailyData.order;
+    dailyItems = dailyData.items;
+    applyDailyDate();
   }
 
   function total() { return order.length; }
@@ -414,7 +567,31 @@ function createTodoStore(storage, now) {
     }
     return n;
   }
-  function get(id) { return items[id] || null; }
+  function dailyTotal() { return dailyOrder.length; }
+  function dailyCountDone() {
+    var n = 0;
+    for (var i = 0; i < dailyOrder.length; i++) {
+      if (dailyItems[dailyOrder[i]] && dailyItems[dailyOrder[i]].done) n++;
+    }
+    return n;
+  }
+  function summary() {
+    var td = countDone(), tt = total(), dd = dailyCountDone(), dt = dailyTotal();
+    return {
+      done: td + dd,
+      total: tt + dt,
+      todoDone: td,
+      todoTotal: tt,
+      dailyDone: dd,
+      dailyTotal: dt
+    };
+  }
+  function get(id) { return items[id] || dailyItems[id] || null; }
+  function getKind(id) {
+    if (items[id]) return 'todo';
+    if (dailyItems[id]) return 'daily';
+    return null;
+  }
   function all() {
     var out = [];
     for (var i = 0; i < order.length; i++) if (items[order[i]]) out.push(items[order[i]]);
@@ -426,8 +603,27 @@ function createTodoStore(storage, now) {
     if (filter === 'done') return arr.filter(function (it) { return it.done; });
     return arr.filter(function (it) { return !it.done; }).concat(arr.filter(function (it) { return it.done; }));
   }
+  function dailyAll() {
+    var out = [];
+    for (var i = 0; i < dailyOrder.length; i++) if (dailyItems[dailyOrder[i]]) out.push(dailyItems[dailyOrder[i]]);
+    return out;
+  }
+  function dailyVisible(filter) {
+    var arr = dailyAll();
+    if (filter === 'todo') return arr.filter(function (it) { return !it.done; });
+    if (filter === 'done') return arr.filter(function (it) { return it.done; });
+    return arr.filter(function (it) { return !it.done; }).concat(arr.filter(function (it) { return it.done; }));
+  }
 
   function toggle(id, when) {
+    if (dailyItems[id]) {
+      applyDailyDate();
+      var dit = dailyItems[id];
+      dit.done = !dit.done;
+      dit.doneAt = dit.done ? (when || now()).toISOString() : null;
+      saveDailyItem(dit);
+      return dit;
+    }
     var it = items[id];
     if (!it) return null;
     it.done = !it.done;
@@ -436,14 +632,17 @@ function createTodoStore(storage, now) {
     return it;
   }
 
-  function add(title, note) {
-    var t = String(title === undefined || title === null ? '' : title).trim();
+  function add(title, note, url) {
+    var t = text(title);
     if (!t) return null;
+    var u = cleanUrl(url);
+    if (u === null) return null;
     var id = 't' + now().getTime().toString(36) + Math.random().toString(36).slice(2, 6);
     var item = {
       id: id,
       title: t,
-      note: String(note === undefined || note === null ? '' : note).trim(),
+      note: text(note),
+      url: u,
       done: false,
       doneAt: null,
       createdAt: now().toISOString()
@@ -455,18 +654,105 @@ function createTodoStore(storage, now) {
     return item;
   }
 
-  function update(id, title, note) {
-    var it = items[id];
-    if (!it) return null;
-    var t = String(title === undefined || title === null ? '' : title).trim();
+  function dailyAdd(title, note, url) {
+    var t = text(title);
     if (!t) return null;
+    var u = cleanUrl(url);
+    if (u === null) return null;
+    applyDailyDate();
+    var id = 'd' + now().getTime().toString(36) + Math.random().toString(36).slice(2, 6);
+    var item = {
+      id: id,
+      title: t,
+      note: text(note),
+      url: u,
+      done: false,
+      doneAt: null,
+      createdAt: now().toISOString()
+    };
+    dailyItems[id] = item;
+    dailyOrder.push(id);
+    saveDailyItem(item);
+    saveDailyOrder();
+    return item;
+  }
+
+  function update(id, title, note, url) {
+    var isDaily = !!dailyItems[id];
+    var it = dailyItems[id] || items[id];
+    if (!it) return null;
+    var t = text(title);
+    if (!t) return null;
+    var u = url === undefined ? (it.url || '') : cleanUrl(url);
+    if (u === null) return null;
     it.title = t;
-    it.note = String(note === undefined || note === null ? '' : note).trim();
-    saveItem(it);
+    it.note = text(note);
+    it.url = u;
+    if (isDaily) saveDailyItem(it); else saveItem(it);
     return it;
   }
 
+  function setScope(id, kind) {
+    var fromDaily = !!dailyItems[id];
+    var fromTodo = !!items[id];
+    if (!fromDaily && !fromTodo) return null;
+    if (kind !== 'daily' && kind !== 'todo') return null;
+    if (kind === 'daily' && fromDaily) return dailyItems[id];
+    if (kind === 'todo' && fromTodo) return items[id];
+    if (kind === 'daily') {
+      var src = items[id];
+      delete items[id];
+      order = order.filter(function (x) { return x !== id; });
+      try { storage.removeItem(ITEM_PREFIX + id); } catch (e) {}
+      saveOrder();
+      applyDailyDate();
+      var nid = 'd' + now().getTime().toString(36) + Math.random().toString(36).slice(2, 6);
+      var item = {
+        id: nid,
+        title: src.title,
+        note: src.note || '',
+        url: src.url || '',
+        done: !!src.done,
+        doneAt: src.done ? (src.doneAt || null) : null,
+        createdAt: src.createdAt || now().toISOString()
+      };
+      dailyItems[nid] = item;
+      dailyOrder.push(nid);
+      saveDailyItem(item);
+      saveDailyOrder();
+      return item;
+    }
+    applyDailyDate();
+    var dsrc = dailyItems[id];
+    delete dailyItems[id];
+    dailyOrder = dailyOrder.filter(function (x) { return x !== id; });
+    try { storage.removeItem(DAILY_PREFIX + id); } catch (e) {}
+    saveDailyOrder();
+    var pid = 't' + now().getTime().toString(36) + Math.random().toString(36).slice(2, 6);
+    var pitem = {
+      id: pid,
+      title: dsrc.title,
+      note: dsrc.note || '',
+      url: dsrc.url || '',
+      done: !!dsrc.done,
+      doneAt: dsrc.done ? (dsrc.doneAt || null) : null,
+      createdAt: dsrc.createdAt || now().toISOString()
+    };
+    items[pid] = pitem;
+    order.push(pid);
+    saveItem(pitem);
+    saveOrder();
+    return pitem;
+  }
+
   function remove(id) {
+    if (dailyItems[id]) {
+      delete dailyItems[id];
+      dailyOrder = dailyOrder.filter(function (x) { return x !== id; });
+      try { storage.removeItem(DAILY_PREFIX + id); } catch (e) {}
+      saveDailyOrder();
+      return true;
+    }
     if (!items[id]) return false;
     delete items[id];
     order = order.filter(function (x) { return x !== id; });
@@ -501,18 +787,31 @@ function createTodoStore(storage, now) {
   return {
     ORDER_KEY: ORDER_KEY,
     ITEM_PREFIX: ITEM_PREFIX,
+    DAILY_ORDER_KEY: DAILY_ORDER_KEY,
+    DAILY_PREFIX: DAILY_PREFIX,
+    DAILY_DATE_KEY: DAILY_DATE_KEY,
     load: load,
     total: total,
     countDone: countDone,
+    dailyTotal: dailyTotal,
+    dailyCountDone: dailyCountDone,
+    summary: summary,
     get: get,
+    getKind: getKind,
     all: all,
     visible: visible,
+    dailyAll: dailyAll,
+    dailyVisible: dailyVisible,
     toggle: toggle,
     add: add,
+    dailyAdd: dailyAdd,
     update: update,
+    setScope: setScope,
     remove: remove,
     clearDone: clearDone,
-    startNewDay: startNewDay
+    startNewDay: startNewDay,
+    normalizeUrl: cleanUrl,
+    todayStr: todayStr
   };
 }
 /* ==== CORE:END ==== */
@@ -543,6 +842,7 @@ function createTodoStore(storage, now) {
   var dateLineEl = $('dateLine');
   var doneCountEl = $('doneCount');
   var totalCountEl = $('totalCount');
+  var breakdownEl = $('breakdown');
   var trackEl = $('track');
   var barEl = $('bar');
   var cheerEl = $('cheer');
@@ -552,10 +852,16 @@ function createTodoStore(storage, now) {
   var formHeading = $('formHeading');
   var fTitle = $('fTitle');
   var fNote = $('fNote');
+  var fUrl = $('fUrl');
   var formErr = $('formErr');
+  var urlErr = $('urlErr');
   var formCancel = $('formCancel');
   var formSubmit = $('formSubmit');
+  var scopeBtns = Array.prototype.slice.call(document.querySelectorAll('.scope-btn[data-scope]'));
   var quickChips = Array.prototype.slice.call(document.querySelectorAll('.qchip[data-note]'));
+  var dailyListEl = $('dailyList');
+  var dailyEmptyEl = $('dailyEmpty');
+  var dailyAddBtn = $('dailyAddBtn');
   var listEl = $('list');
   var emptyEl = $('empty');
   var addBtn = $('addBtn');
@@ -576,6 +882,7 @@ function createTodoStore(storage, now) {
     if (savedFilter === 'all' || savedFilter === 'todo' || savedFilter === 'done') filter = savedFilter;
   } catch (e) {}
   var editingId = null;
+  var formScope = 'todo';
   var openMenuId = null;
   var confirmId = null;
   var footerConfirm = null;
@@ -596,7 +903,7 @@ function createTodoStore(storage, now) {
   function saveFilter() {
     try { window.sessionStorage.setItem('todo.filter', filter); } catch (e) {}
   }
-  // 미니앱 전용 sprite(#glyph-*) 대신 일반 브라우저에서도 보이는 인라인 SVG
+  // 미니앱 전용 SVG sprite 대신 일반 브라우저에서도 보이는 인라인 SVG
   var GLYPHS = {
     plus: '<path d="M12 5v14M5 12h14"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -619,25 +926,34 @@ function createTodoStore(storage, now) {
     return svg;
   }
   function findRow(id) {
-    for (var i = 0; i < listEl.children.length; i++) {
-      var el = listEl.children[i];
-      if (el.dataset && el.dataset.id === id) return el;
+    var lists = [dailyListEl, listEl];
+    for (var l = 0; l < lists.length; l++) {
+      var kids = lists[l].children;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].dataset && kids[i].dataset.id === id) return kids[i];
+      }
     }
     return null;
   }
+  function isYouTubeUrl(u) {
+    return /^(https?:\/\/)?([a-z0-9-]+\.)*(youtube\.com|youtu\.be)\//i.test(String(u || ''));
+  }
+  function linkLabel(u) {
+    return isYouTubeUrl(u) ? '🔗 영상 보기' : '🔗 링크 열기';
+  }
 
   function renderHeader() {
-    var total = todo.total();
-    var done = todo.countDone();
-    doneCountEl.textContent = String(done);
-    totalCountEl.textContent = String(total);
-    var ratio = total > 0 ? done / total : 0;
+    var s = todo.summary();
+    doneCountEl.textContent = String(s.done);
+    totalCountEl.textContent = String(s.total);
+    var ratio = s.total > 0 ? s.done / s.total : 0;
     barEl.style.transform = 'scaleX(' + ratio + ')';
     trackEl.setAttribute('aria-valuemin', '0');
-    trackEl.setAttribute('aria-valuemax', String(total));
-    trackEl.setAttribute('aria-valuenow', String(done));
-    trackEl.setAttribute('aria-valuetext', done + ' / ' + total + ' 완료');
-    cheerEl.hidden = !(total > 0 && done === total);
+    trackEl.setAttribute('aria-valuemax', String(s.total));
+    trackEl.setAttribute('aria-valuenow', String(s.done));
+    trackEl.setAttribute('aria-valuetext', s.done + ' / ' + s.total + ' 완료');
+    breakdownEl.textContent = '오늘 할 일 ' + s.todoDone + '/' + s.todoTotal + ' · 매일 운동 ' + s.dailyDone + '/' + s.dailyTotal;
+    cheerEl.hidden = !(s.total > 0 && s.done === s.total);
   }
 
   function renderFilters() {
@@ -658,10 +974,12 @@ function createTodoStore(storage, now) {
     return b;
   }
 
-  function makeRow(it) {
+  function makeRow(it, kind) {
+    var isDaily = kind === 'daily';
     var li = document.createElement('li');
     li.className = 'row' + (it.done ? ' done' : '');
     li.setAttribute('data-id', it.id);
+    li.setAttribute('data-kind', isDaily ? 'daily' : 'todo');
 
     var main = document.createElement('button');
     main.type = 'button';
@@ -707,10 +1025,26 @@ function createTodoStore(storage, now) {
     var more = document.createElement('button');
     more.type = 'button';
     more.className = 'more';
-    more.setAttribute('aria-label', '할 일 메뉴');
+    more.setAttribute('aria-label', isDaily ? '운동 메뉴' : '할 일 메뉴');
     more.setAttribute('aria-expanded', openMenuId === it.id ? 'true' : 'false');
     more.appendChild(glyph('ellipsis'));
     li.appendChild(more);
+
+    if (it.url) {
+      var links = document.createElement('div');
+      links.className = 'row-links';
+      var a = document.createElement('a');
+      a.className = 'link-btn';
+      a.setAttribute('href', it.url);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+      a.textContent = linkLabel(it.url);
+      a.addEventListener('click', function (e) {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+      });
+      links.appendChild(a);
+      li.appendChild(links);
+    }
 
     if (openMenuId === it.id) {
       var menu = document.createElement('div');
@@ -726,7 +1060,7 @@ function createTodoStore(storage, now) {
       rowConfirm.className = 'row-confirm';
       var q = document.createElement('span');
       q.className = 'confirm-q';
-      q.textContent = '이 할 일을 삭제할까요?';
+      q.textContent = isDaily ? '이 운동을 삭제할까요?' : '이 할 일을 삭제할까요?';
       rowConfirm.appendChild(q);
       var no = document.createElement('button');
       no.type = 'button';
@@ -746,7 +1080,14 @@ function createTodoStore(storage, now) {
     return li;
   }
 
-  function emptyMessage() {
+  function emptyMessage(kind) {
+    if (kind === 'daily') {
+      if (filter === 'todo') {
+        return todo.dailyTotal() > 0 ? '오늘 운동은 모두 마쳤어요!' : '아직 매일 운동이 없어요. + 추가로 운동을 넣어 보세요.';
+      }
+      if (filter === 'done') return '아직 완료한 운동이 없어요.';
+      return '아직 매일 운동이 없어요. + 추가로 운동을 넣어 보세요.';
+    }
     if (filter === 'todo') {
       return todo.total() > 0 ? '남은 할 일이 없어요. 오늘 몫을 다 마쳤어요!' : '아직 할 일이 없어요. 아래에서 첫 할 일을 추가해 보세요.';
     }
@@ -757,9 +1098,15 @@ function createTodoStore(storage, now) {
   function renderList() {
     var items = todo.visible(filter);
     while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
-    for (var i = 0; i < items.length; i++) listEl.appendChild(makeRow(items[i]));
+    for (var i = 0; i < items.length; i++) listEl.appendChild(makeRow(items[i], 'todo'));
     emptyEl.hidden = items.length > 0;
-    if (items.length === 0) emptyEl.textContent = emptyMessage();
+    if (items.length === 0) emptyEl.textContent = emptyMessage('todo');
+
+    var ditems = todo.dailyVisible(filter);
+    while (dailyListEl.firstChild) dailyListEl.removeChild(dailyListEl.firstChild);
+    for (var j = 0; j < ditems.length; j++) dailyListEl.appendChild(makeRow(ditems[j], 'daily'));
+    dailyEmptyEl.hidden = ditems.length > 0;
+    if (ditems.length === 0) dailyEmptyEl.textContent = emptyMessage('daily');
   }
 
   function renderFooter() {
@@ -770,12 +1117,12 @@ function createTodoStore(storage, now) {
     if (footerConfirm === 'clear') {
       footActions.hidden = true;
       footConfirm.hidden = false;
-      footConfirmText.textContent = '완료한 항목 ' + done + '개를 비울까요?';
+      footConfirmText.textContent = '완료한 할 일 ' + done + '개를 비울까요? (매일 운동은 그대로 남아요)';
       footConfirmYes.textContent = '비우기';
     } else if (footerConfirm === 'newday') {
       footActions.hidden = true;
       footConfirm.hidden = false;
-      footConfirmText.textContent = '목록을 모두 비우고 새 날로 시작할까요?';
+      footConfirmText.textContent = '오늘 할 일을 모두 비우고 새 날로 시작할까요? (매일 운동은 그대로 남아요)';
       footConfirmYes.textContent = '새로 시작';
     } else {
       footActions.hidden = false;
@@ -800,23 +1147,41 @@ function createTodoStore(storage, now) {
     });
   }
 
-  function openForm(id) {
+  function syncScope() {
+    scopeBtns.forEach(function (b) {
+      var on = b.dataset.scope === formScope;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    fTitle.placeholder = formScope === 'daily' ? '운동 (예: 골반전방경사 교정 운동)' : '할 일 (예: 서류 제출하기)';
+    fNote.placeholder = formScope === 'daily' ? '메모 (선택 · 예: 뱃살 교정 · 매일 루틴)' : '메모 · 시간 (선택)';
+    formHeading.textContent = editingId
+      ? (formScope === 'daily' ? '운동 수정' : '할 일 수정')
+      : (formScope === 'daily' ? '운동 추가' : '할 일 추가');
+  }
+
+  function openForm(id, scope) {
     var editing = !!id;
     var it = editing ? todo.get(id) : null;
     if (editing && !it) return;
     editingId = editing ? id : null;
+    formScope = editing ? (todo.getKind(id) || 'todo') : (scope === 'daily' ? 'daily' : 'todo');
     openMenuId = null;
     confirmId = null;
     footerConfirm = null;
-    formHeading.textContent = editing ? '할 일 수정' : '할 일 추가';
     formSubmit.textContent = editing ? '저장' : '추가';
     fTitle.value = editing ? it.title : '';
     fNote.value = editing ? (it.note || '') : '';
+    fUrl.value = editing ? (it.url || '') : '';
     formErr.hidden = true;
+    urlErr.hidden = true;
     fTitle.removeAttribute('aria-invalid');
+    fUrl.removeAttribute('aria-invalid');
     syncQuickChips();
+    syncScope();
     formCard.hidden = false;
     addBtn.hidden = true;
+    dailyAddBtn.hidden = true;
     renderList();
     renderFooter();
     try { formCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
@@ -825,15 +1190,20 @@ function createTodoStore(storage, now) {
 
   function closeForm() {
     editingId = null;
-    formHeading.textContent = '할 일 추가';
+    formScope = 'todo';
     formSubmit.textContent = '추가';
     formCard.hidden = true;
     addBtn.hidden = false;
+    dailyAddBtn.hidden = false;
     fTitle.value = '';
     fNote.value = '';
+    fUrl.value = '';
     formErr.hidden = true;
+    urlErr.hidden = true;
     fTitle.removeAttribute('aria-invalid');
+    fUrl.removeAttribute('aria-invalid');
     syncQuickChips();
+    syncScope();
   }
 
   function toggleDone(id) {
@@ -866,9 +1236,10 @@ function createTodoStore(storage, now) {
     }, 340);
   }
 
-  listEl.addEventListener('click', function (e) {
+  function onListClick(e) {
     var target = e.target;
     if (!target || !target.closest) return;
+    if (target.closest('a')) return;
     var row = target.closest('.row');
     if (!row) return;
     var id = row.dataset.id;
@@ -903,7 +1274,10 @@ function createTodoStore(storage, now) {
     }
     if (rerenderTimer) { clearTimeout(rerenderTimer); rerenderTimer = null; }
     toggleDone(id);
-  });
+  }
+
+  listEl.addEventListener('click', onListClick);
+  dailyListEl.addEventListener('click', onListClick);
 
   filterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -914,7 +1288,15 @@ function createTodoStore(storage, now) {
     });
   });
 
-  addBtn.addEventListener('click', function () { openForm(null); });
+  addBtn.addEventListener('click', function () { openForm(null, 'todo'); });
+  dailyAddBtn.addEventListener('click', function () { openForm(null, 'daily'); });
+
+  scopeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      formScope = btn.dataset.scope === 'daily' ? 'daily' : 'todo';
+      syncScope();
+    });
+  });
 
   formCancel.addEventListener('click', function () { closeForm(); });
 
@@ -937,6 +1319,13 @@ function createTodoStore(storage, now) {
     }
   });
 
+  fUrl.addEventListener('input', function () {
+    if (!urlErr.hidden) {
+      urlErr.hidden = true;
+      fUrl.removeAttribute('aria-invalid');
+    }
+  });
+
   todoForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var title = fTitle.value.trim();
@@ -948,13 +1337,26 @@ function createTodoStore(storage, now) {
     }
     formErr.hidden = true;
     fTitle.removeAttribute('aria-invalid');
+    var url = todo.normalizeUrl(fUrl.value);
+    if (url === null) {
+      urlErr.hidden = false;
+      fUrl.setAttribute('aria-invalid', 'true');
+      fUrl.focus();
+      return;
+    }
+    urlErr.hidden = true;
+    fUrl.removeAttribute('aria-invalid');
     var note = fNote.value.trim();
     if (editingId) {
-      todo.update(editingId, title, note);
+      var id = editingId;
+      var kind = todo.getKind(id);
+      todo.update(id, title, note, url);
+      if (kind !== formScope) todo.setScope(id, formScope);
       closeForm();
       renderAll();
     } else {
-      todo.add(title, note);
+      if (formScope === 'daily') todo.dailyAdd(title, note, url);
+      else todo.add(title, note, url);
       closeForm();
       if (filter === 'done') {
         filter = 'all';
@@ -987,7 +1389,6 @@ function createTodoStore(storage, now) {
     if (action === 'clear') {
       todo.clearDone();
       renderAll();
-      if (todo.total() === 0) openForm(null);
     } else if (action === 'newday') {
       todo.startNewDay();
       filter = 'all';
@@ -995,17 +1396,18 @@ function createTodoStore(storage, now) {
       openMenuId = null;
       confirmId = null;
       renderAll();
-      if (todo.total() === 0) openForm(null);
     }
   });
 
   updateDateLine();
   renderAll();
-  // 처음 열었을 때 할 일이 비어 있으면 바로 입력할 수 있게 추가 폼을 열어 둔다.
-  if (todo.total() === 0) openForm(null);
 
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) updateDateLine();
+    if (!document.hidden) {
+      updateDateLine();
+      todo.load();
+      renderAll();
+    }
   });
 })();
 </script>
