@@ -2,7 +2,7 @@
    범위: /kids/ (이 파일이 있는 폴더) 안의 파일만 다룹니다.
    - 허브 화면 자체(index.html · manifest · 아이콘)를 미리 받아 두어 인터넷이 없어도 첫 화면이 열립니다.
    - 게임 페이지(../prime.html 등)는 이 범위 밖이라 손대지 않고 그대로 브라우저에 맡깁니다. */
-const CACHE = 'kids-hub-v3';
+const CACHE = 'kids-hub-v4';
 const SCOPE = self.registration.scope; // 예: https://…/-/kids/
 const PRECACHE = [
   '',
