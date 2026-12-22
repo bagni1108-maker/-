@@ -259,6 +259,17 @@ button { cursor: pointer; touch-action: manipulation; }
 @media (min-width: 640px) {
   .app { padding-top: 28px; gap: 14px; }
 }
+/* 공개 페이지용: 좁은 휴대폰 화면에서도 첫 화면에 매일 운동 3가지와 링크 버튼이 모두 보이도록 간격을 조금 줄인다. */
+@media (max-width: 420px) {
+  .app { padding-top: max(10px, env(safe-area-inset-top)); gap: 8px; }
+  .hero { padding: 12px 16px 14px; gap: 8px; }
+  .figure { font-size: 30px; }
+  .list-card { padding: 4px; }
+  .sec-head { padding: 4px 6px 2px 10px; }
+  .row-main { min-height: 52px; padding: 6px 4px 6px 10px; }
+  .row-links { padding: 0 6px 6px 48px; }
+  .empty { padding: 14px 16px 16px; }
+}
 </style>
 </head>
 <body>
