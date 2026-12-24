@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>📚 예강 공부방</title>
-<meta name="description" content="예비중1 예강의 공부방 — 중등 혼공 진도·공부량 체크와 중등 수학 문제은행·오답노트를 한 화면에서 여는 학습 허브">
+<meta name="description" content="예비중1 예강의 공부방 — 중등 혼공 진도·공부량 체크, 중등 수학 문제은행·오답노트, 유리수 생각놀이터를 한 화면에서 여는 학습 허브">
 <meta name="theme-color" content="#F6F4EE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -195,6 +195,7 @@
 
   .c1 { --accent: #5C8A6B; --tint: #E9F2EC; --accent-deep: #3C684C; }
   .c2 { --accent: #4C6FA3; --tint: #E7EFF9; --accent-deep: #33517C; }
+  .c3 { --accent: #7A5FA6; --tint: #F1EBFA; --accent-deep: #5B4387; }
 
   footer {
     margin: clamp(20px, 4.2vh, 34px) 0 0;
@@ -227,7 +228,7 @@
   <header>
     <div class="badge">📚 예강 공부방</div>
     <h1>오늘도 <span class="accent">한 칸</span>씩</h1>
-    <p class="hint">진도표로 오늘 할 양을 정하고, 문제은행으로 다져요.</p>
+    <p class="hint">진도표로 오늘 할 양을 정하고, 문제은행으로 다지고, 유리수 놀이터에서 원리를 체험해요.</p>
     <p class="today" id="todayLine"></p>
   </header>
 
@@ -250,6 +251,17 @@
       <div class="desc">판을 깨며 문제 풀기, 개념 정리, 오답노트, 시험지 인쇄</div>
       <div class="foot-row">
         <span class="tag">문제은행</span>
+        <span class="go">열기 →</span>
+      </div>
+    </a>
+
+    <a class="card c3" href="./rational.html">
+      <div class="icon" aria-hidden="true">🔢</div>
+      <div class="kicker">수학 · 생각놀이터</div>
+      <div class="name">유리수 생각놀이터</div>
+      <div class="desc">이야기·직접 만져보기·눈으로 보기·수 체계 큰 지도로 유리수를 체험해요</div>
+      <div class="foot-row">
+        <span class="tag">체험 학습</span>
         <span class="go">열기 →</span>
       </div>
     </a>

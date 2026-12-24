@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🔢 유리수 생각놀이터 — 예강 공부방</title>
+<meta name="description" content="중1 유리수를 이야기·직접 만져보기·눈으로 보기로 체험하고, 자연수부터 복소수까지 수 체계 큰 지도를 한눈에 보는 생각놀이터">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5EF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12171A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="유리수 생각놀이터">
+<style>
+  :root {
+    --paper: #F7F5EF;
+    --paper-2: #EEF3F0;
+    --ink: #2C3733;
+    --ink-soft: #5E6D66;
+    --line: rgba(44, 55, 51, 0.11);
+    --card: #FFFFFF;
+    --card-soft: #F6F4EE;
+    --green: #5C8A6B;
+    --green-deep: #3C684C;
+    --green-tint: #E9F2EC;
+    --blue: #4C6FA3;
+    --blue-deep: #33517C;
+    --blue-tint: #E7EFF9;
+    --red: #B9554D;
+    --red-deep: #93413A;
+    --red-tint: #FBEAE8;
+    --amber: #A9792A;
+    --amber-deep: #855D18;
+    --amber-tint: #FBF1DD;
+    --purple: #7A5FA6;
+    --purple-deep: #5B4387;
+    --purple-tint: #F1EBFA;
+    --shadow: 0 2px 0 rgba(44, 55, 51, 0.05), 0 10px 24px rgba(44, 55, 51, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #12171A;
+      --paper-2: #0D1215;
+      --ink: #E8EEEB;
+      --ink-soft: #9FB0A9;
+      --line: rgba(232, 238, 235, 0.14);
+      --card: #1B2327;
+      --card-soft: #222C31;
+      --green: #7FB392;
+      --green-deep: #A9D6B8;
+      --green-tint: #1D3027;
+      --blue: #8FB0DF;
+      --blue-deep: #BAD1F4;
+      --blue-tint: #1A2838;
+      --red: #E08E87;
+      --red-deep: #F0B0AA;
+      --red-tint: #38201E;
+      --amber: #E2B45E;
+      --amber-deep: #F0CC88;
+      --amber-tint: #322917;
+      --purple: #B7A0E0;
+      --purple-deep: #D5C5F4;
+      --purple-tint: #292138;
+      --shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100dvh;
+    color: var(--ink);
+    font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background:
+      radial-gradient(120% 80% at 90% -10%, rgba(220, 234, 226, 0.75) 0%, rgba(220, 234, 226, 0) 60%),
+      radial-gradient(100% 70% at 0% 0%, rgba(229, 232, 246, 0.7) 0%, rgba(229, 232, 246, 0) 55%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    background-attachment: fixed;
+    padding: calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 28px);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+  .wrap { max-width: 780px; width: 100%; margin: 0 auto; min-width: 0; }
+
+  a { color: var(--blue-deep); }
+  p { margin: 0; }
+
+  /* ── top bar ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 2px 2px 12px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+    box-shadow: 0 1px 0 rgba(44, 55, 51, 0.05);
+  }
+  .back:active { transform: translateY(1px); }
+  .topbar .room { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+
+  /* ── header ── */
+  header { text-align: center; margin: 4px 4px 14px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--card); color: var(--ink-soft);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 14px; font-size: 12.5px; font-weight: 800;
+  }
+  h1 {
+    margin: 10px 0 0;
+    font-size: clamp(24px, 6.6vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+  .sub {
+    margin: 8px auto 0;
+    max-width: 32em;
+    font-size: clamp(13px, 3.3vw, 15px);
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+
+  /* ── tabs ── */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    margin: 14px 0 12px;
+    padding: 5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    border-radius: 13px;
+    padding: 7px 2px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 0;
+    line-height: 1.15;
+  }
+  .tab-btn .ico { font-size: clamp(15px, 4vw, 19px); line-height: 1; }
+  .tab-btn .txt { font-size: clamp(10px, 2.75vw, 12.5px); font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; }
+  .tab-btn.on {
+    background: var(--green-tint);
+    border-color: var(--green);
+    color: var(--green-deep);
+  }
+  .tab-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: panelIn 0.22s ease; }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* ── cards ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(14px, 3.6vw, 20px);
+    margin-top: 12px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card.hero { margin-top: 0; }
+  h2 {
+    margin: 0 0 10px;
+    font-size: clamp(17px, 4.4vw, 20px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  h2 .no {
+    display: inline-grid;
+    place-items: center;
+    width: 25px; height: 25px;
+    margin-right: 6px;
+    vertical-align: -4px;
+    border-radius: 9px;
+    background: var(--green-tint);
+    color: var(--green-deep);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  h3 {
+    margin: 14px 0 6px;
+    font-size: clamp(14.5px, 3.7vw, 16px);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.35;
+  }
+  .txt { font-size: clamp(13.5px, 3.45vw, 15px); line-height: 1.68; word-break: keep-all; color: var(--ink); }
+  .txt + .txt { margin-top: 8px; }
+  .soft { color: var(--ink-soft); }
+  .txt b, .txt strong { font-weight: 800; }
+  .hl-g { background: linear-gradient(transparent 62%, var(--green-tint) 62%); font-weight: 800; }
+  .hl-b { background: linear-gradient(transparent 62%, var(--blue-tint) 62%); font-weight: 800; }
+  .hl-r { background: linear-gradient(transparent 62%, var(--red-tint) 62%); font-weight: 800; }
+  .hl-p { background: linear-gradient(transparent 62%, var(--purple-tint) 62%); font-weight: 800; }
+
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .formula {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--card-soft);
+    border: 1px solid var(--line);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.95em;
+    white-space: nowrap;
+  }
+
+  /* ── story: word strips ── */
+  .word-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 10px 0 2px; }
+  .word-pill {
+    display: inline-flex; flex-direction: column; align-items: flex-start;
+    padding: 7px 12px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card-soft); line-height: 1.25; min-width: 0;
+  }
+  .word-pill .en { font-size: 13.5px; font-weight: 800; font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .word-pill .kr { font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+  .word-pill.ratio { background: var(--blue-tint); border-color: var(--blue); }
+  .word-pill.ratio .en { color: var(--blue-deep); }
+  .word-pill.rat { background: var(--green-tint); border-color: var(--green); }
+  .word-pill.rat .en { color: var(--green-deep); }
+  .word-arrow { font-size: 16px; font-weight: 800; color: var(--ink-soft); }
+  .word-eq { font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+
+  .fig { display: flex; justify-content: center; margin: 10px 0 4px; }
+  .fig svg { width: 100%; max-width: 300px; height: auto; display: block; color: var(--ink); }
+
+  .two-col { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 10px; }
+  @media (min-width: 560px) { .two-col { grid-template-columns: 1fr 1fr; } }
+  .mini-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 12px;
+    background: var(--card-soft);
+    min-width: 0;
+  }
+  .mini-box .mb-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+  .mini-box p { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); word-break: keep-all; }
+  .mini-box.frac { border-color: var(--amber); background: var(--amber-tint); }
+  .mini-box.frac .mb-title { color: var(--amber-deep); }
+  .mini-box.rat { border-color: var(--green); background: var(--green-tint); }
+  .mini-box.rat .mb-title { color: var(--green-deep); }
+
+  /* ── widgets ── */
+  .widget {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    background: var(--card-soft);
+    margin-top: 10px;
+    min-width: 0;
+  }
+  .w-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .w-title { font-size: 13.5px; font-weight: 800; }
+  .w-val {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: clamp(20px, 5.4vw, 26px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .nline { position: relative; height: 44px; margin: 10px 14px 2px; }
+  .ntrack {
+    position: absolute; left: 0; right: 0; top: 14px; height: 8px;
+    border-radius: 99px; background: var(--card-soft);
+    border: 1px solid var(--line);
+  }
+  .ntrack.grad { background: linear-gradient(90deg, #7FAEDD 0%, #C6DCF0 38%, #F1E7D8 50%, #F0C7B8 65%, #E4846F 100%); border-color: transparent; }
+  .nfill {
+    position: absolute; top: 14px; height: 8px; border-radius: 99px;
+    background: var(--green);
+    opacity: 0.85;
+    transition: left 0.12s ease, width 0.12s ease;
+  }
+  .nticks { position: absolute; inset: 0; pointer-events: none; }
+  .ntick {
+    position: absolute; top: 0; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    width: 0; color: var(--ink-soft);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px; font-weight: 700; line-height: 1;
+  }
+  .ntick::before {
+    content: ""; width: 2px; height: 8px; border-radius: 1px;
+    background: var(--ink-soft); opacity: 0.45; margin-top: 10px;
+  }
+  .ntick span { margin-top: 2px; white-space: nowrap; }
+  .ntick.zero { color: var(--ink); font-weight: 800; }
+  .ntick.zero::before { opacity: 1; background: var(--ink); height: 12px; margin-top: 8px; }
+  .ndot {
+    position: absolute; top: 18px; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+    border-radius: 50%; background: var(--green); border: 3px solid var(--card);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    transition: left 0.12s ease;
+    z-index: 2;
+  }
+  .ndot.blue { background: var(--blue); }
+  .ndot.red { background: var(--red); }
+  .range {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 34px; margin: 6px 0 0;
+    background: transparent; cursor: pointer;
+    accent-color: var(--green);
+  }
+  .range:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+  .w-read {
+    font-size: 12.5px; font-weight: 700; color: var(--ink-soft);
+    line-height: 1.55; margin-top: 2px; word-break: keep-all;
+  }
+  .w-read b { color: var(--ink); font-weight: 800; }
+  .readout {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+    margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink-soft);
+  }
+  .readout b { color: var(--ink); }
+
+  /* ── chips ── */
+  .story-note {
+    font-size: 12.5px; line-height: 1.6; color: var(--ink-soft);
+    border-left: 3px solid var(--amber);
+    padding: 2px 0 2px 10px; margin-bottom: 4px; word-break: keep-all;
+  }
+  .chip-total {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin: 6px 0 2px;
+  }
+  .chip-sum { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: clamp(26px, 7vw, 34px); font-weight: 800; line-height: 1; }
+  .chip-sum.pos { color: var(--ink); }
+  .chip-sum.neg { color: var(--red-deep); }
+  .chip-sum.zero { color: var(--blue-deep); }
+  .chip-eq { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+  .chip-rows { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 8px; }
+  .chip-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    min-height: 42px; padding: 6px 8px; border-radius: 12px;
+    border: 1px dashed var(--line); background: var(--card);
+  }
+  .chip-row .row-label { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--ink-soft); width: 62px; }
+  .chip {
+    display: inline-grid; place-items: center;
+    min-width: 34px; height: 32px; padding: 0 7px;
+    border-radius: 10px; font-size: 13px; font-weight: 800;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    color: #fff; user-select: none;
+    transition: opacity 0.28s ease, transform 0.28s ease, filter 0.28s ease;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+  }
+  .chip.plus { background: #2F4C43; color: #F2F7F4; }
+  .chip.minus { background: #C0564E; color: #FFF5F3; }
+  .chip.paired { opacity: 0.28; transform: scale(0.86); filter: grayscale(0.5); text-decoration: line-through; box-shadow: none; }
+  .chip.pop { animation: chipPop 0.26s ease; }
+  @keyframes chipPop { 0% { transform: scale(0.4) translateY(-6px); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .chip-row .empty { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); opacity: 0.8; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .btn {
+    appearance: none; font-family: inherit; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 12px; padding: 9px 13px;
+    font-size: 13px; font-weight: 800; line-height: 1.2;
+    min-width: 0; flex: 1 1 auto;
+    box-shadow: 0 2px 0 rgba(44, 55, 51, 0.08);
+  }
+  .btn:active { transform: translateY(1px); box-shadow: none; }
+  .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .btn.plus-btn { background: #2F4C43; color: #F2F7F4; border-color: #2F4C43; }
+  .btn.minus-btn { background: #C0564E; color: #FFF5F3; border-color: #C0564E; }
+  .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn.ghost { flex: 0 1 auto; }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .chip-msg { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); min-height: 1.4em; word-break: keep-all; }
+  .chip-pairs { font-size: 11.5px; font-weight: 800; color: var(--blue-deep); background: var(--blue-tint); border-radius: 999px; padding: 3px 9px; }
+
+  /* ── tank ── */
+  .tank-wrap { display: flex; gap: 12px; align-items: stretch; margin-top: 8px; min-width: 0; }
+  .tank-col { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 88px; }
+  .tank-val {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 16px; font-weight: 800; color: var(--blue-deep);
+    background: var(--blue-tint); border-radius: 10px; padding: 3px 8px;
+    white-space: nowrap;
+  }
+  .tank {
+    position: relative; width: 84px; height: 148px;
+    border: 3px solid var(--blue); border-top: none;
+    border-radius: 0 0 16px 16px;
+    background: rgba(76, 111, 163, 0.07);
+    overflow: hidden;
+  }
+  .tank .water {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 50%;
+    background: linear-gradient(180deg, #8DC0EE 0%, #4C8BC9 100%);
+    transition: height 0.35s ease;
+  }
+  .tank .water::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+    background: rgba(255, 255, 255, 0.55); border-radius: 50%;
+  }
+  .tank .nowline {
+    position: absolute; left: 0; right: 0; top: 50%;
+    border-top: 2px dashed rgba(255, 255, 255, 0.95);
+    z-index: 2;
+  }
+  .tank-legend { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); text-align: center; line-height: 1.35; }
+  .tank-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .tank-line { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.5; }
+  .tank-line b { color: var(--ink); }
+  .tank-eq {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: clamp(13px, 3.4vw, 15.5px); font-weight: 800;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 8px 10px; line-height: 1.45; word-break: break-word;
+  }
+  .tank-msg { font-size: 12.5px; font-weight: 800; color: var(--green-deep); line-height: 1.5; word-break: keep-all; }
+  .sign-badge {
+    align-self: flex-start; margin-top: 2px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12.5px; font-weight: 800;
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); color: var(--ink-soft);
+  }
+  .sign-badge.lit { background: var(--green); border-color: var(--green); color: #fff; }
+  .slider-block { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .slider-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .slider-label .sl-name { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .slider-label .sl-val { font-size: 12.5px; font-weight: 800; color: var(--blue-deep); }
+
+  /* ── paper strip ── */
+  .strip-wrap { position: relative; padding: 26px 2px 22px; margin-top: 6px; }
+  .strip {
+    position: relative; height: 58px; border-radius: 10px;
+    background:
+      repeating-linear-gradient(90deg, rgba(44, 55, 51, 0.05) 0 1px, transparent 1px 24px),
+      linear-gradient(180deg, #FFFDF7 0%, #F1EAD9 100%);
+    border: 1.5px solid #C9BFA6;
+    box-shadow: 0 4px 10px rgba(60, 50, 20, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    .strip {
+      background:
+        repeating-linear-gradient(90deg, rgba(232, 238, 235, 0.06) 0 1px, transparent 1px 24px),
+        linear-gradient(180deg, #2E3A3E 0%, #232C2F 100%);
+      border-color: #54666A;
+    }
+  }
+  .strip.zoom { animation: stripZoom 0.34s ease; }
+  @keyframes stripZoom { 0% { transform: scaleX(1.06); filter: brightness(1.12); } 100% { transform: scaleX(1); filter: none; } }
+  .strip .half-left {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 50%;
+    background: rgba(92, 138, 107, 0.14);
+    border-radius: 9px 0 0 9px;
+  }
+  .strip .foldline {
+    position: absolute; left: 50%; top: -6px; bottom: -6px; width: 0;
+    border-left: 2px dashed var(--green);
+  }
+  .strip .end {
+    position: absolute; bottom: -19px; transform: translateX(-50%);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px; font-weight: 800; white-space: nowrap; color: var(--ink);
+  }
+  .strip .end.l { left: 0; }
+  .strip .end.r { right: 0; transform: translateX(50%); }
+  .strip .midpin {
+    position: absolute; left: 50%; top: -21px; transform: translateX(-50%);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px; font-weight: 800; white-space: nowrap;
+    color: var(--green-deep);
+    background: var(--green-tint);
+    border: 1px solid var(--green);
+    border-radius: 999px; padding: 2px 9px; line-height: 1.2;
+  }
+  .strip .midpin::after {
+    content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: var(--green); border-bottom: none;
+  }
+  .fold-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; min-height: 24px; }
+  .trail-item {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); color: var(--ink-soft);
+  }
+  .trail-item:last-child { background: var(--green-tint); border-color: var(--green); color: var(--green-deep); }
+  .trail-arrow { font-size: 10px; color: var(--ink-soft); }
+  .fold-msg {
+    margin-top: 8px; font-size: 12.5px; line-height: 1.6; font-weight: 700;
+    color: var(--ink-soft); word-break: keep-all;
+  }
+  .fold-msg b { color: var(--ink); }
+  .fold-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .stat {
+    font-size: 11.5px; font-weight: 800; color: var(--ink-soft);
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .stat b { color: var(--ink); font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* ── quiz ── */
+  .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .quiz-step { font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+  .quiz-score { font-size: 12px; font-weight: 800; color: var(--green-deep); background: var(--green-tint); padding: 3px 9px; border-radius: 999px; }
+  .progress { height: 7px; border-radius: 99px; background: var(--card-soft); border: 1px solid var(--line); overflow: hidden; margin: 7px 0 10px; }
+  .progress > i { display: block; height: 100%; width: 0; background: var(--green); border-radius: 99px; transition: width 0.25s ease; }
+  .q-card {
+    border: 1px solid var(--line); border-radius: 16px; background: var(--card-soft);
+    padding: 14px 10px; text-align: center;
+  }
+  .q-ctx { font-size: 12.5px; font-weight: 800; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 5px; }
+  .q-emoji { font-size: 16px; }
+  .q-num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: clamp(26px, 7.4vw, 36px); font-weight: 800; line-height: 1.25; margin-top: 4px;
+    overflow-wrap: anywhere;
+  }
+  .q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+  .q-opt {
+    appearance: none; font-family: inherit; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 12px; padding: 10px 6px; font-size: 12.5px; font-weight: 800; line-height: 1.3;
+    min-width: 0; text-align: center;
+    box-shadow: 0 2px 0 rgba(44, 55, 51, 0.07);
+  }
+  .q-opt .q-opt-no { display: block; font-size: 11px; color: var(--ink-soft); margin-bottom: 1px; }
+  .q-opt:active { transform: translateY(1px); box-shadow: none; }
+  .q-opt:disabled { cursor: default; opacity: 0.78; }
+  .q-opt.correct { background: var(--green-tint); border-color: var(--green); color: var(--green-deep); opacity: 1; }
+  .q-opt.wrong { background: var(--red-tint); border-color: var(--red); color: var(--red-deep); opacity: 1; }
+  .q-fb { margin-top: 9px; border-radius: 12px; padding: 9px 11px; font-size: 12.5px; line-height: 1.55; word-break: keep-all; }
+  .q-fb.ok { background: var(--green-tint); color: var(--green-deep); }
+  .q-fb.no { background: var(--red-tint); color: var(--red-deep); }
+  .q-next-wrap { display: flex; justify-content: flex-end; margin-top: 9px; }
+  .q-next-wrap .btn { flex: 0 1 auto; }
+  .q-result { text-align: center; padding: 14px 6px 6px; }
+  .q-result-emoji { font-size: 40px; line-height: 1; }
+  .q-result-score { margin-top: 8px; font-size: 15px; font-weight: 800; }
+  .q-result-score b { font-size: 20px; color: var(--green-deep); }
+  .q-result-msg { margin: 5px 0 12px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+  .q-legend { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+  .q-legend span { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--card-soft); border: 1px solid var(--line); color: var(--ink-soft); }
+
+  /* ── 0년 아이디어 ── */
+  .zero-line { position: relative; height: 60px; margin: 18px 18px 6px; }
+  .zero-line .zl-track { position: absolute; left: 0; right: 0; top: 26px; height: 4px; border-radius: 99px; background: var(--ink-soft); opacity: 0.5; }
+  .zero-mark { position: absolute; top: 18px; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--card); background: var(--amber); }
+  .zero-mark.zero0 { background: var(--green); }
+  .zero-lbl { position: absolute; top: 40px; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; font-weight: 800; color: var(--ink-soft); text-align: center; line-height: 1.2; font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .zero-lbl.zero0 { color: var(--green-deep); top: -12px; }
+  .zero-fill {
+    margin-top: 10px; display: inline-flex; align-items: baseline; gap: 6px;
+    font-size: 13.5px; font-weight: 800; color: var(--ink-soft);
+  }
+  .zero-fill .blank { display: inline-block; width: 76px; border-bottom: 2px dashed var(--ink-soft); height: 16px; }
+
+  /* ── number system map ── */
+  .nummap { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
+  .nbox {
+    border-radius: 16px;
+    padding: 10px 10px 11px;
+    border: 1.5px solid var(--b);
+    background: var(--bt);
+    min-width: 0;
+  }
+  .nbox .nbox { margin-top: 8px; padding: 9px 9px 10px; border-radius: 13px; }
+  .nbox .nhead {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px;
+    color: var(--bd); font-weight: 800; font-size: 13.5px; line-height: 1.3;
+  }
+  .nbox .sym { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 19px; font-weight: 800; line-height: 1; }
+  .nbox .ex { font-size: 11px; font-weight: 700; color: var(--ink-soft); word-break: keep-all; }
+  .nbox .nsub { margin-top: 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.5; word-break: keep-all; }
+  .nbox.c { --b: var(--purple); --bt: var(--purple-tint); --bd: var(--purple-deep); }
+  .nbox.r { --b: var(--blue); --bt: var(--blue-tint); --bd: var(--blue-deep); }
+  .nbox.q { --b: var(--green); --bt: var(--green-tint); --bd: var(--green-deep); }
+  .nbox.z { --b: var(--amber); --bt: var(--amber-tint); --bd: var(--amber-deep); }
+  .nbox.irr, .nbox.im, .nbox.nq { border-style: dashed; background: var(--card); }
+  .nbox.irr { --b: var(--blue); --bd: var(--blue-deep); }
+  .nbox.im { --b: var(--purple); --bd: var(--purple-deep); }
+  .nbox.nq { --b: var(--green); --bd: var(--green-deep); }
+  .ntags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .ntags span {
+    font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); color: var(--ink);
+  }
+  .ntags span em { font-style: normal; font-weight: 800; color: var(--amber-deep); font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .map-note {
+    margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--ink-soft);
+    line-height: 1.6; word-break: keep-all;
+  }
+  .map-split {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 800; color: var(--purple-deep);
+    background: var(--card); border: 1px solid var(--purple); border-radius: 999px;
+    padding: 3px 9px; margin: 2px 0 4px;
+  }
+
+  /* complex plane */
+  .fig-box { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 10px 8px 6px; background: var(--card-soft); }
+  .fig-box .fig-title { font-size: 12px; font-weight: 800; color: var(--ink-soft); text-align: center; margin-bottom: 2px; }
+  .fig-box svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; color: var(--ink); }
+  .plane-axis { stroke: var(--ink-soft); stroke-width: 1.6; opacity: 0.7; }
+  .plane-grid { stroke: var(--ink-soft); stroke-width: 0.6; opacity: 0.18; }
+  .plane-pt { fill: var(--purple); }
+  .plane-pt.real { fill: var(--green); }
+  .plane-txt { fill: var(--ink); font-size: 11px; font-weight: 700; font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .plane-lab { fill: var(--ink-soft); font-size: 10px; font-weight: 700; }
+  .plane-dash { stroke: var(--purple); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.6; }
+
+  /* history timeline */
+  .hist-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+  @media (min-width: 620px) { .hist-grid { grid-template-columns: 1fr 1fr; } }
+  .hist {
+    display: flex; gap: 9px; align-items: stretch;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--card-soft); padding: 10px; min-width: 0;
+  }
+  .hist-no {
+    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 800;
+    background: var(--card); border: 1px solid var(--line); color: var(--ink-soft);
+  }
+  .hist-body { min-width: 0; flex: 1 1 auto; }
+  .hist-sit { font-size: 12.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+  .hist-sit .eq {
+    display: inline-block; font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 7px; padding: 1px 6px; margin-left: 3px; white-space: nowrap;
+  }
+  .hist-why { font-size: 11.5px; color: var(--ink-soft); font-weight: 700; line-height: 1.5; margin-top: 3px; word-break: keep-all; }
+  .hist-new { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .set-chip {
+    display: inline-flex; align-items: baseline; gap: 4px;
+    font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--b, var(--green)); color: var(--bd, var(--green-deep));
+  }
+  .set-chip .s { font-family: "Cambria Math", Georgia, serif; font-size: 14px; font-weight: 800; }
+  .set-chip.n { --b: var(--amber); --bd: var(--amber-deep); }
+  .set-chip.z { --b: var(--amber); --bd: var(--amber-deep); }
+  .set-chip.q { --b: var(--green); --bd: var(--green-deep); }
+  .set-chip.r { --b: var(--blue); --bd: var(--blue-deep); }
+  .set-chip.irr { --b: var(--blue); --bd: var(--blue-deep); }
+  .set-chip.c { --b: var(--purple); --bd: var(--purple-deep); }
+  .hist-arrow { font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+
+  /* roadmap */
+  .road { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  @media (min-width: 600px) { .road { flex-direction: row; align-items: stretch; } }
+  .road-step {
+    flex: 1 1 0; min-width: 0;
+    border: 1px dashed var(--line); border-radius: 14px;
+    padding: 9px 11px; background: var(--card-soft);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .road-step.now { border: 2px solid var(--green); background: var(--green-tint); }
+  .road-when { font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+  .road-set { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .road-step.now .road-set { color: var(--green-deep); }
+  .road-here { font-size: 11px; font-weight: 800; color: var(--green-deep); }
+  .road-arrow { align-self: center; font-size: 14px; font-weight: 800; color: var(--ink-soft); }
+  @media (max-width: 599px) { .road-arrow { transform: rotate(90deg); line-height: 0.8; } }
+
+  .tip-list { display: grid; gap: 8px; margin-top: 8px; }
+  .tip {
+    display: flex; gap: 9px; align-items: flex-start;
+    border: 1px solid var(--line); border-radius: 14px; padding: 10px; background: var(--card-soft);
+    min-width: 0;
+  }
+  .tip .t-ico { flex: 0 0 auto; font-size: 20px; line-height: 1.1; }
+  .tip .t-body { min-width: 0; font-size: 12.5px; line-height: 1.6; font-weight: 700; color: var(--ink-soft); word-break: keep-all; }
+  .tip .t-body b { color: var(--ink); font-weight: 800; }
+  .tip .t-body .t-head { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+  .euler-eq {
+    display: block; margin-top: 6px; text-align: center;
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; font-weight: 800; color: var(--purple-deep);
+    background: var(--card); border: 1px solid var(--purple); border-radius: 10px; padding: 7px 6px;
+    word-break: break-word;
+  }
+
+  /* details Q&A */
+  details.qa {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--card-soft);
+    padding: 9px 11px; margin-top: 7px; min-width: 0;
+  }
+  details.qa summary { cursor: pointer; font-size: 13px; font-weight: 800; line-height: 1.45; list-style: none; display: flex; gap: 6px; align-items: baseline; word-break: keep-all; }
+  details.qa summary::-webkit-details-marker { display: none; }
+  details.qa summary::before { content: "▸"; color: var(--green-deep); flex: 0 0 auto; transition: transform 0.15s; }
+  details.qa[open] summary::before { transform: rotate(90deg); }
+  details.qa .qa-a { margin-top: 6px; font-size: 12.5px; line-height: 1.6; font-weight: 700; color: var(--ink-soft); word-break: keep-all; padding-left: 15px; }
+  details.qa .qa-a b { color: var(--ink); }
+
+  /* links */
+  .links { display: grid; gap: 8px; margin-top: 4px; }
+  .link-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 13px; border-radius: 15px;
+    background: var(--card-soft); border: 1px solid var(--line);
+    color: var(--ink); text-decoration: none; min-width: 0;
+    box-shadow: 0 1px 0 rgba(44, 55, 51, 0.04);
+  }
+  .link-card:active { transform: translateY(1px); }
+  .link-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .link-card .l-ico { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 19px; background: var(--card); border: 1px solid var(--line); }
+  .link-card .l-body { flex: 1 1 auto; min-width: 0; }
+  .link-card .l-src { font-size: 11px; font-weight: 800; color: var(--green-deep); }
+  .link-card .l-title { font-size: 13px; font-weight: 800; line-height: 1.45; word-break: keep-all; margin-top: 1px; }
+  .link-card .l-go { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+  .link-note { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.55; margin-top: 8px; word-break: keep-all; }
+
+  footer { margin: 22px 0 0; text-align: center; font-size: 12px; font-weight: 600; color: var(--ink-soft); line-height: 1.65; }
+  footer a.back { font-size: 12px; padding: 6px 12px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="./index.html">← 예강 공부방</a>
+    <span class="room">📚 예강 공부방 · 수학 생각놀이터</span>
+  </div>
+
+  <header>
+    <div class="badge">🔢 중1 · 정수와 유리수</div>
+    <h1>유리수 생각놀이터</h1>
+    <p class="sub">공식부터 외우지 말고, 이름의 뜻과 이야기 → 직접 만져보기 → 눈으로 보기 순서로 놀아 봐요.</p>
+  </header>
+
+  <nav class="tabs" id="tabbar" role="tablist" aria-label="유리수 생각놀이터 탭">
+    <button class="tab-btn on" role="tab" aria-selected="true" data-tab="story"><span class="ico" aria-hidden="true">📖</span><span class="txt">이야기</span></button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="touch"><span class="ico" aria-hidden="true">✋</span><span class="txt">체험</span></button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="see"><span class="ico" aria-hidden="true">🔍</span><span class="txt">눈으로</span></button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="map"><span class="ico" aria-hidden="true">🌌</span><span class="txt">수 체계</span></button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="links"><span class="ico" aria-hidden="true">🔗</span><span class="txt">자료</span></button>
+  </nav>
+
+  <!-- ═══════════ 1. 이야기로 알기 ═══════════ -->
+  <section class="panel active" id="panel-story" role="tabpanel">
+    <div class="card hero">
+      <h2><span class="no">1</span>유리수(有理數) 이름의 비밀</h2>
+      <div class="word-row">
+        <span class="word-pill ratio"><span class="en">ratio</span><span class="kr">비율</span></span>
+        <span class="word-arrow">→</span>
+        <span class="word-pill rat"><span class="en">rational</span><span class="kr">유리수</span></span>
+        <span class="word-eq">+ number</span>
+      </div>
+      <p class="txt">영어 <b>rational number</b>의 <b>rational</b>은 "이성적인"이 아니라 <b>ratio(비율)</b>에서 온 말이에요. 그러니 유리수는 원래 <span class="hl-g">"비율로 나타낼 수 있는 수"</span>라는 뜻이에요.</p>
+      <p class="txt">1607년, 서광계와 마테오 리치가 유클리드 《기하원본》을 한자로 옮기면서 "비율로 나타낼 수 있다"는 뜻에 <b>有(있을 유) 理(다스릴 리)</b>라는 글자를 붙였고, 그 이름이 오늘날까지 굳어졌어요. 그래서 더 정확한 우리말 이름은 <b>유비수(有比數)</b> — 비(比)가 있는 수예요.</p>
+      <p class="txt">기호 <b class="mono">Q</b>는 나눗셈의 결과인 <b>몫(quotient)</b>의 첫 글자에서 왔어요. "정수 ÷ 정수"로 만들어진 수라는 뜻이 숨어 있지요.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">2</span>피타고라스 학파가 받은 충격</h2>
+      <div class="fig">
+        <svg viewBox="0 0 260 150" role="img" aria-label="한 변이 1인 정사각형과 대각선 루트 2">
+          <rect x="24" y="28" width="90" height="90" fill="none" stroke="currentColor" stroke-width="2.5" rx="2"/>
+          <line x1="24" y1="118" x2="114" y2="28" stroke="var(--red)" stroke-width="2.5"/>
+          <text x="69" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">1</text>
+          <text x="12" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">1</text>
+          <text x="88" y="70" font-size="15" font-weight="800" fill="var(--red)">√2</text>
+          <text x="132" y="62" font-size="12" font-weight="700" fill="currentColor">1² + 1² = 2</text>
+          <text x="132" y="82" font-size="12" font-weight="700" fill="currentColor">대각선 = √2</text>
+          <text x="132" y="102" font-size="11" fill="var(--ink-soft)">≈ 1.41421356…</text>
+        </svg>
+      </div>
+      <p class="txt">피타고라스 학파는 <b>"만물은 수다 — 세상 모든 것은 정수의 비로 설명된다"</b>고 믿었어요. 그런데 한 변이 1인 정사각형의 대각선 길이는 피타고라스 정리로 <span class="formula">1² + 1² = 2</span> → <b>√2</b>가 돼요.</p>
+      <p class="txt">그런데 √2를 분수로 나타내 보려고 아무리 애써도 안 돼요. 소수로 쓰면 <span class="formula">1.41421356…</span> — 끝없이, 규칙 없이 계속돼요. 결국 "정수의 비로는 나타낼 수 없는 수"가 세상에 모습을 드러냅니다. 전설에는 이 비밀을 밖에 알린 히파수스가 바다에 던져졌다고 해요.</p>
+      <p class="txt soft">이 수가 바로 <b>무리수</b>예요. 그리고 무리수는 맨 마지막 탭 <b>🌌 수 체계 큰 지도</b>에서 실수·복소수로 이어져요.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">3</span>분수 vs 유리수, 그리고 순환소수</h2>
+      <div class="two-col">
+        <div class="mini-box frac">
+          <div class="mb-title">🍰 분수 = 쓰는 방법</div>
+          <p><span class="formula">2/3, −1/4</span> 처럼 분자와 분모로 나타낸 <b>모양</b>을 말해요.</p>
+        </div>
+        <div class="mini-box rat">
+          <div class="mb-title">🌍 유리수 = 수의 세계</div>
+          <p>정수 ÷ 정수 꼴로 쓸 수 있는 <b>모든 수</b>. 5 = 5/1, −3 = −3/1, 0 = 0/5 처럼 <b>정수도 모두 유리수</b>예요.</p>
+        </div>
+      </div>
+      <h3>🍕 피자 1판을 3명이 나누면?</h3>
+      <div class="fig">
+        <svg viewBox="0 0 150 130" role="img" aria-label="1판을 3등분한 피자">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+          <path d="M60 60 L60 10 A50 50 0 0 1 103.3 85 Z" fill="var(--green)" fill-opacity="0.85"/>
+          <path d="M60 60 L103.3 85 A50 50 0 0 1 16.7 85 Z" fill="var(--amber-tint)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35"/>
+          <path d="M60 60 L16.7 85 A50 50 0 0 1 60 10 Z" fill="var(--amber-tint)" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35"/>
+          <text x="74" y="42" font-size="13" font-weight="800" fill="#fff">1/3</text>
+          <text x="60" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-soft)">1 ÷ 3 = 0.333… = 1/3</text>
+        </svg>
+      </div>
+      <p class="txt"><span class="formula">1 ÷ 3 = 0.333…</span> 처럼 같은 숫자가 끝없이 반복되는 소수를 <b>순환소수</b>라고 해요. 이건 <b>1/3</b>이라는 분수로 나타낼 수 있으니 당연히 <b>유리수</b>예요.</p>
+      <p class="txt">분수는 항상 <span class="hl-g">유한소수</span> 아니면 <span class="hl-g">순환소수</span>가 되고, 반대로 유한소수·순환소수는 항상 분수로 되돌릴 수 있어요. 그래서 <b>분수와 유리수는 같은 세계</b>를 가리켜요.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 2. 직접 만져보기 ═══════════ -->
+  <section class="panel" id="panel-touch" role="tabpanel">
+    <div class="card hero">
+      <h2><span class="no">1</span>0이 기준 — 엘리베이터 &amp; 온도계 · 절댓값</h2>
+      <p class="txt">0은 "아무것도 없음"이면서 동시에 <b>기준점</b>이에요. 0에서 얼마나 떨어져 있는지를 나타내는 수가 <b>절댓값</b>이에요. 슬라이더를 움직여 봐요.</p>
+
+      <div class="widget">
+        <div class="w-head">
+          <span class="w-title">🛗 엘리베이터</span>
+          <output class="w-val" id="elevVal">−2</output>
+        </div>
+        <div class="nline">
+          <div class="ntrack"></div>
+          <div class="nfill" id="elevFill"></div>
+          <div class="nticks" id="elevTicks"></div>
+          <div class="ndot" id="elevDot"></div>
+        </div>
+        <input class="range" type="range" id="elevRange" min="-5" max="5" step="1" value="-2" aria-label="엘리베이터 층">
+        <div class="w-read"><span id="elevLabel">지하 2층</span> · 0에서 <b id="elevDist">2</b>칸 떨어짐 → <b id="elevAbs">|−2| = 2</b></div>
+      </div>
+
+      <div class="widget">
+        <div class="w-head">
+          <span class="w-title">🌡️ 온도계</span>
+          <output class="w-val" id="tempVal">−7°C</output>
+        </div>
+        <div class="nline">
+          <div class="ntrack grad"></div>
+          <div class="nfill" id="tempFill"></div>
+          <div class="nticks" id="tempTicks"></div>
+          <div class="ndot blue" id="tempDot"></div>
+        </div>
+        <input class="range" type="range" id="tempRange" min="-15" max="15" step="1" value="-7" aria-label="온도">
+        <div class="w-read"><span id="tempLabel">영하 7°C</span> · 0에서 <b id="tempDist">7</b>도 떨어짐 → <b id="tempAbs">|−7| = 7</b></div>
+      </div>
+      <p class="txt soft" style="margin-top:10px;">절댓값은 <b>거리</b>라서 항상 0보다 크거나 같아요. <span class="formula">|−3| = |3| = 3</span> — 지하 3층도 지상 3층도 0(기준)에서 3칸 떨어져 있지요.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">2</span>적자(−)·흑자(+) 카드 칩 놀이</h2>
+      <p class="story-note">옛날 중국에서는 산가지로 수를 세며 이익과 빚을 서로 다른 색 막대로 구분했어요(《구장산술》에는 양수를 빨강, 음수를 검정으로 놓았다는 기록이 있어요). 오늘날 장부에서는 <b>흑자(이익)는 검정</b>, <b>적자(빚)는 빨강</b>으로 쓰지요. 여기서는 장부처럼 <b>+1은 검정, −1은 빨강</b> 카드로 놀아 볼게요.</p>
+      <div class="chip-total">
+        <span class="chip-sum zero" id="chipSum">0</span>
+        <span class="chip-eq" id="chipEq">(+0) + (−0) = 0</span>
+      </div>
+      <div class="chip-rows">
+        <div class="chip-row"><span class="row-label">흑자 +1</span><div class="chip-row-inner" id="chipPlusRow" style="display:flex;flex-wrap:wrap;gap:6px;min-width:0;"></div></div>
+        <div class="chip-row"><span class="row-label">적자 −1</span><div class="chip-row-inner" id="chipMinusRow" style="display:flex;flex-wrap:wrap;gap:6px;min-width:0;"></div></div>
+      </div>
+      <div class="readout">
+        <span class="chip-pairs" id="chipPairs">영쌍 0쌍</span>
+        <span>짝이 맞은 +1과 −1은 서로 사라져 <b>0</b>이 돼요.</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn plus-btn" id="addPlus" type="button">+1 추가</button>
+        <button class="btn minus-btn" id="addMinus" type="button">−1 추가</button>
+        <button class="btn" id="rmPlus" type="button">+1 빼기</button>
+        <button class="btn" id="rmMinus" type="button">−1 빼기</button>
+        <button class="btn ghost" id="chipReset" type="button">초기화</button>
+      </div>
+      <div class="chip-msg" id="chipMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">3</span>시간 되감기 — 왜 (−) × (−) = (+)?</h2>
+      <p class="txt">물통에 <b>분당 변화량</b>(−는 빠지는 중, +는 채워지는 중)과 <b>시간</b>(−는 과거, +는 미래)을 정해 봐요. 지금 물통에는 <b>25 L</b>가 들어 있어요.</p>
+
+      <div class="widget">
+        <div class="tank-wrap">
+          <div class="tank-col">
+            <div class="tank-val" id="tankVal">31 L</div>
+            <div class="tank" aria-hidden="true">
+              <div class="water" id="tankWater" style="height:62%"></div>
+              <div class="nowline"></div>
+            </div>
+            <div class="tank-legend">– – 점선 = 지금<br>25 L</div>
+          </div>
+          <div class="tank-info">
+            <div class="tank-line"><span id="tankThen">그때 수위 = 25 L + 6 L = <b>31 L</b></span></div>
+            <div class="tank-eq" id="tankEq">(−3 L/분) × (−2분) = +6 L</div>
+            <div class="tank-msg" id="tankMsg"></div>
+            <span class="sign-badge" id="signBadge">(−) × (−) = (+)</span>
+          </div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-label"><span class="sl-name">🚰 분당 변화량</span><span class="sl-val" id="rateOut">−3 L/분 (빠지는 중)</span></div>
+          <input class="range" type="range" id="rateRange" min="-5" max="5" step="1" value="-3" aria-label="분당 변화량">
+        </div>
+        <div class="slider-block">
+          <div class="slider-label"><span class="sl-name">⏳ 시간 (지금 기준)</span><span class="sl-val" id="timeOut">−2분 (2분 전)</span></div>
+          <div class="nline" style="height:40px;margin-top:6px;">
+            <div class="ntrack"></div>
+            <div class="nfill" id="timeFill"></div>
+            <div class="nticks" id="timeTicks"></div>
+            <div class="ndot red" id="timeDot"></div>
+          </div>
+          <input class="range" type="range" id="timeRange" min="-5" max="5" step="1" value="-2" aria-label="시간">
+        </div>
+      </div>
+      <p class="txt soft" style="margin-top:10px;">빠지는 물(−)을 <b>과거(−)</b>로 되감으면 "그때는 지금보다 물이 더 많았지!" → <b>(−) × (−) = (+)</b>. 같은 방법으로 생각하면 <span class="formula">(+)×(−)=(−)</span>, <span class="formula">(−)×(+)</span>도 당연해져요.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3. 눈으로 보기 ═══════════ -->
+  <section class="panel" id="panel-see" role="tabpanel">
+    <div class="card hero">
+      <h2><span class="no">1</span>종이띠 계속 반으로 접기</h2>
+      <p class="txt">0과 1 사이의 종이띠를 계속 반으로 접어 봐요. 접을 때마다 <b>가운데에 새로운 유리수</b>가 나타나요. "아무리 가까운 두 유리수 사이에도 또 다른 유리수가 있다"는 걸 눈으로 확인해 봐요!</p>
+
+      <div class="strip-wrap">
+        <div class="strip" id="strip">
+          <div class="half-left"></div>
+          <div class="foldline"></div>
+          <span class="midpin" id="stripMid">1/2</span>
+          <span class="end l">0</span>
+          <span class="end r" id="stripRight">1</span>
+        </div>
+      </div>
+
+      <div class="fold-trail" id="foldTrail"></div>
+      <div class="fold-stats">
+        <span class="stat">접은 횟수 <b id="foldCount">0번</b></span>
+        <span class="stat">지금 폭 <b id="foldWidth">1</b></span>
+        <span class="stat">새로 찾은 수 <b id="foldNew">1/2</b></span>
+        <span class="stat" id="foldCm">100cm 종이띠라면 100 cm</span>
+      </div>
+      <div class="fold-msg" id="foldMsg"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="foldBtn" type="button">✂️ 반으로 접기</button>
+        <button class="btn ghost" id="foldReset" type="button">처음으로</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">2</span>우리 주변 유리수 분류 퀴즈</h2>
+      <div class="q-legend">
+        <span>① 양의 정수</span><span>② 0</span><span>③ 음의 정수</span><span>④ 정수가 아닌 유리수</span>
+      </div>
+      <div class="quiz-top">
+        <span class="quiz-step" id="quizStep">1 / 10</span>
+        <span class="quiz-score" id="quizScore">0개 맞힘</span>
+      </div>
+      <div class="progress"><i id="quizBar"></i></div>
+      <div id="quizBox"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">3</span>나만의 0년 만들기 아이디어</h2>
+      <p class="txt">수직선의 <b>0</b>은 꼭 "없음"이 아니어도 돼요. <b>예강이가 태어난 해를 0년</b>으로 정해 보면 어떨까요? 그러면 모든 해가 +와 −로 바뀌어요.</p>
+      <div class="zero-line" aria-hidden="true">
+        <div class="zl-track"></div>
+        <span class="zero-mark" style="left:10%"></span>
+        <span class="zero-lbl" style="left:10%">−3년</span>
+        <span class="zero-mark zero0" style="left:33%"></span>
+        <span class="zero-lbl zero0" style="left:33%">0년 · 태어난 해</span>
+        <span class="zero-mark" style="left:62%"></span>
+        <span class="zero-lbl" style="left:62%">+7년 초등</span>
+        <span class="zero-mark" style="left:88%"></span>
+        <span class="zero-lbl" style="left:88%">+13년 중학</span>
+      </div>
+      <p class="txt soft" style="margin-top:14px;">이렇게 하면 "2011년" 대신 "−3년", "2027년" 대신 "+13년"처럼 말할 수 있어요. (+7년 = 초등 입학, +13년 = 중학교 입학) 가족 생일이나 입학한 해도 수직선에 찍어 보세요 — <b>음수가 실생활에 왜 필요한지</b> 한눈에 보여요.</p>
+      <div class="zero-fill"><span>내 0년 =</span><span class="blank"></span><span>년</span></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 4. 수 체계 큰 지도 ═══════════ -->
+  <section class="panel" id="panel-map" role="tabpanel">
+    <div class="card hero">
+      <h2>🌌 수 체계 큰 지도 — 자연수에서 복소수까지</h2>
+      <p class="txt">어제 배운 큰 그림을 한 페이지에 모았어요. 수는 <b>막힌 계산</b>이 생길 때마다 새로운 세계로 넓어졌어요. 바깥 상자일수록 더 큰 세계예요.</p>
+
+      <div class="nummap">
+        <div class="nbox c">
+          <div class="nhead"><span class="sym">ℂ</span> 복소수 <span class="ex">a + bi (a, b는 실수)</span></div>
+          <div class="nsub">실수와 허수를 <b>모두</b> 품는 가장 큰 수의 세계. 수직선을 넘어 <b>평면</b>이 돼요.</div>
+
+          <div class="nbox r">
+            <div class="nhead"><span class="sym">ℝ</span> 실수 <span class="ex">수직선 위의 모든 수</span></div>
+            <div class="nsub">수직선이 빈틈없이 꽉 차 있어요. 유리수 + 무리수.</div>
+
+            <div class="nbox q">
+              <div class="nhead"><span class="sym">ℚ</span> 유리수 <span class="ex">정수 ÷ 정수 (분수 꼴)</span></div>
+              <div class="nsub">오늘 우리가 서 있는 곳! 분수·유한소수·순환소수가 모두 여기 있어요.</div>
+
+              <div class="nbox z">
+                <div class="nhead"><span class="sym">ℤ</span> 정수</div>
+                <div class="ntags">
+                  <span><em>ℕ</em> 양의 정수 (자연수) 1, 2, 3 …</span>
+                  <span>0</span>
+                  <span>음의 정수 −1, −2, −3 …</span>
+                </div>
+              </div>
+
+              <div class="nbox nq">
+                <div class="nhead">정수가 아닌 유리수 <span class="ex">1/2, 0.7, 0.333…, −3/4</span></div>
+              </div>
+            </div>
+
+            <div class="nbox irr">
+              <div class="nhead">무리수 <span class="ex">√2, π, 1.41421356…</span></div>
+              <div class="nsub">비순환 무한소수 — 분수로 나타낼 수 없어요.</div>
+            </div>
+          </div>
+
+          <span class="map-split">a + bi 에서 b = 0이면 실수 · b ≠ 0이면 허수</span>
+          <div class="nbox im">
+            <div class="nhead">허수 <span class="ex">i = √(−1), 2i, 3 + 4i …</span></div>
+            <div class="nsub">허수 단위 i를 포함한 수. 제곱해서 음수가 되는 수도 이제 다룰 수 있어요.</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="map-note">읽는 법: 안쪽 상자는 바깥 상자에 <b>쏙 들어가요</b>. 예를 들어 −3은 정수 ℤ이면서 동시에 유리수 ℚ, 실수 ℝ, 복소수 ℂ이기도 해요. 반대로 √2는 ℝ·ℂ에는 들어가지만 ℚ에는 들어가지 않아요.</p>
+
+      <div class="fig-box">
+        <div class="fig-title">수직선(1차원) → 복소평면(2차원)</div>
+        <svg viewBox="0 0 276 226" role="img" aria-label="복소평면에 나타낸 1, i, -1, -i, 3+4i">
+          <line class="plane-grid" x1="140" y1="14" x2="140" y2="212"/>
+          <line class="plane-grid" x1="26" y1="115" x2="254" y2="115"/>
+          <line class="plane-axis" x1="26" y1="115" x2="254" y2="115"/>
+          <line class="plane-axis" x1="140" y1="14" x2="140" y2="212"/>
+          <polygon points="254,115 247,111 247,119" fill="var(--ink-soft)" opacity="0.7"/>
+          <polygon points="140,14 136,21 144,21" fill="var(--ink-soft)" opacity="0.7"/>
+          <text class="plane-lab" x="224" y="132">실수축 (Re)</text>
+          <text class="plane-lab" x="148" y="24">허수축 (Im)</text>
+
+          <line class="plane-dash" x1="206" y1="27" x2="206" y2="115"/>
+          <line class="plane-dash" x1="140" y1="27" x2="206" y2="27"/>
+
+          <circle class="plane-pt real" cx="162" cy="115" r="5"/>
+          <text class="plane-txt" x="162" y="134" text-anchor="middle">1</text>
+          <circle class="plane-pt real" cx="118" cy="115" r="5"/>
+          <text class="plane-txt" x="118" y="134" text-anchor="middle">−1</text>
+          <circle class="plane-pt" cx="140" cy="93" r="5"/>
+          <text class="plane-txt" x="152" y="92">i</text>
+          <circle class="plane-pt" cx="140" cy="137" r="5"/>
+          <text class="plane-txt" x="151" y="146">−i</text>
+          <circle class="plane-pt" cx="206" cy="27" r="5.5"/>
+          <text class="plane-txt" x="214" y="24">3 + 4i</text>
+          <circle cx="140" cy="115" r="3" fill="var(--ink)"/>
+          <text class="plane-lab" x="146" y="130">0</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>❓ 왜 수가 자꾸 늘어났을까?</h2>
+      <p class="txt">수는 누군가 "이걸로는 계산이 안 돼!"라고 막힐 때마다 새로운 종류로 늘어났어요.</p>
+      <div class="hist-grid">
+        <div class="hist">
+          <span class="hist-no">1</span>
+          <div class="hist-body">
+            <div class="hist-sit">물건을 세어요 <span class="eq">1, 2, 3 …</span></div>
+            <div class="hist-why">사과를 하나씩 세면서 자연스럽게 생긴 수</div>
+            <div class="hist-new"><span class="set-chip n">자연수 <span class="s">ℕ</span></span></div>
+          </div>
+        </div>
+        <div class="hist">
+          <span class="hist-no">2</span>
+          <div class="hist-body">
+            <div class="hist-sit">"아무것도 없어!" <span class="eq">0</span></div>
+            <div class="hist-why">"없음"을 수로 나타내야 계산이 이어져요</div>
+            <div class="hist-new"><span class="set-chip n">0</span></div>
+          </div>
+        </div>
+        <div class="hist">
+          <span class="hist-no">3</span>
+          <div class="hist-body">
+            <div class="hist-sit">3 − 5 = ? <span class="eq">빚 · 영하</span></div>
+            <div class="hist-why">0보다 작은 수가 필요해요 → 음의 정수, 자연수와 합쳐 정수 ℤ</div>
+            <div class="hist-new"><span class="hist-arrow">→</span><span class="set-chip z">정수 <span class="s">ℤ</span></span></div>
+          </div>
+        </div>
+        <div class="hist">
+          <span class="hist-no">4</span>
+          <div class="hist-body">
+            <div class="hist-sit">1 ÷ 3 = ? <span class="eq">피자 나누기 · 비율</span></div>
+            <div class="hist-why">정수끼리 나눠도 정수가 안 될 때 → 분수, 유리수 ℚ</div>
+            <div class="hist-new"><span class="hist-arrow">→</span><span class="set-chip q">유리수 <span class="s">ℚ</span></span></div>
+          </div>
+        </div>
+        <div class="hist">
+          <span class="hist-no">5</span>
+          <div class="hist-body">
+            <div class="hist-sit">x² = 2 <span class="eq">정사각형 대각선</span></div>
+            <div class="hist-why">분수로는 답이 안 나와요 → 무리수, 유리수와 합쳐 실수 ℝ (수직선이 꽉 참!)</div>
+            <div class="hist-new"><span class="hist-arrow">→</span><span class="set-chip irr">무리수</span><span class="set-chip r">실수 <span class="s">ℝ</span></span></div>
+          </div>
+        </div>
+        <div class="hist">
+          <span class="hist-no">6</span>
+          <div class="hist-body">
+            <div class="hist-sit">x² = −1 <span class="eq">"제곱해서 −1?"</span></div>
+            <div class="hist-why">실수로는 답이 없어요 → 허수 i, 실수와 합쳐 복소수 ℂ (수직선을 넘어 평면으로!)</div>
+            <div class="hist-new"><span class="hist-arrow">→</span><span class="set-chip c">허수 i</span><span class="set-chip c">복소수 <span class="s">ℂ</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🚀 고등 맛보기 포인트</h2>
+      <div class="tip-list">
+        <div class="tip">
+          <span class="t-ico">🌀</span>
+          <div class="t-body">
+            <span class="t-head">허수는 '가짜 수'가 아니에요</span>
+            <b>i를 두 번 곱하면 −1</b> — 90° 회전을 두 번 하면 180° 반대쪽이 되는 것과 같아요. 그래서 복소수는 <b>회전과 파동</b>을 다루는 진짜 쓸모 있는 수예요. 스마트폰 전파(통신), 게임 캐릭터 회전(그래픽), 전기 회로, 양자역학까지 곳곳에서 쓰여요.
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico">🧭</span>
+          <div class="t-body">
+            <span class="t-head">지금 우리가 서 있는 곳</span>
+            중1 · 유리수 ℚ → 중3 · 무리수와 실수 ℝ → 고1 · 허수와 복소수 ℂ 순서로 지도가 넓어져요.
+            <div class="road">
+              <div class="road-step now"><span class="road-when">지금 · 중1</span><span class="road-set">유리수 ℚ</span><span class="road-here">📍 지금 여기</span></div>
+              <span class="road-arrow" aria-hidden="true">→</span>
+              <div class="road-step"><span class="road-when">중3</span><span class="road-set">무리수 · 실수 ℝ</span></div>
+              <span class="road-arrow" aria-hidden="true">→</span>
+              <div class="road-step"><span class="road-when">고1</span><span class="road-set">허수 · 복소수 ℂ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="t-ico">✨</span>
+          <div class="t-body">
+            <span class="t-head">수학에서 가장 아름다운 식 맛보기</span>
+            오일러 공식은 0, 1, π, e, i 다섯 가지 중요한 수가 한 줄에 들어가요.
+            <span class="euler-eq">e<sup>iπ</sup> + 1 = 0</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>🤔 3초 확인 퀴즈 (눌러서 답 보기)</h3>
+      <details class="qa">
+        <summary>−7은 유리수일까요?</summary>
+        <div class="qa-a"><b>네!</b> −7 = −7/1처럼 정수 ÷ 정수 꼴로 쓸 수 있어요. 모든 정수는 유리수예요.</div>
+      </details>
+      <details class="qa">
+        <summary>√2는 분수로 쓸 수 있을까요?</summary>
+        <div class="qa-a"><b>아니요.</b> √2 = 1.41421356… 처럼 규칙 없이 끝없이 이어지는 무리수예요.</div>
+      </details>
+      <details class="qa">
+        <summary>3 + 4i 는 실수일까요, 허수일까요?</summary>
+        <div class="qa-a"><b>허수(복소수)</b>예요. a + bi에서 b = 4 ≠ 0이기 때문이에요. b = 0이면 실수가 돼요.</div>
+      </details>
+      <details class="qa">
+        <summary>0.333… 은 유리수일까요?</summary>
+        <div class="qa-a"><b>네.</b> 0.333… = 1/3이라서 분수로 나타낼 수 있는 유리수예요.</div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>📚 더 깊이 보고 싶다면</h2>
+      <div class="links">
+        <a class="link-card" href="https://blog.naver.com/seekhim/222922838425" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">📐</span>
+          <span class="l-body">
+            <span class="l-src">아빠수학연구소 블로그</span>
+            <span class="l-title">테일러 급수와 오일러 공식으로 알아보는 복소수가 실생활에 필요한 이유</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://blog.naver.com/seekhim/222792849845" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">0️⃣</span>
+          <span class="l-body">
+            <span class="l-src">아빠수학연구소 블로그</span>
+            <span class="l-title">자연수와 정수, 그리고 위대한 숫자 0 — 수체계 생각해보기 첫 번째</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="link-note">수 체계·복소수 이야기는 🔗 자료 탭에도 모아 두었어요.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 5. 더 볼 자료 ═══════════ -->
+  <section class="panel" id="panel-links" role="tabpanel">
+    <div class="card hero">
+      <h2>🔗 더 볼 자료</h2>
+      <p class="txt">영상·글을 더 보고 싶을 때 눌러요. (링크는 새 창에서 열려요)</p>
+      <div class="links">
+        <a class="link-card" href="https://www.youtube.com/watch?v=kX2JWe7jZt8" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">🎬</span>
+          <span class="l-body">
+            <span class="l-src">아빠수학연구소 · YouTube</span>
+            <span class="l-title">파스칼도 이해 못한 음수, 초등학생은 어떻게?</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://blog.naver.com/seekhim/222897880941" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">📝</span>
+          <span class="l-body">
+            <span class="l-src">아빠수학연구소 블로그</span>
+            <span class="l-title">유리수 아닌 척 무한반복 순환소수, 공식 없이 분수로 나타내기</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://science.mkhz.kr/math/1/2/" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">🧭</span>
+          <span class="l-body">
+            <span class="l-src">중학 수학 아틀라스</span>
+            <span class="l-title">정수와 유리수 체험판</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://mathvoyage.app/teach/integers-and-zero" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">🕰️</span>
+          <span class="l-body">
+            <span class="l-src">MathVoyage</span>
+            <span class="l-title">음수와 0의 1500년 역사</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://brunch.co.kr/@graypool/2186" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">☕</span>
+          <span class="l-body">
+            <span class="l-src">브런치</span>
+            <span class="l-title">오역이 낳은 이름, 유리수</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://blog.naver.com/seekhim/222922838425" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">📐</span>
+          <span class="l-body">
+            <span class="l-src">아빠수학연구소 블로그</span>
+            <span class="l-title">테일러 급수와 오일러 공식으로 알아보는 복소수가 실생활에 필요한 이유</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://blog.naver.com/seekhim/222792849845" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">0️⃣</span>
+          <span class="l-body">
+            <span class="l-src">아빠수학연구소 블로그</span>
+            <span class="l-title">자연수와 정수, 그리고 위대한 숫자 0 — 수체계 생각해보기 첫 번째</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    📚 예강 공부방 · 🔢 유리수 생각놀이터<br>
+    <a class="back" href="./index.html">← 예강 공부방으로 돌아가기</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var MINUS = '\u2212';
+
+  function sgn(n) {
+    if (n < 0) return MINUS + Math.abs(n);
+    if (n > 0) return '+' + n;
+    return '0';
+  }
+  function sgnPlain(n) {
+    return n < 0 ? MINUS + Math.abs(n) : String(n);
+  }
+
+  /* ── 탭 ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function showTab(id) {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + id);
+    });
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); });
+  });
+
+  /* ── 수직선 눈금 공통 ── */
+  function buildTicks(el, min, max, step) {
+    if (!el) return;
+    el.innerHTML = '';
+    for (var v = min; v <= max; v += step) {
+      var t = document.createElement('span');
+      t.className = 'ntick' + (v === 0 ? ' zero' : '');
+      t.style.left = ((v - min) / (max - min) * 100) + '%';
+      var inner = document.createElement('span');
+      inner.textContent = sgnPlain(v);
+      t.appendChild(inner);
+      el.appendChild(t);
+    }
+  }
+
+  /* ── 1-A. 엘리베이터 ── */
+  buildTicks(document.getElementById('elevTicks'), -5, 5, 1);
+  var elevRange = document.getElementById('elevRange');
+  var elevDot = document.getElementById('elevDot');
+  var elevFill = document.getElementById('elevFill');
+  var elevVal = document.getElementById('elevVal');
+  var elevLabel = document.getElementById('elevLabel');
+  var elevDist = document.getElementById('elevDist');
+  var elevAbs = document.getElementById('elevAbs');
+  function updateElev() {
+    var v = Number(elevRange.value);
+    var pct = (v + 5) / 10 * 100;
+    elevDot.style.left = pct + '%';
+    elevFill.style.left = Math.min(pct, 50) + '%';
+    elevFill.style.width = Math.abs(pct - 50) + '%';
+    elevVal.textContent = sgn(v);
+    elevLabel.textContent = v === 0 ? '0층 · 기준층' : (v < 0 ? '지하 ' + (-v) + '층' : '지상 ' + v + '층');
+    elevDist.textContent = String(Math.abs(v));
+    elevAbs.textContent = '|' + sgnPlain(v) + '| = ' + Math.abs(v);
+  }
+  elevRange.addEventListener('input', updateElev);
+  updateElev();
+
+  /* ── 1-A. 온도계 ── */
+  buildTicks(document.getElementById('tempTicks'), -15, 15, 5);
+  var tempRange = document.getElementById('tempRange');
+  var tempDot = document.getElementById('tempDot');
+  var tempFill = document.getElementById('tempFill');
+  var tempVal = document.getElementById('tempVal');
+  var tempLabel = document.getElementById('tempLabel');
+  var tempDist = document.getElementById('tempDist');
+  var tempAbs = document.getElementById('tempAbs');
+  function updateTemp() {
+    var v = Number(tempRange.value);
+    var pct = (v + 15) / 30 * 100;
+    tempDot.style.left = pct + '%';
+    tempFill.style.left = Math.min(pct, 50) + '%';
+    tempFill.style.width = Math.abs(pct - 50) + '%';
+    tempVal.textContent = sgn(v) + '°C';
+    tempLabel.textContent = v === 0 ? '0°C · 어는점' : (v < 0 ? '영하 ' + (-v) + '°C' : '영상 ' + v + '°C');
+    tempDist.textContent = String(Math.abs(v));
+    tempAbs.textContent = '|' + sgnPlain(v) + '| = ' + Math.abs(v);
+  }
+  tempRange.addEventListener('input', updateTemp);
+  updateTemp();
+
+  /* ── 1-B. 카드 칩 ── */
+  var chipPlusRow = document.getElementById('chipPlusRow');
+  var chipMinusRow = document.getElementById('chipMinusRow');
+  var chipSum = document.getElementById('chipSum');
+  var chipEq = document.getElementById('chipEq');
+  var chipMsg = document.getElementById('chipMsg');
+  var chipPairs = document.getElementById('chipPairs');
+  var MAXCHIP = 12;
+
+  function updateChips() {
+    var nP = chipPlusRow.children.length;
+    var nM = chipMinusRow.children.length;
+    var pairs = Math.min(nP, nM);
+    Array.prototype.forEach.call(chipPlusRow.children, function (el, i) { el.classList.toggle('paired', i < pairs); });
+    Array.prototype.forEach.call(chipMinusRow.children, function (el, i) { el.classList.toggle('paired', i < pairs); });
+    var sum = nP - nM;
+    chipSum.textContent = sgn(sum);
+    chipSum.className = 'chip-sum ' + (sum > 0 ? 'pos' : sum < 0 ? 'neg' : 'zero');
+    chipEq.textContent = '(+' + nP + ') + (' + MINUS + nM + ') = ' + sgn(sum);
+    chipPairs.textContent = pairs ? '영쌍 ' + pairs + '쌍 = 0' : '영쌍 0쌍';
+    if (sum > 0) chipMsg.textContent = '흑자(+1)가 ' + sum + '개 남았어요.';
+    else if (sum < 0) chipMsg.textContent = '빚(' + MINUS + '1)이 ' + (-sum) + '개 남았어요.';
+    else chipMsg.textContent = nP === 0 ? '버튼을 눌러 +1, ' + MINUS + '1 카드를 넣어 보세요.' : '짝이 모두 맞아 합계가 0이 됐어요!';
+  }
+  function addChip(kind, silent) {
+    var row = kind === 'pos' ? chipPlusRow : chipMinusRow;
+    if (row.children.length >= MAXCHIP) {
+      chipMsg.textContent = '카드는 한 종류당 ' + MAXCHIP + '개까지 놓을 수 있어요.';
+      return;
+    }
+    var c = document.createElement('span');
+    c.className = 'chip ' + (kind === 'pos' ? 'plus' : 'minus') + (silent ? '' : ' pop');
+    c.textContent = kind === 'pos' ? '+1' : MINUS + '1';
+    row.appendChild(c);
+    if (!silent) {
+      setTimeout(function () { c.classList.remove('pop'); }, 280);
+    }
+    updateChips();
+    if (silent) return;
+    var nP = chipPlusRow.children.length, nM = chipMinusRow.children.length;
+    if (Math.min(nP, nM) > 0 && nP === nM) chipMsg.textContent = '짝이 모두 맞아 합계가 0이 됐어요!';
+  }
+  function removeChip(kind) {
+    var row = kind === 'pos' ? chipPlusRow : chipMinusRow;
+    if (row.lastElementChild) row.removeChild(row.lastElementChild);
+    updateChips();
+  }
+  document.getElementById('addPlus').addEventListener('click', function () { addChip('pos'); });
+  document.getElementById('addMinus').addEventListener('click', function () { addChip('neg'); });
+  document.getElementById('rmPlus').addEventListener('click', function () { removeChip('pos'); });
+  document.getElementById('rmMinus').addEventListener('click', function () { removeChip('neg'); });
+  document.getElementById('chipReset').addEventListener('click', function () {
+    chipPlusRow.innerHTML = '';
+    chipMinusRow.innerHTML = '';
+    updateChips();
+  });
+  // 처음 예시: +1 세 장, −1 두 장 → 영쌍 2쌍, 합계 +1
+  addChip('pos', true); addChip('pos', true); addChip('pos', true);
+  addChip('neg', true); addChip('neg', true);
+  updateChips();
+
+  /* ── 1-C. 물통 시간 되감기 ── */
+  buildTicks(document.getElementById('timeTicks'), -5, 5, 1);
+  var rateRange = document.getElementById('rateRange');
+  var timeRange = document.getElementById('timeRange');
+  var tankWater = document.getElementById('tankWater');
+  var tankVal = document.getElementById('tankVal');
+  var rateOut = document.getElementById('rateOut');
+  var timeOut = document.getElementById('timeOut');
+  var tankEq = document.getElementById('tankEq');
+  var tankThen = document.getElementById('tankThen');
+  var tankMsg = document.getElementById('tankMsg');
+  var signBadge = document.getElementById('signBadge');
+  var timeDot = document.getElementById('timeDot');
+  var timeFill = document.getElementById('timeFill');
+  var NOW_L = 25, CAP_L = 50;
+
+  function updateTank() {
+    var r = Number(rateRange.value);
+    var t = Number(timeRange.value);
+    var change = r * t;
+    var then = NOW_L + change;
+    tankWater.style.height = (then / CAP_L * 100) + '%';
+    tankVal.textContent = then + ' L';
+
+    rateOut.textContent = r > 0 ? '+' + r + ' L/분 (채워지는 중)' : (r < 0 ? MINUS + (-r) + ' L/분 (빠지는 중)' : '0 L/분 (그대로)');
+    timeOut.textContent = t > 0 ? '+' + t + '분 (' + t + '분 후)' : (t < 0 ? MINUS + (-t) + '분 (' + (-t) + '분 전)' : '0분 (지금)');
+
+    var rTerm = r === 0 ? '0' : (r > 0 ? '+' + r : MINUS + (-r));
+    var tTerm = t === 0 ? '0' : (t > 0 ? '+' + t : MINUS + (-t));
+    var cTerm = change === 0 ? '0' : (change > 0 ? '+' : MINUS) + Math.abs(change);
+    tankEq.textContent = '(' + rTerm + ' L/분) × (' + tTerm + '분) = ' + cTerm + ' L';
+
+    tankThen.innerHTML = '그때 수위 = ' + NOW_L + ' L ' +
+      (change === 0 ? '' : (change > 0 ? '+ ' : MINUS + ' ') + Math.abs(change) + ' L ') +
+      '= <b>' + then + ' L</b>';
+
+    if (r < 0 && t < 0) {
+      tankMsg.textContent = '빠지는 물(−)을 과거(−)로 되감으면, 그때는 지금보다 ' + change + ' L 더 많았어요!';
+    } else if (r > 0 && t > 0) {
+      tankMsg.textContent = '채워지는 물(+)을 미래(+)로 가면, 그때는 지금보다 ' + change + ' L 더 많아요!';
+    } else if (r > 0 && t < 0) {
+      tankMsg.textContent = '채워지는 물(+)을 과거(−)로 되감으면, 그때는 지금보다 ' + (-change) + ' L 더 적었어요.';
+    } else if (r < 0 && t > 0) {
+      tankMsg.textContent = '빠지는 물(−)을 미래(+)로 가면, 그때는 지금보다 ' + (-change) + ' L 더 적어져요.';
+    } else {
+      tankMsg.textContent = '변화가 없어요. 슬라이더를 0이 아닌 값으로 움직여 보세요.';
+    }
+
+    var pct = (t + 5) / 10 * 100;
+    timeDot.style.left = pct + '%';
+    timeFill.style.left = Math.min(pct, 50) + '%';
+    timeFill.style.width = Math.abs(pct - 50) + '%';
+    signBadge.classList.toggle('lit', r < 0 && t < 0);
+  }
+  rateRange.addEventListener('input', updateTank);
+  timeRange.addEventListener('input', updateTank);
+  updateTank();
+
+  /* ── 2-A. 종이띠 반으로 접기 ── */
+  var foldStep = 0, MAXFOLD = 7;
+  var strip = document.getElementById('strip');
+  var stripRight = document.getElementById('stripRight');
+  var stripMid = document.getElementById('stripMid');
+  var foldTrail = document.getElementById('foldTrail');
+  var foldCount = document.getElementById('foldCount');
+  var foldWidth = document.getElementById('foldWidth');
+  var foldNew = document.getElementById('foldNew');
+  var foldCm = document.getElementById('foldCm');
+  var foldMsg = document.getElementById('foldMsg');
+  var foldBtn = document.getElementById('foldBtn');
+
+  function renderFold() {
+    var widthStr = foldStep === 0 ? '1' : '1/' + Math.pow(2, foldStep);
+    var midDen = Math.pow(2, foldStep + 1);
+    var midStr = '1/' + midDen;
+    var dec = Number((1 / midDen).toFixed(6));
+
+    stripRight.textContent = widthStr;
+    stripMid.textContent = midStr;
+    foldCount.textContent = foldStep + '번';
+    foldWidth.textContent = widthStr;
+    foldNew.textContent = midStr;
+    foldCm.textContent = '100cm 종이띠라면 ' + Number((100 / Math.pow(2, foldStep)).toFixed(2)) + ' cm';
+
+    var parts = [];
+    for (var i = 0; i <= foldStep; i++) parts.push(i === 0 ? '1' : '1/' + Math.pow(2, i));
+    foldTrail.innerHTML = parts.map(function (p) { return '<span class="trail-item">' + p + '</span>'; }).join('<span class="trail-arrow">→</span>');
+
+    if (foldStep === 0) {
+      foldMsg.innerHTML = '0과 1 사이의 가운데는 <b>1/2</b>! 종이띠를 반으로 접으면 0과 1/2 사이가 보여요.';
+    } else if (foldStep < MAXFOLD) {
+      foldMsg.innerHTML = '0과 ' + widthStr + ' 사이의 가운데에도 <b>' + midStr + '</b> 이 있어요! (≈ ' + dec + ') 아무리 가까운 두 유리수 사이에도 또 새 유리수가 있어요.';
+    } else {
+      foldMsg.innerHTML = '여기까지! 폭이 ' + widthStr + '밖에 안 돼도 그 가운데에 <b>' + midStr + '</b> 이 있어요. 계속 접어도 끝이 없다는 걸 수학자들은 이미 증명했어요.';
+    }
+
+    strip.classList.remove('zoom');
+    void strip.offsetWidth;
+    strip.classList.add('zoom');
+
+    foldBtn.disabled = foldStep >= MAXFOLD;
+    foldBtn.textContent = foldStep >= MAXFOLD ? '다 접었어요' : '✂️ 반으로 접기';
+  }
+  foldBtn.addEventListener('click', function () {
+    if (foldStep < MAXFOLD) {
+      foldStep++;
+      renderFold();
+    }
+  });
+  document.getElementById('foldReset').addEventListener('click', function () {
+    foldStep = 0;
+    renderFold();
+  });
+  renderFold();
+
+  /* ── 2-B. 유리수 분류 퀴즈 ── */
+  var QUIZ = [
+    { emoji: '🍎', ctx: '사과', num: '3개', ans: 0, why: '1, 2, 3… 세는 수는 양의 정수(자연수)예요.' },
+    { emoji: '📝', ctx: '시험 점수', num: '0점', ans: 1, why: '0은 양수도 음수도 아니고, 정수예요.' },
+    { emoji: '🥶', ctx: '아침 기온', num: MINUS + '3°C', ans: 2, why: '0보다 작은 정수라서 음의 정수예요.' },
+    { emoji: '📈', ctx: '주식 등락률', num: '+2.5%', ans: 3, why: '2.5 = 5/2처럼 분수 꼴로 쓸 수 있지만 정수는 아니에요.' },
+    { emoji: '🚇', ctx: '지하철 요금', num: '1,550원', ans: 0, why: '1,550은 양의 정수예요.' },
+    { emoji: '🚇', ctx: '지하철 승강장 깊이', num: MINUS + '12 m', ans: 2, why: '지표 아래로 12 m = 0보다 작은 정수, 음의 정수예요.' },
+    { emoji: '🥛', ctx: '계량컵 우유', num: '0.5컵', ans: 3, why: '0.5 = 1/2, 정수가 아닌 유리수예요.' },
+    { emoji: '🍕', ctx: '피자', num: '1/3판', ans: 3, why: '1/3은 분수, 정수가 아닌 유리수예요.' },
+    { emoji: '🏦', ctx: '통장 잔액', num: MINUS + '20,000원', ans: 2, why: '빚처럼 0보다 작은 정수, 음의 정수예요.' },
+    { emoji: '🌡️', ctx: '체온', num: '36.5°C', ans: 3, why: '36.5 = 73/2, 정수가 아닌 유리수예요.' }
+  ];
+  var CATS = ['양의 정수', '0', '음의 정수', '정수가 아닌 유리수'];
+  var CIRCLED = ['①', '②', '③', '④'];
+  var qi = 0, qscore = 0, qDone = false;
+  var quizBox = document.getElementById('quizBox');
+  var quizStepEl = document.getElementById('quizStep');
+  var quizScoreEl = document.getElementById('quizScore');
+  var quizBar = document.getElementById('quizBar');
+
+  function renderQuiz() {
+    qDone = false;
+    var item = QUIZ[qi];
+    quizStepEl.textContent = (qi + 1) + ' / ' + QUIZ.length;
+    quizScoreEl.textContent = qscore + '개 맞힘';
+    quizBar.style.width = (qi / QUIZ.length * 100) + '%';
+    quizBox.innerHTML =
+      '<div class="q-card">' +
+        '<div class="q-ctx"><span class="q-emoji" aria-hidden="true">' + item.emoji + '</span><span>' + item.ctx + '</span></div>' +
+        '<div class="q-num">' + item.num + '</div>' +
+      '</div>' +
+      '<div class="q-opts">' +
+        CATS.map(function (c, i) {
+          return '<button class="q-opt" type="button" data-i="' + i + '"><span class="q-opt-no">' + CIRCLED[i] + '</span>' + c + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div class="q-fb" id="qFb" hidden></div>' +
+      '<div class="q-next-wrap"><button class="btn primary" id="qNext" type="button" hidden>' + (qi === QUIZ.length - 1 ? '결과 보기 🎉' : '다음 문제 →') + '</button></div>';
+
+    Array.prototype.forEach.call(quizBox.querySelectorAll('.q-opt'), function (btn) {
+      btn.addEventListener('click', function () { answerQuiz(Number(btn.getAttribute('data-i'))); });
+    });
+    var next = document.getElementById('qNext');
+    next.addEventListener('click', function () {
+      qi++;
+      if (qi >= QUIZ.length) renderQuizResult();
+      else renderQuiz();
+    });
+  }
+
+  function answerQuiz(idx) {
+    if (qDone) return;
+    qDone = true;
+    var item = QUIZ[qi];
+    var ok = idx === item.ans;
+    if (ok) qscore++;
+    Array.prototype.forEach.call(quizBox.querySelectorAll('.q-opt'), function (b) {
+      var i = Number(b.getAttribute('data-i'));
+      if (i === item.ans) b.classList.add('correct');
+      if (i === idx && !ok) b.classList.add('wrong');
+      b.disabled = true;
+    });
+    var fb = document.getElementById('qFb');
+    fb.hidden = false;
+    fb.className = 'q-fb ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = '<b>' + (ok ? '정답! 🎯' : '아쉬워요! 정답은 ' + CIRCLED[item.ans] + ' ' + CATS[item.ans]) + '</b><br>' + item.why;
+    document.getElementById('qNext').hidden = false;
+    quizScoreEl.textContent = qscore + '개 맞힘';
+    quizBar.style.width = ((qi + 1) / QUIZ.length * 100) + '%';
+  }
+
+  function renderQuizResult() {
+    var msg = qscore >= 9 ? '완벽해요! 유리수 분류 마스터! 🏆'
+      : qscore >= 7 ? '잘했어요! 거의 다 맞혔어요 ✨'
+      : '괜찮아요. 한 번 더 풀어 보면 감이 잡혀요 💪';
+    quizStepEl.textContent = QUIZ.length + ' / ' + QUIZ.length;
+    quizScoreEl.textContent = qscore + '개 맞힘';
+    quizBar.style.width = '100%';
+    quizBox.innerHTML =
+      '<div class="q-result">' +
+        '<div class="q-result-emoji" aria-hidden="true">' + (qscore >= 7 ? '🎉' : '🌱') + '</div>' +
+        '<div class="q-result-score">' + QUIZ.length + '문제 중 <b>' + qscore + '개</b> 맞혔어요!</div>' +
+        '<div class="q-result-msg">' + msg + '</div>' +
+        '<button class="btn primary" id="qRetry" type="button">다시 풀기 🔄</button>' +
+      '</div>';
+    document.getElementById('qRetry').addEventListener('click', function () {
+      qi = 0; qscore = 0; renderQuiz();
+    });
+  }
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
