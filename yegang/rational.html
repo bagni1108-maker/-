@@ -739,6 +739,16 @@
   .link-card .l-go { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
   .link-note { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.55; margin-top: 8px; word-break: keep-all; }
 
+  /* 추천 도서 */
+  h2 .h-sub { display: inline; font-size: clamp(12.5px, 3.2vw, 14px); font-weight: 700; color: var(--ink-soft); letter-spacing: -0.2px; }
+  .book-intro { margin-bottom: 2px; }
+  .book-group { margin: 12px 0 6px; }
+  .book-card { align-items: flex-start; }
+  .book-card .l-ico { margin-top: 2px; }
+  .book-card .l-body { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .book-card .b-meta { font-size: 11px; font-weight: 700; line-height: 1.45; color: var(--ink-soft); margin-top: 2px; word-break: keep-all; }
+  .book-card .b-desc { font-size: 12px; font-weight: 600; line-height: 1.55; color: var(--ink-soft); margin-top: 4px; word-break: keep-all; }
+
   footer { margin: 22px 0 0; text-align: center; font-size: 12px; font-weight: 600; color: var(--ink-soft); line-height: 1.65; }
   footer a.back { font-size: 12px; padding: 6px 12px; margin-top: 4px; }
 </style>
@@ -1268,6 +1278,81 @@
           <span class="l-go" aria-hidden="true">↗</span>
         </a>
       </div>
+    </div>
+
+    <!-- 추천 도서: 한 번에 꿰는 큰 그림 -->
+    <div class="card" id="books">
+      <h2>📚 한 번에 꿰는 추천 도서 <span class="h-sub">(나선형 말고 큰 그림)</span></h2>
+      <p class="txt soft book-intro">학년별로 쪼개지 않고, 수의 흐름과 수학의 지도를 처음부터 끝까지 한 번에 꿰는 책들이에요. 카드를 누르면 교보문고·경문사로 이동해요.</p>
+
+      <h3 class="book-group">🔑 핵심 4권</h3>
+      <div class="links">
+        <a class="link-card book-card" href="https://product.kyobobook.co.kr/detail/S000218731202" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">📕</span>
+          <span class="l-body">
+            <span class="l-src">핵심 1 · 자연수 → 복소수 한 권</span>
+            <span class="l-title">『0.1% 최상위 올림피아드 수학 1: 수체계』</span>
+            <span class="b-meta">강태형 · 지오북스 · 190쪽 · 19,800원 (정가 22,000원)</span>
+            <span class="b-desc">자연수 → 정수·0·뺄셈 → 유리수·나눗셈 → 무리수·실수 → 허수·복소수까지 학년 쪼개기 없이 한 권으로 쭉 확장해요. 수학사와 퍼즐도 함께 들어 있어요.</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card book-card" href="https://product.kyobobook.co.kr/detail/S000219334606" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">📗</span>
+          <span class="l-body">
+            <span class="l-src">핵심 2 · 수학 전체 지형도</span>
+            <span class="l-title">『아름다운 수학의 세계 지도』</span>
+            <span class="b-meta">고가 마사키 · 생각의집 · 344쪽 · 18,000원 (정가 20,000원)</span>
+            <span class="b-desc">현대 수학 5대 분야, 핵심 30개 항목을 한 권의 지도로 구조화했어요. 수·도형·함수·논리 개념이 어떻게 이어지는지 한눈에 보여 줘요.</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card book-card" href="https://product.kyobobook.co.kr/detail/S000000841863" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">📘</span>
+          <span class="l-body">
+            <span class="l-src">핵심 3 · 수의 탄생 이야기</span>
+            <span class="l-title">『수학을 배워서 어디에 쓰지?』</span>
+            <span class="b-meta">이규영 · 이지북 · 460쪽 · 31,500원 (정가 35,000원)</span>
+            <span class="b-desc">자연수·무리수·허수·지수·로그가 왜 필요해서 태어났는지, 역사와 스토리로 쭉 이어 줘요.</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card book-card" href="https://www.kyungmoon.com/shop/item.php?it_id=1709079604" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">📙</span>
+          <span class="l-body">
+            <span class="l-src">핵심 4 · 부모님 필독 · 교과서 정의·오개념</span>
+            <span class="l-title">『중등수학에 관한 대화 1』</span>
+            <span class="b-meta">이동원(경북대 수학교육과 교수) · 경문사 · 368쪽 · 22,000원</span>
+            <span class="b-desc">교과서 정의의 허점과 오개념(부호·연산, 수직선, 데데킨트 절단, (−1)×(−1)=1, 0.999…=1)을 교사·학생 문답으로 파고들어요. 부록에 페아노 공리·실수집합 수록.</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <h3 class="book-group">📎 참고 2권 · 중학 3년치 학년 통합 사전형</h3>
+      <div class="links">
+        <a class="link-card book-card" href="https://product.kyobobook.co.kr/detail/S000214718879" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">📔</span>
+          <span class="l-body">
+            <span class="l-src">참고 1 · 중1~3 필수개념 사전</span>
+            <span class="l-title">『중학 수학 총정리 한권으로 끝내기』</span>
+            <span class="b-meta">이규영·고희권 · 쏠티북스 · 500쪽 · 18,000원 (정가 20,000원)</span>
+            <span class="b-desc">2022 개정 교육과정 반영. 중1~3 필수개념 97개를 5개 영역별로 묶은 사전식 구성이에요.</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card book-card" href="https://product.kyobobook.co.kr/detail/S000215829548" target="_blank" rel="noopener">
+          <span class="l-ico" aria-hidden="true">📒</span>
+          <span class="l-body">
+            <span class="l-src">참고 2 · 그림으로 이해하는 개념 사전</span>
+            <span class="l-title">『암기 없이 그림으로 이해되는 수학 개념 사전』</span>
+            <span class="b-meta">사와 고지 · 동양북스 · 344쪽 · 18,900원 (정가 21,000원)</span>
+            <span class="b-desc">학년별 교과서를 통합해 그림으로 개념 221개를 연결·확장한 사전이에요.</span>
+          </span>
+          <span class="l-go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="link-note">가격은 2026-12-26 확인 기준이에요. 핵심 4권은 수 체계·큰 그림용, 참고 2권은 중학 3년 개념을 찾아보는 사전용이에요.</p>
     </div>
   </section>
 

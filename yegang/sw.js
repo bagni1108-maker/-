@@ -2,7 +2,7 @@
    범위: /-/yegang/ (이 파일이 있는 폴더) 안의 파일만 다룹니다.
    - 허브 화면 자체(index.html · manifest · 아이콘)를 미리 받아 두어 인터넷이 없어도 첫 화면이 열립니다.
    - 진도표(../study.html)와 문제은행(../math-bank/)은 이 범위 밖이라 손대지 않고 그대로 브라우저에 맡깁니다. */
-const CACHE = 'yegang-hub-v2';
+const CACHE = 'yegang-hub-v3';
 const SCOPE = self.registration.scope; // 예: https://…/-/yegang/
 const PRECACHE = [
   '',
