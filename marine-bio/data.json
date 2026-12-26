@@ -1,5 +1,141 @@
 [
   {
+    "id": "20261226-mbari-siphonophores",
+    "date": "2026-12-26",
+    "type": "video",
+    "habitat": "ocean",
+    "titleEn": "Meet a stunning group of deep-sea swimmers, including two newly named species (MBARI)",
+    "titleKo": "심해의 유리 사냥꾼 관수해파리 — 새로 이름 붙은 두 종",
+    "desc": "몬터레이만 수족관연구소(MBARI)가 2026년 10월 공개한 55초 영상. 물을 뿜는 유영종(swimming bell) 수십 개로 헤엄치는 관수해파리(Bargmannia) 속을 영상 기록·박물관 표본·유전체 분석으로 다시 정리해 8종으로 나누고, 늘어나는 주황색 위를 가진 Bargmannia marlena와 붉은 몸의 Bargmannia pyrosa 두 종에 새 이름을 붙였습니다. 지리적으로 겹쳐 살면서도 종마다 사는 깊이가 달라, 심해의 3차원 공간에서 생물이 어떻게 갈라지는지 보여 줍니다.",
+    "meta": "영상 55초 · MBARI · 중상급",
+    "url": "https://www.youtube.com/watch?v=Lk3-6-lcSRk",
+    "vocab": [
+      {
+        "w": "siphonophore",
+        "m": "관수해파리 (여러 개체가 한 몸처럼 이어진 부유 생물)"
+      },
+      {
+        "w": "swimming bell",
+        "m": "유영종 (물을 뿜어 관수해파리를 밀고 나가는 종 모양 몸체)"
+      },
+      {
+        "w": "midwater",
+        "m": "중층 (수면과 해저 사이의 열린 물속)"
+      },
+      {
+        "w": "colony",
+        "m": "군체 (작은 개체들이 붙어 한 몸처럼 사는 무리)"
+      },
+      {
+        "w": "species",
+        "m": "종 (생물을 나누는 기본 단위)"
+      }
+    ],
+    "enRead": "MBARI's underwater robots have filmed a group of gelatinous deep-sea hunters called siphonophores, and scientists have now given two of them new names. A siphonophore is not one animal but a colony of many tiny bodies, and dozens of swimming bells jet water in unison to push the whole colony forward. The team combined robot video with museum specimens and DNA to sort the genus Bargmannia into eight species. Two are new to science: Bargmannia marlena, with stretchy orange stomachs, and Bargmannia pyrosa, with a fiery red body. Their ranges overlap, yet each species lives at its own depth, showing how life can split apart in the three-dimensional space of the midwater."
+  },
+  {
+    "id": "20261226-bizarre-cavefish",
+    "date": "2026-12-26",
+    "type": "video",
+    "habitat": "fresh",
+    "titleEn": "Why Cave Fish Keep Losing Their Eyes (Bizarre Beasts)",
+    "titleKo": "동굴 속 멕시코테트라는 왜 눈을 잃을까 — 같은 종의 두 얼굴",
+    "desc": "멕시코에서 미국 남부까지 민물에 사는 멕시코테트라(Astyanax mexicanus). 멕시코의 동굴 29곳 이상에서 이 같은 종이 색소와 눈이 거의 없는 '동굴형'으로 따로 진화했어요. 눈을 만드는 데 새끼 대사의 15%까지 드는 에너지를 아끼는 편이 어둠 속에서 유리했던 까닭과, 유전적 부동·자연 선택·퇴행 진화로 설명하는 12분 영상입니다.",
+    "meta": "영상 12분 25초 · Bizarre Beasts · 중상급",
+    "url": "https://www.youtube.com/watch?v=PXW7xcESz-s",
+    "vocab": [
+      {
+        "w": "Mexican tetra",
+        "m": "멕시코테트라 (멕시코 민물에 사는 작은 테트라과 물고기)"
+      },
+      {
+        "w": "cave morph",
+        "m": "동굴형 (같은 종에서 동굴 환경에 적응해 생긴 다른 모습)"
+      },
+      {
+        "w": "pigment",
+        "m": "색소 (피부·눈에 색을 내는 물질)"
+      },
+      {
+        "w": "regressive evolution",
+        "m": "퇴행 진화 (복잡한 형질이 사라지는 쪽으로 일어나는 진화)"
+      },
+      {
+        "w": "natural selection",
+        "m": "자연 선택 (환경에 유리한 형질이 더 많이 남는 것)"
+      }
+    ],
+    "enRead": "The Mexican tetra is a small silver fish that lives in freshwater streams and pools from Mexico to the southern United States. In at least twenty-nine caves in Mexico, the same species has also evolved a cave morph with no color and almost no eyes. Eyes cost a lot of energy to build, up to fifteen percent of a young tetra's metabolism, so fish that spent less on eyes had more energy to find food in the dark. Scientists call the loss of a complex trait like this regressive evolution. The strange part is that the cave fish of different caves look alike, because natural selection made the same changes again and again on its own. The two forms still belong to one species, and some cave fish and surface fish can even mate and produce young."
+  },
+  {
+    "id": "20261226-article-snexplores-mosasaurriver",
+    "date": "2026-12-26",
+    "type": "article",
+    "habitat": "fresh",
+    "titleEn": "Prehistoric 'sea' monster also lurked in rivers, data show (Science News Explores)",
+    "titleKo": "모사사우루스가 강에도 살았다 — 6,600만 년 전 이빨이 바꾼 역사",
+    "desc": "노스다코타 헬크릭층(옛 강 범람원)에서 티라노사우루스 이빨·악어 턱뼈와 나란히 나온 모사사우루스 이빨 한 점. 연구팀은 산소·스트론튬·탄소 동위원소를 비교해 이 이빨 주인이 바다가 아닌 민물에서 살고 죽었다는 증거를 찾았어요. 바다 파충류로만 여겨지던 모사사우루스가 강으로 들어가 적응했을 수 있다는 BMC Zoology 논문(2025-12-12)을 다룬 기사입니다.",
+    "meta": "기사 · Science News Explores · 2026-02-23",
+    "url": "https://www.snexplores.org/article/mosasaur-tooth-fossil-river",
+    "vocab": [
+      {
+        "w": "mosasaur",
+        "m": "모사사우루스 (공룡 시대 바다를 지배한 거대한 해양 파충류)"
+      },
+      {
+        "w": "fossil",
+        "m": "화석 (오래전 생물의 흔적이 돌에 남은 것)"
+      },
+      {
+        "w": "isotope",
+        "m": "동위원소 (중성자 수가 다른 같은 원소의 원자)"
+      },
+      {
+        "w": "floodplain",
+        "m": "범람원 (강이 불어날 때 물에 잠기는 평평한 땅)"
+      },
+      {
+        "w": "Cretaceous",
+        "m": "백악기 (약 1억 4,500만~6,600만 년 전, 공룡 시대의 마지막 시기)"
+      }
+    ],
+    "enRead": "Mosasaurs were giant sea reptiles that ruled the oceans while dinosaurs lived on land, and most scientists thought they never left salt water. Then a team digging in North Dakota found a mosasaur tooth in the Hell Creek Formation, an old river floodplain, right beside a Tyrannosaurus tooth and a crocodile jawbone. To test where the animal had lived, researchers compared isotopes of oxygen, strontium and carbon in the fossils. Sea water leaves a different isotope pattern from fresh water, and the mosasaur tooth held more of the lighter oxygen isotopes than a sea animal should. The study, published in BMC Zoology, suggests some of these predators may have followed prey upriver. That would mean the top of the Cretaceous food web was wider than once thought."
+  },
+  {
+    "id": "20261226-article-snexplores-giantoctopus",
+    "date": "2026-12-26",
+    "type": "article",
+    "habitat": "ocean",
+    "titleEn": "Giant school bus–sized octopuses may have once ruled the oceans (Science News Explores)",
+    "titleKo": "교통 버스만 한 고대 문어 — 백악기 바다의 숨은 최상위 포식자",
+    "desc": "홋카이도대 연구팀이 일본과 캐나다 밴쿠버섬에서 나온 문어 턱 화석 15점을 조사해 백악기 후기 문어 Nanaimoteuthis haggarti를 다시 분석했어요. 연약한 몸 대신 단단한 키틴 턱이 화석으로 남아 몸 크기를 추정할 수 있었고, 최대 7~19m로 모사사우루스·수장룡과 어깨를 나란히 했을 수 있다는 Science 논문(2026-04-23)을 다룬 기사입니다. 턱에 남은 상처는 껍데기와 뼈를 물어뜯었던 포식자였음을 보여 줍니다.",
+    "meta": "기사 · Science News Explores · 2026-07-02",
+    "url": "https://www.snexplores.org/article/giant-octopuses-cretaceous-kraken",
+    "vocab": [
+      {
+        "w": "cephalopod",
+        "m": "두족류 (문어·오징어처럼 팔과 촉수를 가진 연체동물)"
+      },
+      {
+        "w": "chitin",
+        "m": "키틴 (곤충 껍데기와 문어 턱을 이루는 단단한 물질)"
+      },
+      {
+        "w": "invertebrate",
+        "m": "무척추동물 (척추가 없는 동물)"
+      },
+      {
+        "w": "paleontologist",
+        "m": "고생물학자 (화석으로 옛 생물을 연구하는 과학자)"
+      },
+      {
+        "w": "jaw",
+        "m": "턱 (문어의 단단한 부리 같은 입 부분)"
+      }
+    ],
+    "enRead": "Octopuses have soft bodies, so they hardly ever become fossils, but their hard beaks are made of chitin and can last for millions of years. A paleontologist at Hokkaido University and his team examined fifteen fossil jaws from Japan and Vancouver Island that date to the late Cretaceous. They used careful measurements and 3D digital models to show that the jaws came from two species of early finned octopuses, the largest called Nanaimoteuthis haggarti. From the size of its jaw, the animal may have grown seven to nineteen metres long, about the length of a school bus. Scratches and damage on the jaws hint that these giant invertebrates bit through shells and bones. The study, published in Science, suggests that octopuses once shared the top of the food web with mosasaurs and plesiosaurs."
+  },
+  {
     "id": "20261219-mbari-bestof2026",
     "date": "2026-12-19",
     "type": "video",
